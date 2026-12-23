@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google" content="notranslate" />
   <title>요한이의 첫 한글 단어장</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.png" />
@@ -35,6 +36,54 @@
       background-repeat: no-repeat;
     }
 
+    /* 커스텀 시작 화면(스플래시) */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #fbfaf2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #splashScreen img {
+      width: min(56vw, 240px);
+      height: min(56vw, 240px);
+      object-fit: contain;
+      border-radius: 28px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    #splashScreen .splash-title {
+      font-size: clamp(1.5rem, 6vw, 2.1rem);
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    #splashScreen .splash-hint {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #64748b;
+      animation: pulseHint 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
     main {
       width: 100%;
       height: 100dvh;
@@ -45,6 +94,7 @@
       perspective: 1200px;
       padding: 20px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     /* 배경 가운데 빈 구름 영역에 맞춘 투명 카드 */
@@ -184,6 +234,13 @@
 </head>
 <body>
 
+  <!-- 커스텀 시작 화면 -->
+  <div id="splashScreen">
+    <img src="./icon.png" alt="요한이의 첫 한글 단어장" />
+    <div class="splash-title">요한이의 첫 한글 단어장</div>
+    <div class="splash-hint">화면을 톡! 눌러서 시작하기</div>
+  </div>
+
   <main id="touchArea">
     <div class="card-wrapper" id="card">
       <div class="card-face card-front">
@@ -211,6 +268,7 @@
     let currentIndex = 0;
     let isFlipped = false;
 
+    const splashScreen = document.getElementById('splashScreen');
     const card = document.getElementById('card');
     const wordText = document.getElementById('wordText');
     const imageBox = document.getElementById('imageBox');
@@ -220,6 +278,27 @@
     const filterBtn = document.getElementById('filterBtn');
     const miniControls = document.getElementById('miniControls');
 
+    // 커스텀 시작 화면 닫기 (톡 치면 즉시 / 3.5초 뒤 자동)
+    let splashClosed = false;
+    function closeSplash() {
+      if (splashClosed || !splashScreen) return;
+      splashClosed = true;
+      splashScreen.classList.add('hide');
+    }
+
+    splashScreen.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeSplash();
+    });
+
+    splashScreen.addEventListener('touchend', (e) => {
+      e.stopPropagation();
+      closeSplash();
+    });
+
+    setTimeout(closeSplash, 3500);
+
+    // 단어 데이터 불러오기
     fetch('./data/words.json')
       .then((res) => {
         if (!res.ok) throw new Error('data/words.json 파일을 찾을 수 없습니다.');
@@ -356,7 +435,7 @@
       toggleFlip();
     });
 
-    // 모바일 터치: 좌우 스와이프 & 더블탭
+    // 모바일 터치: 좌우 스와이프 & 더블탭(톡톡)
     let touchStartX = 0;
     let lastTapTime = 0;
 
@@ -366,14 +445,17 @@
 
     touchArea.addEventListener('touchend', (e) => {
       const diffX = e.changedTouches[0].screenX - touchStartX;
+      // 45px 이상 밀었을 때만 스와이프로 인식
       if (Math.abs(diffX) > 45) {
         if (diffX < 0) showNext();
         else showPrev();
+        lastTapTime = 0;
         return;
       }
 
+      // 더블탭 간격을 0.45초로 넉넉하게 완화
       const now = Date.now();
-      if (now - lastTapTime < 300 && now - lastTapTime > 0) {
+      if (now - lastTapTime < 450 && now - lastTapTime > 0) {
         toggleFlip();
         lastTapTime = 0;
       } else {
