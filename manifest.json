@@ -1,0 +1,15 @@
+{
+  "name": "요한이의 첫 한글 단어장",
+  "short_name": "한글단어장",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbfaf2",
+  "theme_color": "#fbfaf2",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
