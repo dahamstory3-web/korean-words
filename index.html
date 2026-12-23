@@ -460,22 +460,40 @@
       gap: 8px;
     }
 
-    /* 카테고리 완주 칭찬 도장 오버레이 */
-    #stampOverlay {
+    .reset-btn {
+      width: 100%;
+      border: 1.5px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .reset-btn:active {
+      background: #fee2e2;
+    }
+
+    /* 중앙 모달 공통 (칭찬 도장 / 초기화 확인) */
+    .center-overlay {
       position: fixed;
       inset: 0;
       z-index: 8000;
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(15, 23, 42, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
-    #stampOverlay.show {
+    .center-overlay.show {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -489,11 +507,11 @@
       text-align: center;
       box-shadow: 0 12px 36px rgba(15, 23, 42, 0.2);
       max-width: min(84vw, 320px);
-      animation: popStamp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: popStamp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @keyframes popStamp {
-      0% { transform: scale(0.6); opacity: 0; }
+      0% { transform: scale(0.7); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
@@ -529,22 +547,57 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .reset-btn {
-      width: 100%;
-      border: 1.5px solid #fecaca;
-      background: #fef2f2;
-      color: #dc2626;
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
+
+    /* 초기화 확인 전용 모달 */
+    .confirm-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.22);
+      width: min(84vw, 320px);
     }
 
-    .reset-btn:active {
-      background: #fee2e2;
+    .confirm-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .confirm-desc {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #64748b;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .confirm-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .confirm-btn.cancel {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .confirm-btn.danger {
+      background: #dc2626;
+      color: #ffffff;
     }
   </style>
 </head>
@@ -622,17 +675,29 @@
       <div class="setting-group">
         <div class="setting-label">데이터 관리</div>
         <button class="reset-btn" id="resetAllBtn" type="button">모든 기록 초기화 (도장·진도·설정)</button>
-      </div>    
+      </div>
     </div>
   </div>
 
   <!-- 카테고리 완주 칭찬 도장 -->
-  <div id="stampOverlay">
+  <div class="center-overlay" id="stampOverlay">
     <div class="stamp-card">
       <div class="stamp-emoji">🏆⭐</div>
       <div class="stamp-title">참 잘했어요!</div>
       <div class="stamp-desc" id="stampDesc">한 묶음을 끝까지 다 읽었어요!</div>
       <button class="stamp-btn" id="stampCloseBtn" type="button">계속하기</button>
+    </div>
+  </div>
+
+  <!-- 초기화 확인 모달 (모바일/PWA 안전) -->
+  <div class="center-overlay" id="resetConfirmOverlay">
+    <div class="confirm-card">
+      <div class="confirm-title">처음부터 다시 시작할까요?</div>
+      <div class="confirm-desc">모아둔 칭찬 도장, 보던 단어 진도, 배경·속도 설정이 모두 기본값으로 돌아갑니다.</div>
+      <div class="confirm-actions">
+        <button class="confirm-btn cancel" id="resetCancelBtn" type="button">취소</button>
+        <button class="confirm-btn danger" id="resetConfirmBtn" type="button">초기화</button>
+      </div>
     </div>
   </div>
 
@@ -680,6 +745,10 @@
     const stampOverlay = document.getElementById('stampOverlay');
     const stampDesc = document.getElementById('stampDesc');
     const stampCloseBtn = document.getElementById('stampCloseBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
+    const resetConfirmOverlay = document.getElementById('resetConfirmOverlay');
+    const resetCancelBtn = document.getElementById('resetCancelBtn');
+    const resetConfirmBtn = document.getElementById('resetConfirmBtn');
     const miniControls = document.getElementById('miniControls');
 
     // 한글 자모음 분해 테이블
@@ -1025,13 +1094,46 @@
       if (e.target === stampOverlay) stampOverlay.classList.remove('show');
     });
 
+    // 초기화 확인 모달 열기/닫기/실행
+    resetAllBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetConfirmOverlay.classList.add('show');
+    });
+
+    resetCancelBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetConfirmOverlay.classList.remove('show');
+    });
+
+    resetConfirmOverlay.addEventListener('click', (e) => {
+      if (e.target === resetConfirmOverlay) resetConfirmOverlay.classList.remove('show');
+    });
+
+    resetConfirmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      localStorage.removeItem(DONE_KEY);
+      localStorage.removeItem(LAST_INDEX_KEY);
+      localStorage.removeItem(SETTINGS_KEY);
+
+      doneCats.clear();
+      currentIndex = 0;
+      settings = Object.assign({}, DEFAULT_SETTINGS);
+
+      applySettings();
+      renderToc();
+      renderCard();
+
+      resetConfirmOverlay.classList.remove('show');
+      settingsOverlay.classList.remove('open');
+    });
+
     flipBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleFlip();
     });
 
     // 모달·컨트롤 바 터치 전파 차단
-    [miniControls, tocOverlay, settingsOverlay, stampOverlay].forEach((el) => {
+    [miniControls, tocOverlay, settingsOverlay, stampOverlay, resetConfirmOverlay].forEach((el) => {
       el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
       el.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
     });
@@ -1075,26 +1177,6 @@
 
       toggleFlip();
     }, { passive: true });
-        resetAllBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const ok = window.confirm('칭찬 도장, 공부하던 진도, 배경·속도 설정을 모두 초기화할까요?');
-      if (!ok) return;
-
-      localStorage.removeItem(DONE_KEY);
-      localStorage.removeItem(LAST_INDEX_KEY);
-      localStorage.removeItem(SETTINGS_KEY);
-
-      doneCats.clear();
-      currentIndex = 0;
-      settings = Object.assign({}, DEFAULT_SETTINGS);
-
-      applySettings();
-      renderToc();
-      renderCard();
-      settingsOverlay.classList.remove('open');
-    });
-
-    const resetAllBtn = document.getElementById('resetAllBtn');
   </script>
 </body>
 </html>
