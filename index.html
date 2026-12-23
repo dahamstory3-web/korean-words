@@ -186,8 +186,8 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      gap: 10px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(8px);
@@ -230,11 +230,6 @@
 
     .pill-btn:active {
       background: rgba(15, 23, 42, 0.06);
-    }
-
-    .pill-btn.active {
-      background: #fef3c7;
-      color: #b45309;
     }
 
     /* 카테고리 목차 모달 */
@@ -365,7 +360,6 @@
     <button class="icon-btn" id="speakBtn" aria-label="소리 듣기">🔊</button>
     <button class="icon-btn" id="flipBtn" aria-label="카드 뒤집기">↻</button>
     <button class="icon-btn" id="starBtn" aria-label="별표">☆</button>
-    <button class="pill-btn" id="filterBtn" aria-label="별표 모아보기">전체</button>
   </div>
 
   <!-- 카테고리 목차 시트 -->
@@ -385,7 +379,6 @@
     let allWords = [];
     let categories = []; // [{ name, startIndex, count }]
     let starredIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-    let onlyStarred = false;
     let currentIndex = 0;
     let isFlipped = false;
 
@@ -396,7 +389,6 @@
     const sentenceText = document.getElementById('sentenceText');
     const touchArea = document.getElementById('touchArea');
     const starBtn = document.getElementById('starBtn');
-    const filterBtn = document.getElementById('filterBtn');
     const flipBtn = document.getElementById('flipBtn');
     const speakBtn = document.getElementById('speakBtn');
     const tocBtn = document.getElementById('tocBtn');
@@ -488,9 +480,6 @@
         btn.innerHTML = `${cat.name}<span>${cat.count}단어</span>`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          onlyStarred = false;
-          filterBtn.textContent = '전체';
-          filterBtn.classList.remove('active');
           currentIndex = cat.startIndex;
           closeToc();
           renderCard();
@@ -521,29 +510,13 @@
       if (e.target === tocOverlay) closeToc();
     });
 
-    function getActiveList() {
-      if (!onlyStarred) return allWords;
-      return allWords.filter((w) => starredIds.has(w.id));
-    }
-
     function renderCard() {
-      const list = getActiveList();
-
       isFlipped = false;
       card.classList.remove('flipped');
 
-      if (list.length === 0) {
-        wordText.style.fontSize = '1.4rem';
-        wordText.textContent = '별표 친 단어가 없어요';
-        sentenceText.textContent = '';
-        imageBox.innerHTML = '';
-        starBtn.textContent = '☆';
-        starBtn.classList.remove('starred');
-        return;
-      }
-
-      if (currentIndex >= list.length) currentIndex = 0;
-      const item = list[currentIndex];
+      if (allWords.length === 0) return;
+      if (currentIndex >= allWords.length) currentIndex = 0;
+      const item = allWords[currentIndex];
 
       wordText.style.fontSize = '';
       wordText.textContent = item.word;
@@ -568,33 +541,29 @@
     }
 
     function toggleFlip() {
-      const list = getActiveList();
-      if (list.length === 0) return;
+      if (allWords.length === 0) return;
       isFlipped = !isFlipped;
       card.classList.toggle('flipped', isFlipped);
       speakCurrent();
     }
 
     function showNext() {
-      const list = getActiveList();
-      if (list.length === 0) return;
-      currentIndex = (currentIndex + 1) % list.length;
+      if (allWords.length === 0) return;
+      currentIndex = (currentIndex + 1) % allWords.length;
       renderCard();
     }
 
     function showPrev() {
-      const list = getActiveList();
-      if (list.length === 0) return;
-      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      if (allWords.length === 0) return;
+      currentIndex = (currentIndex - 1 + allWords.length) % allWords.length;
       renderCard();
     }
 
     function speakCurrent() {
-      const list = getActiveList();
-      if (!('speechSynthesis' in window) || list.length === 0) return;
+      if (!('speechSynthesis' in window) || allWords.length === 0) return;
       window.speechSynthesis.cancel();
 
-      const item = list[currentIndex];
+      const item = allWords[currentIndex];
       const textToSpeak = isFlipped ? item.sentence : item.word;
       const utterance = new SpeechSynthesisUtterance(textToSpeak);
       utterance.lang = 'ko-KR';
@@ -615,25 +584,15 @@
 
     starBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const list = getActiveList();
-      if (list.length === 0) return;
+      if (allWords.length === 0) return;
 
-      const item = list[currentIndex];
+      const item = allWords[currentIndex];
       if (starredIds.has(item.id)) {
         starredIds.delete(item.id);
       } else {
         starredIds.add(item.id);
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...starredIds]));
-      renderCard();
-    });
-
-    filterBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      onlyStarred = !onlyStarred;
-      currentIndex = 0;
-      filterBtn.textContent = onlyStarred ? `★ ${starredIds.size}` : '전체';
-      filterBtn.classList.toggle('active', onlyStarred);
       renderCard();
     });
 
