@@ -30,7 +30,7 @@
       overflow: hidden;
 
       background-color: #fbfaf2;
-      background-image: url('./bg.png');
+      background-image: url('./bg1.png');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -128,9 +128,9 @@
       padding: 16px;
     }
 
-    /* 앞면: 큰 한글 단어 + 자모음 힌트 */
+    /* 앞면: 큰 한글 단어 + 듣기 / 자모음 버튼 */
     .card-front {
-      gap: 12px;
+      gap: 14px;
     }
 
     .card-front .word-text {
@@ -145,21 +145,39 @@
         0 0 4px rgba(255, 255, 255, 1);
     }
 
-    .jamo-toggle-btn {
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(255, 255, 255, 0.82);
-      color: #475569;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    .front-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .jamo-toggle-btn:active {
-      transform: scale(0.94);
+    .inline-action-btn {
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(255, 255, 255, 0.88);
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease;
+    }
+
+    .inline-action-btn:active {
+      transform: scale(0.93);
+    }
+
+    .inline-action-btn.tts-btn {
+      background: rgba(224, 242, 254, 0.92);
+      border-color: rgba(2, 132, 199, 0.35);
+      color: #0369a1;
     }
 
     .jamo-hint-box {
@@ -169,7 +187,7 @@
       gap: 6px;
       padding: 8px 12px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
       max-width: 100%;
     }
@@ -192,16 +210,16 @@
       color: #0284c7;
     }
 
-    /* 뒷면: 그림(위) + 예문(아래) */
+    /* 뒷면: 그림(위) + 예문(아래) + 듣기 버튼 */
     .card-back {
       transform: rotateY(180deg);
       justify-content: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .image-box {
       width: 100%;
-      height: 52%;
+      height: 48%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -215,13 +233,13 @@
     }
 
     .emoji-display {
-      font-size: clamp(5rem, 22vw, 7.2rem);
+      font-size: clamp(5rem, 22vw, 7rem);
       line-height: 1;
       filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.9));
     }
 
     .sentence-text {
-      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      font-size: clamp(1.22rem, 5vw, 1.6rem);
       font-weight: 700;
       line-height: 1.48;
       color: #1e293b;
@@ -240,17 +258,17 @@
       text-underline-offset: 2px;
     }
 
-    /* 하단 컨트롤 바 */
+    /* 하단 컨트롤 바 (목차 / 뒤집기 / 설정) */
     .mini-controls {
       position: fixed;
       bottom: max(18px, env(safe-area-inset-bottom));
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 10px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
@@ -262,7 +280,7 @@
       font-family: inherit;
       font-size: 1.25rem;
       line-height: 1;
-      padding: 6px 8px;
+      padding: 6px 10px;
       color: #64748b;
       cursor: pointer;
       transition: transform 0.12s ease, color 0.15s ease;
@@ -272,18 +290,14 @@
       transform: scale(0.86);
     }
 
-    .icon-btn.starred {
-      color: #f59e0b;
-    }
-
     .pill-btn {
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #475569;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -439,39 +453,6 @@
       color: #0369a1;
     }
 
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-    }
-
-    .setting-row-text {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #1e293b;
-    }
-
-    .toggle-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: #cbd5e1;
-      color: #334155;
-    }
-
-    .toggle-btn.on {
-      background: #0284c7;
-      color: #ffffff;
-    }
-
     .speed-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -562,23 +543,25 @@
     <div class="card-wrapper" id="card">
       <div class="card-face card-front">
         <div class="word-text" id="wordText"></div>
-        <button class="jamo-toggle-btn" id="jamoBtn" type="button">🧩 글자 나눠보기</button>
+        <div class="front-actions">
+          <button class="inline-action-btn tts-btn" id="frontSpeakBtn" type="button">🔊 듣기</button>
+          <button class="inline-action-btn" id="jamoBtn" type="button">🧩 글자 나눠보기</button>
+        </div>
         <div class="jamo-hint-box" id="jamoHintBox"></div>
       </div>
 
       <div class="card-face card-back">
         <div class="image-box" id="imageBox"></div>
         <p class="sentence-text" id="sentenceText"></p>
+        <button class="inline-action-btn tts-btn" id="backSpeakBtn" type="button">🔊 문장 듣기</button>
       </div>
     </div>
   </main>
 
-  <!-- 하단 컨트롤 바 -->
+  <!-- 하단 컨트롤 바 (목차 / 뒤집기 / 설정) -->
   <div class="mini-controls" id="miniControls">
     <button class="pill-btn" id="tocBtn" aria-label="목차">목차</button>
-    <button class="icon-btn" id="speakBtn" aria-label="소리 듣기">🔊</button>
     <button class="icon-btn" id="flipBtn" aria-label="카드 뒤집기">↻</button>
-    <button class="icon-btn" id="starBtn" aria-label="별표">☆</button>
     <button class="icon-btn" id="settingsBtn" aria-label="설정">⚙️</button>
   </div>
 
@@ -605,17 +588,13 @@
         <div class="setting-label">배경화면 테마</div>
         <div class="theme-grid">
           <button class="option-btn" data-bg="./bg1.png" type="button">동물 친구들</button>
-          <button class="option-btn" data-bg="./bg2.png" type="button">시티 탈것들</button>
-          <button class="option-btn" data-bg="./bg.png" type="button">포켓몬 친구들</button>
+          <button class="option-btn" data-bg="./bg2.png" type="button">시티 탈것</button>
+          <button class="option-btn" data-bg="./bg.png" type="button">포켓몬</button>
         </div>
       </div>
 
       <div class="setting-group">
-        <div class="setting-label">소리 설정</div>
-        <div class="setting-row">
-          <span class="setting-row-text">단어 나올 때 자동 읽기</span>
-          <button class="toggle-btn" id="autoSpeakToggle" type="button">꺼짐</button>
-        </div>
+        <div class="setting-label">말하기 속도</div>
         <div class="speed-grid">
           <button class="option-btn" data-rate="0.7" type="button">느리게 (0.7x)</button>
           <button class="option-btn" data-rate="0.9" type="button">보통 (0.9x)</button>
@@ -635,13 +614,11 @@
   </div>
 
   <script>
-    const STAR_KEY = 'yohan_korean_words_stars_v1';
     const DONE_KEY = 'yohan_korean_words_done_cats_v1';
-    const SETTINGS_KEY = 'yohan_korean_words_settings_v1';
+    const SETTINGS_KEY = 'yohan_korean_words_settings_v2';
 
     const DEFAULT_SETTINGS = {
-      bg: './bg.png',
-      autoSpeak: false,
+      bg: './bg1.png',
       rate: 0.9
     };
 
@@ -653,23 +630,21 @@
 
     let allWords = [];
     let categories = []; // [{ name, startIndex, endIndex, count }]
-    let starredIds = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]'));
     let doneCats = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
     let currentIndex = 0;
     let isFlipped = false;
-    let autoSpeakTimer = null;
 
     const splashScreen = document.getElementById('splashScreen');
     const card = document.getElementById('card');
     const wordText = document.getElementById('wordText');
+    const frontSpeakBtn = document.getElementById('frontSpeakBtn');
+    const backSpeakBtn = document.getElementById('backSpeakBtn');
     const jamoBtn = document.getElementById('jamoBtn');
     const jamoHintBox = document.getElementById('jamoHintBox');
     const imageBox = document.getElementById('imageBox');
     const sentenceText = document.getElementById('sentenceText');
     const touchArea = document.getElementById('touchArea');
-    const starBtn = document.getElementById('starBtn');
     const flipBtn = document.getElementById('flipBtn');
-    const speakBtn = document.getElementById('speakBtn');
     const tocBtn = document.getElementById('tocBtn');
     const settingsBtn = document.getElementById('settingsBtn');
     const tocOverlay = document.getElementById('tocOverlay');
@@ -677,7 +652,6 @@
     const tocList = document.getElementById('tocList');
     const settingsOverlay = document.getElementById('settingsOverlay');
     const settingsCloseBtn = document.getElementById('settingsCloseBtn');
-    const autoSpeakToggle = document.getElementById('autoSpeakToggle');
     const stampOverlay = document.getElementById('stampOverlay');
     const stampDesc = document.getElementById('stampDesc');
     const stampCloseBtn = document.getElementById('stampCloseBtn');
@@ -715,9 +689,6 @@
       document.querySelectorAll('[data-rate]').forEach((btn) => {
         btn.classList.toggle('selected', parseFloat(btn.dataset.rate) === settings.rate);
       });
-
-      autoSpeakToggle.textContent = settings.autoSpeak ? '켜짐' : '꺼짐';
-      autoSpeakToggle.classList.toggle('on', settings.autoSpeak);
     }
 
     function saveSettings() {
@@ -733,7 +704,6 @@
       if (splashClosed || !splashScreen) return;
       splashClosed = true;
       splashScreen.classList.add('hide');
-      if (settings.autoSpeak) scheduleAutoSpeak();
     }
 
     splashScreen.addEventListener('click', (e) => {
@@ -827,7 +797,7 @@
           e.stopPropagation();
           currentIndex = cat.startIndex;
           tocOverlay.classList.remove('open');
-          renderCard(true);
+          renderCard();
         });
         tocList.appendChild(btn);
       });
@@ -849,18 +819,11 @@
       return safeSentence.split(safeWord).join(`<span class="highlight-word">${safeWord}</span>`);
     }
 
-    function scheduleAutoSpeak() {
-      if (autoSpeakTimer) clearTimeout(autoSpeakTimer);
-      if (!settings.autoSpeak || !splashClosed) return;
-      autoSpeakTimer = setTimeout(() => {
-        speakCurrent();
-      }, 300);
-    }
-
-    function renderCard(triggerSpeak = false) {
+    function renderCard() {
       isFlipped = false;
       card.classList.remove('flipped');
       jamoHintBox.classList.remove('show');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
       if (allWords.length === 0) return;
       if (currentIndex >= allWords.length) currentIndex = 0;
@@ -873,7 +836,7 @@
       const parts = decomposeHangul(item.word);
       jamoHintBox.innerHTML = '';
       if (parts.length > 0) {
-        jamoBtn.style.display = 'inline-block';
+        jamoBtn.style.display = 'inline-flex';
         parts.forEach((p) => {
           const chip = document.createElement('span');
           chip.className = 'jamo-chip';
@@ -899,22 +862,13 @@
         emojiDiv.textContent = item.emoji || '❓';
         imageBox.appendChild(emojiDiv);
       }
-
-      const isStarred = starredIds.has(item.id);
-      starBtn.textContent = isStarred ? '★' : '☆';
-      starBtn.classList.toggle('starred', isStarred);
-
-      if (triggerSpeak && settings.autoSpeak) {
-        scheduleAutoSpeak();
-      }
     }
 
     function toggleFlip() {
       if (allWords.length === 0) return;
-      if (autoSpeakTimer) clearTimeout(autoSpeakTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       isFlipped = !isFlipped;
       card.classList.toggle('flipped', isFlipped);
-      speakCurrent();
     }
 
     function showStampModal(catName) {
@@ -940,34 +894,48 @@
       }
 
       currentIndex = (currentIndex + 1) % allWords.length;
-      renderCard(!isLastInCat);
+      renderCard();
     }
 
     function showPrev() {
       if (allWords.length === 0) return;
       currentIndex = (currentIndex - 1 + allWords.length) % allWords.length;
-      renderCard(true);
+      renderCard();
     }
 
-    function speakCurrent() {
-      if (!('speechSynthesis' in window) || allWords.length === 0) return;
+    function speakText(text) {
+      if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
-
-      const item = allWords[currentIndex];
-      const textToSpeak = isFlipped ? item.sentence : item.word;
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ko-KR';
       utterance.rate = settings.rate || 0.9;
       window.speechSynthesis.speak(utterance);
     }
 
-    // 자모음 힌트 버튼 (카드 뒤집힘으로 번지지 않게 차단)
-    jamoBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
+    // 카드 안 버튼들 (누를 때 카드 뒤집힘 방지)
+    function bindSafeButton(el, handler) {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handler();
+      });
+      el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+      el.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+    }
+
+    bindSafeButton(frontSpeakBtn, () => {
+      if (allWords.length === 0) return;
+      speakText(allWords[currentIndex].word);
+    });
+
+    bindSafeButton(backSpeakBtn, () => {
+      if (allWords.length === 0) return;
+      speakText(allWords[currentIndex].sentence);
+    });
+
+    bindSafeButton(jamoBtn, () => {
       jamoHintBox.classList.toggle('show');
     });
-    jamoBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-    jamoBtn.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+
     jamoHintBox.addEventListener('click', (e) => e.stopPropagation());
     jamoHintBox.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
     jamoHintBox.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
@@ -1017,47 +985,18 @@
       });
     });
 
-    autoSpeakToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      settings.autoSpeak = !settings.autoSpeak;
-      saveSettings();
-    });
-
     stampCloseBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       stampOverlay.classList.remove('show');
-      if (settings.autoSpeak) scheduleAutoSpeak();
     });
 
     stampOverlay.addEventListener('click', (e) => {
-      if (e.target === stampOverlay) {
-        stampOverlay.classList.remove('show');
-        if (settings.autoSpeak) scheduleAutoSpeak();
-      }
+      if (e.target === stampOverlay) stampOverlay.classList.remove('show');
     });
 
     flipBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleFlip();
-    });
-
-    speakBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      speakCurrent();
-    });
-
-    starBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (allWords.length === 0) return;
-
-      const item = allWords[currentIndex];
-      if (starredIds.has(item.id)) {
-        starredIds.delete(item.id);
-      } else {
-        starredIds.add(item.id);
-      }
-      localStorage.setItem(STAR_KEY, JSON.stringify([...starredIds]));
-      renderCard(false);
     });
 
     // 모달·컨트롤 바 터치 전파 차단
