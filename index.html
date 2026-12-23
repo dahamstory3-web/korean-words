@@ -147,10 +147,11 @@
 
     .front-actions {
       display: flex;
+      flex-direction: culumn;     
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
     }
 
     .inline-action-btn {
@@ -550,12 +551,15 @@
         <div class="jamo-hint-box" id="jamoHintBox"></div>
       </div>
 
-      <div class="card-face card-back">
-        <div class="image-box" id="imageBox"></div>
-        <p class="sentence-text" id="sentenceText"></p>
-        <button class="inline-action-btn tts-btn" id="backSpeakBtn" type="button">🔊 문장 듣기</button>
+      <div class="card-face card-front">
+        <div class="word-text" id="wordText"></div>
+        <div class="front-actions">
+          <button class="inline-action-btn" id="jamoBtn" type="button">🧩 글자 나눠보기</button>
+          <div class="jamo-hint-box" id="jamoHintBox"></div>
+          <button class="inline-action-btn tts-btn" id="frontSpeakBtn" type="button">🔊 단어 듣기</button>
+        </div>
       </div>
-    </div>
+
   </main>
 
   <!-- 하단 컨트롤 바 (목차 / 뒤집기 / 설정) -->
