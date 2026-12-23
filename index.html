@@ -617,6 +617,7 @@
   <script>
     const DONE_KEY = 'yohan_korean_words_done_cats_v1';
     const SETTINGS_KEY = 'yohan_korean_words_settings_v2';
+    const LAST_INDEX_KEY = 'yohan_korean_words_last_index_v1';
 
     const DEFAULT_SETTINGS = {
       bg: './bg1.png',
@@ -632,8 +633,9 @@
     let allWords = [];
     let categories = []; // [{ name, startIndex, endIndex, count }]
     let doneCats = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
-    let currentIndex = 0;
+    let currentIndex = parseInt(localStorage.getItem(LAST_INDEX_KEY) || '0', 10) || 0;
     let isFlipped = false;
+    let splashClosedAt = 0;
 
     const splashScreen = document.getElementById('splashScreen');
     const card = document.getElementById('card');
@@ -704,15 +706,18 @@
     function closeSplash() {
       if (splashClosed || !splashScreen) return;
       splashClosed = true;
+      splashClosedAt = Date.now();
       splashScreen.classList.add('hide');
     }
 
     splashScreen.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       closeSplash();
     });
 
     splashScreen.addEventListener('touchend', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       closeSplash();
     });
@@ -827,7 +832,9 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
       if (allWords.length === 0) return;
-      if (currentIndex >= allWords.length) currentIndex = 0;
+      if (currentIndex >= allWords.length || currentIndex < 0) currentIndex = 0;
+      localStorage.setItem(LAST_INDEX_KEY, String(currentIndex));
+
       const item = allWords[currentIndex];
 
       wordText.style.fontSize = '';
@@ -866,6 +873,7 @@
     }
 
     function toggleFlip() {
+      if (Date.now() - splashClosedAt < 350) return;
       if (allWords.length === 0) return;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       isFlipped = !isFlipped;
