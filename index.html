@@ -94,7 +94,7 @@
       perspective: 1200px;
       padding: 20px;
       cursor: pointer;
-      touch-action: manipulation;
+      touch-action: none; /* 브라우저 스크롤/새로고침 간섭 차단 */
     }
 
     /* 배경 가운데 빈 구름 영역에 맞춘 투명 카드 */
@@ -435,27 +435,40 @@
       toggleFlip();
     });
 
-    // 모바일 터치: 좌우 스와이프 & 더블탭(톡톡)
+    // 모바일 터치: 좌우 스와이프(이동) + 위아래 스와이프(뒤집기) + 톡톡(뒤집기)
     let touchStartX = 0;
+    let touchStartY = 0;
     let lastTapTime = 0;
 
     touchArea.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     touchArea.addEventListener('touchend', (e) => {
       const diffX = e.changedTouches[0].screenX - touchStartX;
-      // 45px 이상 밀었을 때만 스와이프로 인식
-      if (Math.abs(diffX) > 45) {
+      const diffY = e.changedTouches[0].screenY - touchStartY;
+      const absX = Math.abs(diffX);
+      const absY = Math.abs(diffY);
+
+      // 1) 좌우 스와이프: 이전 / 다음 단어 (40px 이상)
+      if (absX > 40 && absX > absY) {
         if (diffX < 0) showNext();
         else showPrev();
         lastTapTime = 0;
         return;
       }
 
-      // 더블탭 간격을 0.45초로 넉넉하게 완화
+      // 2) 위아래 스와이프: 앞뒤 뒤집기 + 음성 (30px 이상만 밀어도 반응)
+      if (absY > 30 && absY > absX) {
+        toggleFlip();
+        lastTapTime = 0;
+        return;
+      }
+
+      // 3) 톡톡(더블탭): 0.65초 이내로 넉넉하게 인식
       const now = Date.now();
-      if (now - lastTapTime < 450 && now - lastTapTime > 0) {
+      if (now - lastTapTime < 650 && now - lastTapTime > 0) {
         toggleFlip();
         lastTapTime = 0;
       } else {
