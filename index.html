@@ -94,7 +94,7 @@
       perspective: 1200px;
       padding: 20px;
       cursor: pointer;
-      touch-action: none; /* 브라우저 스크롤/새로고침 간섭 차단 */
+      touch-action: none;
     }
 
     /* 배경 가운데 빈 구름 영역에 맞춘 투명 카드 */
@@ -104,7 +104,7 @@
       margin-top: 8dvh;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .card-wrapper.flipped {
@@ -179,56 +179,161 @@
         0 0 4px rgba(255, 255, 255, 1);
     }
 
-    /* 최소한의 하단 컨트롤 (별표 + 별표 모아보기 전환) */
+    /* 하단 컨트롤 바 */
     .mini-controls {
       position: fixed;
       bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 100;
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.1);
     }
 
     .icon-btn {
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       line-height: 1;
-      padding: 4px 6px;
-      color: #94a3b8;
+      padding: 6px 7px;
+      color: #64748b;
       cursor: pointer;
       transition: transform 0.12s ease, color 0.15s ease;
     }
 
     .icon-btn:active {
-      transform: scale(0.88);
+      transform: scale(0.86);
     }
 
     .icon-btn.starred {
       color: #f59e0b;
     }
 
-    .filter-btn {
+    .pill-btn {
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #475569;
-      padding: 4px 8px;
+      padding: 6px 10px;
       border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn:active {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .pill-btn.active {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    /* 카테고리 목차 모달 */
+    #tocOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #tocOverlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .toc-sheet {
+      width: min(100vw, 480px);
+      max-height: 70dvh;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px max(24px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.15);
+      transform: translateY(20px);
+      transition: transform 0.25s ease;
+    }
+
+    #tocOverlay.open .toc-sheet {
+      transform: translateY(0);
+    }
+
+    .toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .toc-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .toc-close {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 1rem;
+      font-weight: 700;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       cursor: pointer;
     }
 
-    .filter-btn.active {
+    .toc-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .toc-item {
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      word-break: keep-all;
+    }
+
+    .toc-item:active {
       background: #fef3c7;
-      color: #b45309;
+      border-color: #f59e0b;
+    }
+
+    .toc-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 3px;
     }
   </style>
 </head>
@@ -254,15 +359,31 @@
     </div>
   </main>
 
+  <!-- 하단 컨트롤 바 -->
   <div class="mini-controls" id="miniControls">
+    <button class="pill-btn" id="tocBtn" aria-label="목차">목차</button>
+    <button class="icon-btn" id="speakBtn" aria-label="소리 듣기">🔊</button>
+    <button class="icon-btn" id="flipBtn" aria-label="카드 뒤집기">↻</button>
     <button class="icon-btn" id="starBtn" aria-label="별표">☆</button>
-    <button class="filter-btn" id="filterBtn" aria-label="별표 모아보기">전체</button>
+    <button class="pill-btn" id="filterBtn" aria-label="별표 모아보기">전체</button>
+  </div>
+
+  <!-- 카테고리 목차 시트 -->
+  <div id="tocOverlay">
+    <div class="toc-sheet" id="tocSheet">
+      <div class="toc-header">
+        <div class="toc-title">카테고리 목차</div>
+        <button class="toc-close" id="tocCloseBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="toc-list" id="tocList"></div>
+    </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'yohan_korean_words_stars_v1';
 
     let allWords = [];
+    let categories = []; // [{ name, startIndex, count }]
     let starredIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     let onlyStarred = false;
     let currentIndex = 0;
@@ -276,6 +397,12 @@
     const touchArea = document.getElementById('touchArea');
     const starBtn = document.getElementById('starBtn');
     const filterBtn = document.getElementById('filterBtn');
+    const flipBtn = document.getElementById('flipBtn');
+    const speakBtn = document.getElementById('speakBtn');
+    const tocBtn = document.getElementById('tocBtn');
+    const tocOverlay = document.getElementById('tocOverlay');
+    const tocCloseBtn = document.getElementById('tocCloseBtn');
+    const tocList = document.getElementById('tocList');
     const miniControls = document.getElementById('miniControls');
 
     // 커스텀 시작 화면 닫기 (톡 치면 즉시 / 3.5초 뒤 자동)
@@ -298,16 +425,40 @@
 
     setTimeout(closeSplash, 3500);
 
-    // 단어 데이터 불러오기
+    // 단어 데이터 불러오기 및 카테고리 목차 생성
     fetch('./data/words.json')
       .then((res) => {
         if (!res.ok) throw new Error('data/words.json 파일을 찾을 수 없습니다.');
         return res.json();
       })
       .then((data) => {
-        allWords = Array.isArray(data)
-          ? data.flatMap((group) => (group.items ? group.items : group))
-          : [];
+        allWords = [];
+        categories = [];
+
+        if (Array.isArray(data)) {
+          const catMap = new Map();
+          data.forEach((entry) => {
+            if (entry && Array.isArray(entry.items)) {
+              const catName = entry.category || entry.title || `묶음 ${categories.length + 1}`;
+              categories.push({
+                name: catName,
+                startIndex: allWords.length,
+                count: entry.items.length
+              });
+              allWords.push(...entry.items);
+            } else if (entry && entry.word) {
+              const catName = entry.category || '기타';
+              if (!catMap.has(catName)) {
+                catMap.set(catName, { name: catName, startIndex: allWords.length, count: 0 });
+                categories.push(catMap.get(catName));
+              }
+              catMap.get(catName).count += 1;
+              allWords.push(entry);
+            }
+          });
+        }
+
+        renderToc();
         if (allWords.length > 0) {
           renderCard();
         }
@@ -317,6 +468,58 @@
         wordText.textContent = 'words.json을 불러오지 못했어요';
         console.error(err);
       });
+
+    function renderToc() {
+      tocList.innerHTML = '';
+      if (categories.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.gridColumn = '1 / -1';
+        empty.style.textAlign = 'center';
+        empty.style.color = '#64748b';
+        empty.style.padding = '16px';
+        empty.textContent = '카테고리 정보가 없어요';
+        tocList.appendChild(empty);
+        return;
+      }
+
+      categories.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.className = 'toc-item';
+        btn.innerHTML = `${cat.name}<span>${cat.count}단어</span>`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          onlyStarred = false;
+          filterBtn.textContent = '전체';
+          filterBtn.classList.remove('active');
+          currentIndex = cat.startIndex;
+          closeToc();
+          renderCard();
+        });
+        tocList.appendChild(btn);
+      });
+    }
+
+    function openToc() {
+      tocOverlay.classList.add('open');
+    }
+
+    function closeToc() {
+      tocOverlay.classList.remove('open');
+    }
+
+    tocBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openToc();
+    });
+
+    tocCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeToc();
+    });
+
+    tocOverlay.addEventListener('click', (e) => {
+      if (e.target === tocOverlay) closeToc();
+    });
 
     function getActiveList() {
       if (!onlyStarred) return allWords;
@@ -399,7 +602,17 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    // 별표 저장 (localStorage)
+    // 하단 버튼 이벤트
+    flipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFlip();
+    });
+
+    speakBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakCurrent();
+    });
+
     starBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const list = getActiveList();
@@ -415,7 +628,6 @@
       renderCard();
     });
 
-    // 전체 / 별표 모아보기 전환
     filterBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       onlyStarred = !onlyStarred;
@@ -425,22 +637,28 @@
       renderCard();
     });
 
-    // 하단 버튼 영역 터치가 카드 더블탭/스와이프로 인식되지 않게 방지
+    // 하단 버튼 및 목차 영역 터치가 카드 터치로 번지지 않게 차단
     miniControls.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
     miniControls.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+    tocOverlay.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+    tocOverlay.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
 
-    // PC 더블클릭
-    touchArea.addEventListener('dblclick', (e) => {
-      e.preventDefault();
+    // PC 클릭
+    let usedTouch = false;
+    touchArea.addEventListener('click', () => {
+      if (usedTouch) {
+        usedTouch = false;
+        return;
+      }
       toggleFlip();
     });
 
-    // 모바일 터치: 좌우 스와이프(이동) + 위아래 스와이프(뒤집기) + 톡톡(뒤집기)
+    // 모바일 터치: 좌우 스와이프(이동) + 위아래 스와이프(뒤집기) + 한 번 톡(뒤집기)
     let touchStartX = 0;
     let touchStartY = 0;
-    let lastTapTime = 0;
 
     touchArea.addEventListener('touchstart', (e) => {
+      usedTouch = true;
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
@@ -455,25 +673,17 @@
       if (absX > 40 && absX > absY) {
         if (diffX < 0) showNext();
         else showPrev();
-        lastTapTime = 0;
         return;
       }
 
-      // 2) 위아래 스와이프: 앞뒤 뒤집기 + 음성 (30px 이상만 밀어도 반응)
+      // 2) 위아래 스와이프: 앞뒤 뒤집기 + 소리 (30px 이상)
       if (absY > 30 && absY > absX) {
         toggleFlip();
-        lastTapTime = 0;
         return;
       }
 
-      // 3) 톡톡(더블탭): 0.65초 이내로 넉넉하게 인식
-      const now = Date.now();
-      if (now - lastTapTime < 650 && now - lastTapTime > 0) {
-        toggleFlip();
-        lastTapTime = 0;
-      } else {
-        lastTapTime = now;
-      }
+      // 3) 한 번 톡(싱글탭): 즉시 앞뒤 뒤집기 + 소리
+      toggleFlip();
     }, { passive: true });
   </script>
 </body>
