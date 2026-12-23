@@ -34,6 +34,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      transition: background-image 0.25s ease;
     }
 
     /* 커스텀 시작 화면(스플래시) */
@@ -100,7 +101,7 @@
     /* 배경 가운데 빈 구름 영역에 맞춘 투명 카드 */
     .card-wrapper {
       width: min(76vw, 360px);
-      height: min(44dvh, 360px);
+      height: min(46dvh, 380px);
       margin-top: 8dvh;
       position: relative;
       transform-style: preserve-3d;
@@ -127,16 +128,68 @@
       padding: 16px;
     }
 
-    /* 앞면: 큰 한글 단어 */
+    /* 앞면: 큰 한글 단어 + 자모음 힌트 */
+    .card-front {
+      gap: 12px;
+    }
+
     .card-front .word-text {
       font-size: clamp(3.2rem, 15vw, 5.2rem);
       font-weight: 900;
       letter-spacing: 0.03em;
       color: #0f172a;
       word-break: keep-all;
+      line-height: 1.15;
       text-shadow:
         0 0 12px rgba(255, 255, 255, 0.95),
         0 0 4px rgba(255, 255, 255, 1);
+    }
+
+    .jamo-toggle-btn {
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(255, 255, 255, 0.82);
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .jamo-toggle-btn:active {
+      transform: scale(0.94);
+    }
+
+    .jamo-hint-box {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      max-width: 100%;
+    }
+
+    .jamo-hint-box.show {
+      display: flex;
+    }
+
+    .jamo-chip {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .jamo-chip strong {
+      color: #0284c7;
     }
 
     /* 뒷면: 그림(위) + 예문(아래) */
@@ -148,7 +201,7 @@
 
     .image-box {
       width: 100%;
-      height: 55%;
+      height: 52%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -170,13 +223,21 @@
     .sentence-text {
       font-size: clamp(1.25rem, 5vw, 1.65rem);
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.48;
       color: #1e293b;
       word-break: keep-all;
       margin: 0;
       text-shadow:
         0 0 10px rgba(255, 255, 255, 0.98),
         0 0 4px rgba(255, 255, 255, 1);
+    }
+
+    .highlight-word {
+      color: #ea580c;
+      text-decoration: underline;
+      text-decoration-color: rgba(234, 88, 12, 0.35);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 2px;
     }
 
     /* 하단 컨트롤 바 */
@@ -186,22 +247,22 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
     }
 
     .icon-btn {
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       line-height: 1;
-      padding: 6px 7px;
+      padding: 6px 8px;
       color: #64748b;
       cursor: pointer;
       transition: transform 0.12s ease, color 0.15s ease;
@@ -232,8 +293,8 @@
       background: rgba(15, 23, 42, 0.06);
     }
 
-    /* 카테고리 목차 모달 */
-    #tocOverlay {
+    /* 공통 바텀 시트 모달 (목차 / 설정) */
+    .sheet-overlay {
       position: fixed;
       inset: 0;
       z-index: 5000;
@@ -247,45 +308,45 @@
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    #tocOverlay.open {
+    .sheet-overlay.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
 
-    .toc-sheet {
+    .sheet-panel {
       width: min(100vw, 480px);
-      max-height: 70dvh;
+      max-height: 75dvh;
       background: #ffffff;
       border-radius: 24px 24px 0 0;
       padding: 20px 18px max(24px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.15);
       transform: translateY(20px);
       transition: transform 0.25s ease;
     }
 
-    #tocOverlay.open .toc-sheet {
+    .sheet-overlay.open .sheet-panel {
       transform: translateY(0);
     }
 
-    .toc-header {
+    .sheet-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 4px 6px;
+      padding: 0 4px 8px;
       border-bottom: 1px solid #e2e8f0;
     }
 
-    .toc-title {
+    .sheet-title {
       font-size: 1.1rem;
       font-weight: 900;
       color: #0f172a;
     }
 
-    .toc-close {
+    .sheet-close {
       border: none;
       background: #f1f5f9;
       color: #475569;
@@ -297,6 +358,7 @@
       cursor: pointer;
     }
 
+    /* 목차 리스트 */
     .toc-list {
       overflow-y: auto;
       display: grid;
@@ -317,6 +379,7 @@
       text-align: center;
       cursor: pointer;
       word-break: keep-all;
+      position: relative;
     }
 
     .toc-item:active {
@@ -324,11 +387,165 @@
       border-color: #f59e0b;
     }
 
+    .toc-item.done {
+      background: #fefce8;
+      border-color: #facc15;
+    }
+
     .toc-item span {
       display: block;
       font-size: 0.78rem;
       color: #64748b;
       margin-top: 3px;
+    }
+
+    /* 설정 시트 내부 */
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-label {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #334155;
+      padding-left: 2px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .option-btn {
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .setting-row-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .toggle-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #cbd5e1;
+      color: #334155;
+    }
+
+    .toggle-btn.on {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .speed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* 카테고리 완주 칭찬 도장 오버레이 */
+    #stampOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #stampOverlay.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .stamp-card {
+      background: #fffbeb;
+      border: 4px solid #f59e0b;
+      border-radius: 28px;
+      padding: 28px 30px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.2);
+      max-width: min(84vw, 320px);
+      animation: popStamp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popStamp {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .stamp-emoji {
+      font-size: 3.6rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .stamp-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #b45309;
+      margin-bottom: 6px;
+    }
+
+    .stamp-desc {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #78350f;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .stamp-btn {
+      border: none;
+      background: #f59e0b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 10px 24px;
+      border-radius: 999px;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -345,6 +562,8 @@
     <div class="card-wrapper" id="card">
       <div class="card-face card-front">
         <div class="word-text" id="wordText"></div>
+        <button class="jamo-toggle-btn" id="jamoBtn" type="button">🧩 글자 나눠보기</button>
+        <div class="jamo-hint-box" id="jamoHintBox"></div>
       </div>
 
       <div class="card-face card-back">
@@ -360,31 +579,91 @@
     <button class="icon-btn" id="speakBtn" aria-label="소리 듣기">🔊</button>
     <button class="icon-btn" id="flipBtn" aria-label="카드 뒤집기">↻</button>
     <button class="icon-btn" id="starBtn" aria-label="별표">☆</button>
+    <button class="icon-btn" id="settingsBtn" aria-label="설정">⚙️</button>
   </div>
 
   <!-- 카테고리 목차 시트 -->
-  <div id="tocOverlay">
-    <div class="toc-sheet" id="tocSheet">
-      <div class="toc-header">
-        <div class="toc-title">카테고리 목차</div>
-        <button class="toc-close" id="tocCloseBtn" aria-label="닫기">✕</button>
+  <div class="sheet-overlay" id="tocOverlay">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <div class="sheet-title">카테고리 목차</div>
+        <button class="sheet-close" id="tocCloseBtn" aria-label="닫기">✕</button>
       </div>
       <div class="toc-list" id="tocList"></div>
     </div>
   </div>
 
+  <!-- 설정 시트 -->
+  <div class="sheet-overlay" id="settingsOverlay">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <div class="sheet-title">설정</div>
+        <button class="sheet-close" id="settingsCloseBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">배경화면 테마</div>
+        <div class="theme-grid">
+          <button class="option-btn" data-bg="./bg.png" type="button">포켓몬</button>
+          <button class="option-btn" data-bg="./bg2.png" type="button">동물 친구들</button>
+          <button class="option-btn" data-bg="./bg3.png" type="button">시티 탈것</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">소리 설정</div>
+        <div class="setting-row">
+          <span class="setting-row-text">단어 나올 때 자동 읽기</span>
+          <button class="toggle-btn" id="autoSpeakToggle" type="button">꺼짐</button>
+        </div>
+        <div class="speed-grid">
+          <button class="option-btn" data-rate="0.7" type="button">느리게 (0.7x)</button>
+          <button class="option-btn" data-rate="0.9" type="button">보통 (0.9x)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카테고리 완주 칭찬 도장 -->
+  <div id="stampOverlay">
+    <div class="stamp-card">
+      <div class="stamp-emoji">🏆⭐</div>
+      <div class="stamp-title">참 잘했어요!</div>
+      <div class="stamp-desc" id="stampDesc">한 묶음을 끝까지 다 읽었어요!</div>
+      <button class="stamp-btn" id="stampCloseBtn" type="button">계속하기</button>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = 'yohan_korean_words_stars_v1';
+    const STAR_KEY = 'yohan_korean_words_stars_v1';
+    const DONE_KEY = 'yohan_korean_words_done_cats_v1';
+    const SETTINGS_KEY = 'yohan_korean_words_settings_v1';
+
+    const DEFAULT_SETTINGS = {
+      bg: './bg.png',
+      autoSpeak: false,
+      rate: 0.9
+    };
+
+    let settings = Object.assign(
+      {},
+      DEFAULT_SETTINGS,
+      JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')
+    );
 
     let allWords = [];
-    let categories = []; // [{ name, startIndex, count }]
-    let starredIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let categories = []; // [{ name, startIndex, endIndex, count }]
+    let starredIds = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]'));
+    let doneCats = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
     let currentIndex = 0;
     let isFlipped = false;
+    let autoSpeakTimer = null;
 
     const splashScreen = document.getElementById('splashScreen');
     const card = document.getElementById('card');
     const wordText = document.getElementById('wordText');
+    const jamoBtn = document.getElementById('jamoBtn');
+    const jamoHintBox = document.getElementById('jamoHintBox');
     const imageBox = document.getElementById('imageBox');
     const sentenceText = document.getElementById('sentenceText');
     const touchArea = document.getElementById('touchArea');
@@ -392,17 +671,69 @@
     const flipBtn = document.getElementById('flipBtn');
     const speakBtn = document.getElementById('speakBtn');
     const tocBtn = document.getElementById('tocBtn');
+    const settingsBtn = document.getElementById('settingsBtn');
     const tocOverlay = document.getElementById('tocOverlay');
     const tocCloseBtn = document.getElementById('tocCloseBtn');
     const tocList = document.getElementById('tocList');
+    const settingsOverlay = document.getElementById('settingsOverlay');
+    const settingsCloseBtn = document.getElementById('settingsCloseBtn');
+    const autoSpeakToggle = document.getElementById('autoSpeakToggle');
+    const stampOverlay = document.getElementById('stampOverlay');
+    const stampDesc = document.getElementById('stampDesc');
+    const stampCloseBtn = document.getElementById('stampCloseBtn');
     const miniControls = document.getElementById('miniControls');
 
-    // 커스텀 시작 화면 닫기 (톡 치면 즉시 / 3.5초 뒤 자동)
+    // 한글 자모음 분해 테이블
+    const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const JUNGSUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+    const JONGSUNG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+    function decomposeHangul(word) {
+      const result = [];
+      for (const ch of word) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          const offset = code - 0xAC00;
+          const cho = CHOSUNG[Math.floor(offset / 588)];
+          const jung = JUNGSUNG[Math.floor((offset % 588) / 28)];
+          const jong = JONGSUNG[offset % 28];
+          const formula = jong ? `${cho} + ${jung} + ${jong}` : `${cho} + ${jung}`;
+          result.push({ char: ch, formula });
+        }
+      }
+      return result;
+    }
+
+    // 설정 적용 & UI 동기화
+    function applySettings() {
+      document.body.style.backgroundImage = `url('${settings.bg}')`;
+
+      document.querySelectorAll('[data-bg]').forEach((btn) => {
+        btn.classList.toggle('selected', btn.dataset.bg === settings.bg);
+      });
+
+      document.querySelectorAll('[data-rate]').forEach((btn) => {
+        btn.classList.toggle('selected', parseFloat(btn.dataset.rate) === settings.rate);
+      });
+
+      autoSpeakToggle.textContent = settings.autoSpeak ? '켜짐' : '꺼짐';
+      autoSpeakToggle.classList.toggle('on', settings.autoSpeak);
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      applySettings();
+    }
+
+    applySettings();
+
+    // 커스텀 시작 화면 닫기
     let splashClosed = false;
     function closeSplash() {
       if (splashClosed || !splashScreen) return;
       splashClosed = true;
       splashScreen.classList.add('hide');
+      if (settings.autoSpeak) scheduleAutoSpeak();
     }
 
     splashScreen.addEventListener('click', (e) => {
@@ -432,19 +763,28 @@
           data.forEach((entry) => {
             if (entry && Array.isArray(entry.items)) {
               const catName = entry.category || entry.title || `묶음 ${categories.length + 1}`;
+              const startIndex = allWords.length;
+              allWords.push(...entry.items);
               categories.push({
                 name: catName,
-                startIndex: allWords.length,
+                startIndex,
+                endIndex: allWords.length - 1,
                 count: entry.items.length
               });
-              allWords.push(...entry.items);
             } else if (entry && entry.word) {
               const catName = entry.category || '기타';
               if (!catMap.has(catName)) {
-                catMap.set(catName, { name: catName, startIndex: allWords.length, count: 0 });
+                catMap.set(catName, {
+                  name: catName,
+                  startIndex: allWords.length,
+                  endIndex: allWords.length,
+                  count: 0
+                });
                 categories.push(catMap.get(catName));
               }
-              catMap.get(catName).count += 1;
+              const catObj = catMap.get(catName);
+              catObj.endIndex = allWords.length;
+              catObj.count += 1;
               allWords.push(entry);
             }
           });
@@ -461,6 +801,10 @@
         console.error(err);
       });
 
+    function getCategoryByIndex(idx) {
+      return categories.find((cat) => idx >= cat.startIndex && idx <= cat.endIndex);
+    }
+
     function renderToc() {
       tocList.innerHTML = '';
       if (categories.length === 0) {
@@ -476,43 +820,47 @@
 
       categories.forEach((cat) => {
         const btn = document.createElement('button');
-        btn.className = 'toc-item';
-        btn.innerHTML = `${cat.name}<span>${cat.count}단어</span>`;
+        const isDone = doneCats.has(cat.name);
+        btn.className = 'toc-item' + (isDone ? ' done' : '');
+        btn.innerHTML = `${cat.name}<span>${cat.count}단어${isDone ? ' · ⭐ 완료' : ''}</span>`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           currentIndex = cat.startIndex;
-          closeToc();
-          renderCard();
+          tocOverlay.classList.remove('open');
+          renderCard(true);
         });
         tocList.appendChild(btn);
       });
     }
 
-    function openToc() {
-      tocOverlay.classList.add('open');
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function closeToc() {
-      tocOverlay.classList.remove('open');
+    function renderSentenceWithHighlight(sentence, word) {
+      if (!sentence) return '';
+      const safeSentence = escapeHtml(sentence);
+      if (!word || !sentence.includes(word)) return safeSentence;
+      const safeWord = escapeHtml(word);
+      return safeSentence.split(safeWord).join(`<span class="highlight-word">${safeWord}</span>`);
     }
 
-    tocBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openToc();
-    });
+    function scheduleAutoSpeak() {
+      if (autoSpeakTimer) clearTimeout(autoSpeakTimer);
+      if (!settings.autoSpeak || !splashClosed) return;
+      autoSpeakTimer = setTimeout(() => {
+        speakCurrent();
+      }, 300);
+    }
 
-    tocCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeToc();
-    });
-
-    tocOverlay.addEventListener('click', (e) => {
-      if (e.target === tocOverlay) closeToc();
-    });
-
-    function renderCard() {
+    function renderCard(triggerSpeak = false) {
       isFlipped = false;
       card.classList.remove('flipped');
+      jamoHintBox.classList.remove('show');
 
       if (allWords.length === 0) return;
       if (currentIndex >= allWords.length) currentIndex = 0;
@@ -520,7 +868,24 @@
 
       wordText.style.fontSize = '';
       wordText.textContent = item.word;
-      sentenceText.textContent = item.sentence;
+
+      // 자모음 분해 칩 갱신
+      const parts = decomposeHangul(item.word);
+      jamoHintBox.innerHTML = '';
+      if (parts.length > 0) {
+        jamoBtn.style.display = 'inline-block';
+        parts.forEach((p) => {
+          const chip = document.createElement('span');
+          chip.className = 'jamo-chip';
+          chip.innerHTML = `${p.formula} = <strong>${p.char}</strong>`;
+          jamoHintBox.appendChild(chip);
+        });
+      } else {
+        jamoBtn.style.display = 'none';
+      }
+
+      // 뒷면 예문 핵심 단어 강조
+      sentenceText.innerHTML = renderSentenceWithHighlight(item.sentence, item.word);
 
       imageBox.innerHTML = '';
       if (item.image && item.image.trim() !== '') {
@@ -538,25 +903,50 @@
       const isStarred = starredIds.has(item.id);
       starBtn.textContent = isStarred ? '★' : '☆';
       starBtn.classList.toggle('starred', isStarred);
+
+      if (triggerSpeak && settings.autoSpeak) {
+        scheduleAutoSpeak();
+      }
     }
 
     function toggleFlip() {
       if (allWords.length === 0) return;
+      if (autoSpeakTimer) clearTimeout(autoSpeakTimer);
       isFlipped = !isFlipped;
       card.classList.toggle('flipped', isFlipped);
       speakCurrent();
     }
 
+    function showStampModal(catName) {
+      stampDesc.textContent = `'${catName}' ${getCategoryCount(catName)}단어를 끝까지 다 읽었어요!`;
+      stampOverlay.classList.add('show');
+    }
+
+    function getCategoryCount(catName) {
+      const cat = categories.find((c) => c.name === catName);
+      return cat ? cat.count : '';
+    }
+
     function showNext() {
       if (allWords.length === 0) return;
+      const prevCat = getCategoryByIndex(currentIndex);
+      const isLastInCat = prevCat && currentIndex === prevCat.endIndex;
+
+      if (isLastInCat) {
+        doneCats.add(prevCat.name);
+        localStorage.setItem(DONE_KEY, JSON.stringify([...doneCats]));
+        renderToc();
+        showStampModal(prevCat.name);
+      }
+
       currentIndex = (currentIndex + 1) % allWords.length;
-      renderCard();
+      renderCard(!isLastInCat);
     }
 
     function showPrev() {
       if (allWords.length === 0) return;
       currentIndex = (currentIndex - 1 + allWords.length) % allWords.length;
-      renderCard();
+      renderCard(true);
     }
 
     function speakCurrent() {
@@ -567,11 +957,85 @@
       const textToSpeak = isFlipped ? item.sentence : item.word;
       const utterance = new SpeechSynthesisUtterance(textToSpeak);
       utterance.lang = 'ko-KR';
-      utterance.rate = 0.85;
+      utterance.rate = settings.rate || 0.9;
       window.speechSynthesis.speak(utterance);
     }
 
+    // 자모음 힌트 버튼 (카드 뒤집힘으로 번지지 않게 차단)
+    jamoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      jamoHintBox.classList.toggle('show');
+    });
+    jamoBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+    jamoBtn.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+    jamoHintBox.addEventListener('click', (e) => e.stopPropagation());
+    jamoHintBox.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+    jamoHintBox.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+
     // 하단 버튼 이벤트
+    tocBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      tocOverlay.classList.add('open');
+    });
+
+    tocCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      tocOverlay.classList.remove('open');
+    });
+
+    tocOverlay.addEventListener('click', (e) => {
+      if (e.target === tocOverlay) tocOverlay.classList.remove('open');
+    });
+
+    settingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      settingsOverlay.classList.add('open');
+    });
+
+    settingsCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      settingsOverlay.classList.remove('open');
+    });
+
+    settingsOverlay.addEventListener('click', (e) => {
+      if (e.target === settingsOverlay) settingsOverlay.classList.remove('open');
+    });
+
+    document.querySelectorAll('[data-bg]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        settings.bg = btn.dataset.bg;
+        saveSettings();
+      });
+    });
+
+    document.querySelectorAll('[data-rate]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        settings.rate = parseFloat(btn.dataset.rate);
+        saveSettings();
+      });
+    });
+
+    autoSpeakToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      settings.autoSpeak = !settings.autoSpeak;
+      saveSettings();
+    });
+
+    stampCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stampOverlay.classList.remove('show');
+      if (settings.autoSpeak) scheduleAutoSpeak();
+    });
+
+    stampOverlay.addEventListener('click', (e) => {
+      if (e.target === stampOverlay) {
+        stampOverlay.classList.remove('show');
+        if (settings.autoSpeak) scheduleAutoSpeak();
+      }
+    });
+
     flipBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleFlip();
@@ -592,15 +1056,15 @@
       } else {
         starredIds.add(item.id);
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...starredIds]));
-      renderCard();
+      localStorage.setItem(STAR_KEY, JSON.stringify([...starredIds]));
+      renderCard(false);
     });
 
-    // 하단 버튼 및 목차 영역 터치가 카드 터치로 번지지 않게 차단
-    miniControls.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-    miniControls.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
-    tocOverlay.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-    tocOverlay.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+    // 모달·컨트롤 바 터치 전파 차단
+    [miniControls, tocOverlay, settingsOverlay, stampOverlay].forEach((el) => {
+      el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+      el.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+    });
 
     // PC 클릭
     let usedTouch = false;
@@ -628,20 +1092,17 @@
       const absX = Math.abs(diffX);
       const absY = Math.abs(diffY);
 
-      // 1) 좌우 스와이프: 이전 / 다음 단어 (40px 이상)
       if (absX > 40 && absX > absY) {
         if (diffX < 0) showNext();
         else showPrev();
         return;
       }
 
-      // 2) 위아래 스와이프: 앞뒤 뒤집기 + 소리 (30px 이상)
       if (absY > 30 && absY > absX) {
         toggleFlip();
         return;
       }
 
-      // 3) 한 번 톡(싱글탭): 즉시 앞뒤 뒤집기 + 소리
       toggleFlip();
     }, { passive: true });
   </script>
