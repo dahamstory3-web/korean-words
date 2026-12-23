@@ -128,7 +128,7 @@
       padding: 16px;
     }
 
-    /* 앞면: 큰 한글 단어 + 듣기 / 자모음 버튼 */
+    /* 앞면: 큰 한글 단어 + 자모음 / 듣기 세로 배치 */
     .card-front {
       gap: 14px;
     }
@@ -147,7 +147,7 @@
 
     .front-actions {
       display: flex;
-      flex-direction: culumn;     
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 10px;
@@ -159,9 +159,9 @@
       background: rgba(255, 255, 255, 0.88);
       color: #334155;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 6px 13px;
+      padding: 7px 15px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
@@ -211,7 +211,7 @@
       color: #0284c7;
     }
 
-    /* 뒷면: 그림(위) + 예문(아래) + 듣기 버튼 */
+    /* 뒷면: 그림(위) + 예문(아래) + 문장 듣기 버튼 */
     .card-back {
       transform: rotateY(180deg);
       justify-content: center;
@@ -545,21 +545,18 @@
       <div class="card-face card-front">
         <div class="word-text" id="wordText"></div>
         <div class="front-actions">
-          <button class="inline-action-btn tts-btn" id="frontSpeakBtn" type="button">🔊 듣기</button>
-          <button class="inline-action-btn" id="jamoBtn" type="button">🧩 글자 나눠보기</button>
-        </div>
-        <div class="jamo-hint-box" id="jamoHintBox"></div>
-      </div>
-
-      <div class="card-face card-front">
-        <div class="word-text" id="wordText"></div>
-        <div class="front-actions">
           <button class="inline-action-btn" id="jamoBtn" type="button">🧩 글자 나눠보기</button>
           <div class="jamo-hint-box" id="jamoHintBox"></div>
           <button class="inline-action-btn tts-btn" id="frontSpeakBtn" type="button">🔊 단어 듣기</button>
         </div>
       </div>
 
+      <div class="card-face card-back">
+        <div class="image-box" id="imageBox"></div>
+        <p class="sentence-text" id="sentenceText"></p>
+        <button class="inline-action-btn tts-btn" id="backSpeakBtn" type="button">🔊 문장 듣기</button>
+      </div>
+    </div>
   </main>
 
   <!-- 하단 컨트롤 바 (목차 / 뒤집기 / 설정) -->
