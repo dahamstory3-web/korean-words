@@ -3,16 +3,16 @@
     "set": 1,
     "title": "1세트 · 맛있는 음식과 과일",
     "items": [
-      { "id": 1, "word": "사과", "emoji": "🍎", "image": "", "sentence": "빨간 사과가 아삭하고 달콤해요." },
-      { "id": 2, "word": "수박", "emoji": "🍉", "image": "", "sentence": "시원한 수박을 한 입 베어 물었어요." },
-      { "id": 3, "word": "딸기", "emoji": "🍓", "image": "", "sentence": "새콤달콤한 딸기를 그릇에 담았어요." },
-      { "id": 4, "word": "바나나", "emoji": "🍌", "image": "", "sentence": "노란 바나나 껍질을 쭉 벗겨 먹어요." },
-      { "id": 5, "word": "포도", "emoji": "🍇", "image": "", "sentence": "동그란 포도 알을 하나씩 따 먹어요." },
-      { "id": 6, "word": "김밥", "emoji": "🍙", "image": "", "sentence": "소풍 갈 때 맛있는 김밥을 싸 갔어요." },
-      { "id": 7, "word": "달걀", "emoji": "🥚", "image": "", "sentence": "따끈하게 삶은 달걀을 까서 먹어요." },
-      { "id": 8, "word": "식빵", "emoji": "🍞", "image": "", "sentence": "부드러운 식빵에 딸기잼을 발랐어요." },
-      { "id": 9, "word": "우유", "emoji": "🥛", "image": "", "sentence": "아침마다 흰 우유를 컵에 따라 마셔요." },
-      { "id": 10, "word": "만두", "emoji": "🥟", "image": "", "sentence": "뜨끈한 국물에 만두를 넣어 먹어요." }
+      { "id": 1, "word": "사과", "emoji": "🍎", "image": "./images/1.png", "sentence": "빨간 사과가 아삭하고 달콤해요." },
+      { "id": 2, "word": "수박", "emoji": "🍉", "image": "./images/2.png", "sentence": "시원한 수박을 한 입 베어 물었어요." },
+      { "id": 3, "word": "딸기", "emoji": "🍓", "image": "./images/3.png", "sentence": "새콤달콤한 딸기를 그릇에 담았어요." },
+      { "id": 4, "word": "바나나", "emoji": "🍌", "image": "./images/4.png", "sentence": "노란 바나나 껍질을 쭉 벗겨 먹어요." },
+      { "id": 5, "word": "포도", "emoji": "🍇", "image": "./images/5.png", "sentence": "동그란 포도 알을 하나씩 따 먹어요." },
+      { "id": 6, "word": "김밥", "emoji": "🍙", "image": "./images/6.png", "sentence": "소풍 갈 때 맛있는 김밥을 싸 갔어요." },
+      { "id": 7, "word": "달걀", "emoji": "🥚", "image": "./images/7.png", "sentence": "따끈하게 삶은 달걀을 까서 먹어요." },
+      { "id": 8, "word": "식빵", "emoji": "🍞", "image": "./images/8.png ", "sentence": "부드러운 식빵에 딸기잼을 발랐어요." },
+      { "id": 9, "word": "우유", "emoji": "🥛", "image": "./images/9.png", "sentence": "아침마다 흰 우유를 컵에 따라 마셔요." },
+      { "id": 10, "word": "만두", "emoji": "🥟", "image": "./images/10.png", "sentence": "뜨끈한 국물에 만두를 넣어 먹어요." }
     ]
   },
   {
