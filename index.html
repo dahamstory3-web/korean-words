@@ -98,11 +98,6 @@
       touch-action: none;
     }
 
-    .sentence {
-     word-break: keep-all; /* 단어 중간이 끊기지 않고 띄어쓰기 단위로만 줄바꿈 */
-     overflow-wrap: break-word;
-     white-space: pre-line;
-    }
 
     /* 배경 가운데 빈 구름 영역에 맞춘 투명 카드 */
     .card-wrapper {
@@ -255,6 +250,7 @@
       text-shadow:
         0 0 10px rgba(255, 255, 255, 0.98),
         0 0 4px rgba(255, 255, 255, 1);
+         white-space: pre-line;
     }
 
     .highlight-word {
