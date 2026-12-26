@@ -1,1184 +1,723 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="google" content="notranslate" />
   <title>요한이의 첫 한글 단어장</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Material Symbols Rounded (M3 표준 아이콘) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet" />
+
   <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+    /* Material Design 3 컬러 토큰 (유아용 그림책 스킨) */
+    :root {
+      --md-surface: #fbfaf2;
+      --md-surface-container: rgba(255, 255, 255, 0.92);
+      --md-primary: #4c7ea3;
+      --md-primary-container: #e3f1fc;
+      --md-secondary: #d96b27;
+      --md-on-surface: #283342;
+      --md-outline: #e4dec8;
+    }
+
+    /* 티니핑 테마 컬러 토큰 */
+    body.theme-teenieping {
+      --md-surface: #fff5f8;
+      --md-primary: #d65a8e;
+      --md-primary-container: #ffe4ef;
+      --md-secondary: #8a56d9;
+      --md-outline: #f5d5e2;
     }
 
     body {
+      font-family: 'Jua', sans-serif;
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
       margin: 0;
-      padding: 0;
-      font-family: 'Noto Sans KR', sans-serif;
-      color: #1e293b;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       min-height: 100dvh;
-      overflow: hidden;
-
-      background-color: #fbfaf2;
-      background-image: url('./bg1.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      transition: background-image 0.25s ease;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      transition: background 0.35s ease;
     }
 
-    /* 커스텀 시작 화면(스플래시) */
-    #splashScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background-color: #fbfaf2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+    /* 배경 그라데이션 */
+    .bg-animal {
+      background: radial-gradient(circle at 50% 38%, #fffdf5 0%, #fbf6e3 58%, #f3ecd4 100%);
+    }
+    .bg-teenieping {
+      background: radial-gradient(circle at 50% 38%, #fffafd 0%, #ffeef5 58%, #f9e2ee 100%);
     }
 
-    #splashScreen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    #splashScreen img {
-      width: min(56vw, 240px);
-      height: min(56vw, 240px);
-      object-fit: contain;
-      border-radius: 28px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-    }
-
-    #splashScreen .splash-title {
-      font-size: clamp(1.5rem, 6vw, 2.1rem);
-      font-weight: 900;
-      color: #0f172a;
-    }
-
-    #splashScreen .splash-hint {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #64748b;
-      animation: pulseHint 1.4s ease-in-out infinite;
-    }
-
-    @keyframes pulseHint {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
-
-    main {
-      width: 100%;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      perspective: 1200px;
-      padding: 20px;
-      cursor: pointer;
-      touch-action: none;
-    }
-
-
-    /* 배경 가운데 빈 구름 영역에 맞춘 투명 카드 */
-    .card-wrapper {
-      width: min(76vw, 360px);
-      height: min(46dvh, 380px);
-      margin-top: 8dvh;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    .card-wrapper.flipped {
-      transform: rotateY(180deg);
-    }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px;
-    }
-
-    /* 앞면: 큰 한글 단어 + 자모음 / 듣기 세로 배치 */
-    .card-front {
-      gap: 14px;
-    }
-
-    .card-front .word-text {
-      font-size: clamp(3.2rem, 15vw, 5.2rem);
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      color: #0f172a;
-      word-break: keep-all;
-      line-height: 1.15;
-      text-shadow:
-        0 0 12px rgba(255, 255, 255, 0.95),
-        0 0 4px rgba(255, 255, 255, 1);
-    }
-
-    .front-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .inline-action-btn {
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(255, 255, 255, 0.88);
-      color: #334155;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 7px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.12s ease;
-    }
-
-    .inline-action-btn:active {
-      transform: scale(0.93);
-    }
-
-    .inline-action-btn.tts-btn {
-      background: rgba(224, 242, 254, 0.92);
-      border-color: rgba(2, 132, 199, 0.35);
-      color: #0369a1;
-    }
-
-    .jamo-hint-box {
-      display: none;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
-      max-width: 100%;
-    }
-
-    .jamo-hint-box.show {
-      display: flex;
-    }
-
-    .jamo-chip {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #334155;
-      background: #f1f5f9;
-      padding: 3px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .jamo-chip strong {
-      color: #0284c7;
-    }
-
-    /* 뒷면: 그림(위) + 예문(아래) + 문장 듣기 버튼 */
-    .card-back {
-      transform: rotateY(180deg);
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .image-box {
-      width: 100%;
-      height: 48%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .image-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 16px;
-    }
-
-    .emoji-display {
-      font-size: clamp(5rem, 22vw, 7rem);
+    /* Material Symbols 기본 스타일 */
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
       line-height: 1;
-      filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.9));
     }
 
+    /* 문장 줄바꿈(\n 유지) 및 하이라이트 */
     .sentence-text {
-      font-size: clamp(1.22rem, 5vw, 1.6rem);
-      font-weight: 700;
+      white-space: pre-line;
+      word-break: keep-all;
       line-height: 1.48;
-      color: #1e293b;
-      word-break: keep-all;
-      margin: 0;
-      text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.98),
-        0 0 4px rgba(255, 255, 255, 1);
-         white-space: pre-line;
+    }
+    .word-highlight {
+      color: var(--md-secondary);
+      background: linear-gradient(transparent 68%, rgba(255, 200, 155, 0.65) 68%);
+      padding: 0 2px;
+      border-radius: 4px;
     }
 
-    .highlight-word {
-      color: #ea580c;
-      text-decoration: underline;
-      text-decoration-color: rgba(234, 88, 12, 0.35);
-      text-decoration-thickness: 4px;
-      text-underline-offset: 2px;
+    /* M3 알약(Pill) Elevation */
+    .m3-pill {
+      background: var(--md-surface-container);
+      box-shadow: 0 8px 24px rgba(55, 75, 95, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
-    /* 하단 컨트롤 바 (목차 / 뒤집기 / 설정) */
-    .mini-controls {
-      position: fixed;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+    /* 회전 애니메이션 (BGM 재생 중) */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 6s linear infinite;
+    }
+    .spin-paused {
+      animation-play-state: paused;
     }
 
-    .icon-btn {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 1.25rem;
-      line-height: 1;
-      padding: 6px 10px;
-      color: #64748b;
-      cursor: pointer;
-      transition: transform 0.12s ease, color 0.15s ease;
+    /* 카드 팝 애니메이션 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .icon-btn:active {
-      transform: scale(0.86);
+    /* 스티커 도감 테두리(외곽선) 효과 */
+    .sticker-outline {
+      filter:
+        brightness(0) invert(0.97)
+        drop-shadow(1.5px 0 0 #94a3b8)
+        drop-shadow(-1.5px 0 0 #94a3b8)
+        drop-shadow(0 1.5px 0 #94a3b8)
+        drop-shadow(0 -1.5px 0 #94a3b8);
+      opacity: 0.72;
     }
-
-    .pill-btn {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #475569;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .pill-btn:active {
-      background: rgba(15, 23, 42, 0.06);
-    }
-
-    /* 공통 바텀 시트 모달 (목차 / 설정) */
-    .sheet-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 5000;
-      background: rgba(15, 23, 42, 0.35);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-
-    .sheet-overlay.open {
+    .sticker-unlocked {
+      filter: drop-shadow(0 5px 8px rgba(80, 95, 110, 0.2));
       opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
     }
 
-    .sheet-panel {
-      width: min(100vw, 480px);
-      max-height: 75dvh;
-      background: #ffffff;
-      border-radius: 24px 24px 0 0;
-      padding: 20px 18px max(24px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.15);
-      transform: translateY(20px);
-      transition: transform 0.25s ease;
-    }
-
-    .sheet-overlay.open .sheet-panel {
-      transform: translateY(0);
-    }
-
-    .sheet-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 4px 8px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .sheet-title {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #0f172a;
-    }
-
-    .sheet-close {
-      border: none;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 1rem;
-      font-weight: 700;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-
-    /* 목차 리스트 */
-    .toc-list {
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding: 4px 2px;
-    }
-
-    .toc-item {
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: #1e293b;
-      border-radius: 14px;
-      padding: 12px 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      word-break: keep-all;
-      position: relative;
-    }
-
-    .toc-item:active {
-      background: #fef3c7;
-      border-color: #f59e0b;
-    }
-
-    .toc-item.done {
-      background: #fefce8;
-      border-color: #facc15;
-    }
-
-    .toc-item span {
-      display: block;
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-top: 3px;
-    }
-
-    /* 설정 시트 내부 */
-    .setting-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .setting-label {
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #334155;
-      padding-left: 2px;
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .option-btn {
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: #334155;
-      border-radius: 12px;
-      padding: 10px 6px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .option-btn.selected {
-      background: #e0f2fe;
-      border-color: #0284c7;
-      color: #0369a1;
-    }
-
-    .speed-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .reset-btn {
-      width: 100%;
-      border: 1.5px solid #fecaca;
-      background: #fef2f2;
-      color: #dc2626;
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .reset-btn:active {
-      background: #fee2e2;
-    }
-
-    /* 중앙 모달 공통 (칭찬 도장 / 초기화 확인) */
-    .center-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 8000;
-      background: rgba(15, 23, 42, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-
-    .center-overlay.show {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .stamp-card {
-      background: #fffbeb;
-      border: 4px solid #f59e0b;
-      border-radius: 28px;
-      padding: 28px 30px;
-      text-align: center;
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.2);
-      max-width: min(84vw, 320px);
-      animation: popStamp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes popStamp {
-      0% { transform: scale(0.7); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .stamp-emoji {
-      font-size: 3.6rem;
-      line-height: 1.1;
-      margin-bottom: 8px;
-    }
-
-    .stamp-title {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: #b45309;
-      margin-bottom: 6px;
-    }
-
-    .stamp-desc {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #78350f;
-      margin-bottom: 16px;
-      word-break: keep-all;
-    }
-
-    .stamp-btn {
-      border: none;
-      background: #f59e0b;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 900;
-      padding: 10px 24px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* 초기화 확인 전용 모달 */
-    .confirm-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 24px 22px;
-      text-align: center;
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.22);
-      width: min(84vw, 320px);
-    }
-
-    .confirm-title {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-
-    .confirm-desc {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #64748b;
-      line-height: 1.45;
-      margin-bottom: 18px;
-      word-break: keep-all;
-    }
-
-    .confirm-actions {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .confirm-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .confirm-btn.cancel {
-      background: #f1f5f9;
-      color: #475569;
-    }
-
-    .confirm-btn.danger {
-      background: #dc2626;
-      color: #ffffff;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
+<body class="bg-animal flex flex-col items-center justify-between relative">
 
-  <!-- 커스텀 시작 화면 -->
-  <div id="splashScreen">
-    <img src="./icon.png" alt="요한이의 첫 한글 단어장" />
-    <div class="splash-title">요한이의 첫 한글 단어장</div>
-    <div class="splash-hint">화면을 톡! 눌러서 시작하기</div>
-  </div>
+  <!-- 상단 타이틀 영역 -->
+  <header class="w-full max-w-md pt-7 pb-1 px-6 text-center z-10">
+    <h1 class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight" style="color: var(--md-primary);">
+      요한이의 첫 한글 단어장
+    </h1>
+    <div class="mt-1.5 flex items-center justify-center gap-2">
+      <span id="setBadge" class="inline-block px-3 py-0.5 rounded-full bg-white/80 text-[#64748b] text-sm border border-[var(--md-outline)]">
+        불러오는 중...
+      </span>
+      <span id="themeBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/70 text-[#7a8b9c] text-xs border border-[var(--md-outline)]">
+        동물 친구들
+      </span>
+    </div>
+  </header>
 
-  <main id="touchArea">
-    <div class="card-wrapper" id="card">
-      <div class="card-face card-front">
-        <div class="word-text" id="wordText"></div>
-        <div class="front-actions">
-          <button class="inline-action-btn" id="jamoBtn" type="button">🧩 글자 나눠보기</button>
-          <div class="jamo-hint-box" id="jamoHintBox"></div>
-          <button class="inline-action-btn tts-btn" id="frontSpeakBtn" type="button">🔊 단어 듣기</button>
+  <!-- 메인 카드 영역 (톡 치면 앞/뒷면 전환, 좌우 스와이프로 페이지 이동) -->
+  <main id="cardArea" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 pb-36 z-10 cursor-pointer">
+    <div id="cardContent" class="w-full flex flex-col items-center text-center">
+      <!-- 앞면: 단어 집중 보기 -->
+      <div id="cardFront" class="w-full flex flex-col items-center justify-center min-h-[18rem]">
+        <span id="wordTitle" class="text-[4.2rem] sm:text-[5rem] tracking-tight text-[#1e293b] leading-tight mb-5">단어장</span>
+        <div class="flex items-center justify-center gap-3">
+          <button id="splitBtn" type="button" class="w-12 h-12 rounded-full bg-white/90 border border-[var(--md-outline)] text-[#4c6278] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="글자 나눠보기" title="글자 나눠보기">
+            <span class="material-symbols-rounded text-[1.5rem]">extension</span>
+          </button>
+          <button id="speakWordBtn" type="button" class="w-12 h-12 rounded-full flex items-center justify-center shadow-sm active:scale-95 transition" style="background: var(--md-primary-container); color: var(--md-primary);" aria-label="단어 듣기" title="단어 듣기">
+            <span class="material-symbols-rounded text-[1.55rem]">volume_up</span>
+          </button>
         </div>
+        <span class="mt-7 text-xs text-[#94a3b8] tracking-wide">화면을 톡 치면 그림과 문장이 나와요</span>
       </div>
 
-      <div class="card-face card-back">
-        <div class="image-box" id="imageBox"></div>
-        <p class="sentence-text" id="sentenceText"></p>
-        <button class="inline-action-btn tts-btn" id="backSpeakBtn" type="button">🔊 문장 듣기</button>
+      <!-- 뒷면: 그림과 문장 보기 -->
+      <div id="cardBack" class="hidden w-full flex flex-col items-center justify-center min-h-[18rem]">
+        <!-- 일러스트 / 이모지 -->
+        <div class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-3 relative">
+          <img id="wordImage" src="" alt="단어 그림" class="hidden max-w-full max-h-full object-contain drop-shadow-md" />
+          <span id="wordEmoji" class="text-[6.8rem] sm:text-[7.5rem] leading-none">📘</span>
+        </div>
+
+        <!-- 예문 텍스트 -->
+        <p id="sentenceText" class="sentence-text text-[1.45rem] sm:text-[1.65rem] text-[#334155] px-2 min-h-[4.2rem] w-full text-center"></p>
+
+        <!-- 문장 듣기 (아이콘 전용 원형 M3 버튼) -->
+        <button id="speakBtn" type="button" class="mt-3 w-14 h-14 rounded-full flex items-center justify-center shadow-md active:scale-95 transition" style="background: var(--md-primary); color: #ffffff;" aria-label="문장 듣기" title="문장 듣기">
+          <span class="material-symbols-rounded text-[1.85rem]">volume_up</span>
+        </button>
+      </div>
+
+      <!-- 이전 / 다음 이동 -->
+      <div class="mt-4 flex items-center justify-center gap-6">
+        <button id="prevBtn" type="button" class="w-10 h-10 rounded-full bg-white/85 border border-[var(--md-outline)] text-[#475569] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="이전">
+          <span class="material-symbols-rounded">chevron_left</span>
+        </button>
+        <span id="progressText" class="text-[#64748b] text-base min-w-[4rem] text-center">1 / 10</span>
+        <button id="nextBtn" type="button" class="w-10 h-10 rounded-full bg-white/85 border border-[var(--md-outline)] text-[#475569] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="다음">
+          <span class="material-symbols-rounded">chevron_right</span>
+        </button>
       </div>
     </div>
   </main>
 
-  <!-- 하단 컨트롤 바 (목차 / 뒤집기 / 설정) -->
-  <div class="mini-controls" id="miniControls">
-    <button class="pill-btn" id="tocBtn" aria-label="목차">목차</button>
-    <button class="icon-btn" id="flipBtn" aria-label="카드 뒤집기">↻</button>
-    <button class="icon-btn" id="settingsBtn" aria-label="설정">⚙️</button>
-  </div>
-
-  <!-- 카테고리 목차 시트 -->
-  <div class="sheet-overlay" id="tocOverlay">
-    <div class="sheet-panel">
-      <div class="sheet-header">
-        <div class="sheet-title">카테고리 목차</div>
-        <button class="sheet-close" id="tocCloseBtn" aria-label="닫기">✕</button>
+  <!-- 하단 고정 영역: 초미니멀 BGM 플레이어 + M3 네비게이션 바 -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm flex flex-col gap-2.5 z-20">
+    <!-- 초미니멀 알약 BGM 미니 플레이어 -->
+    <div class="m3-pill rounded-full px-3 py-2 flex items-center gap-3 relative overflow-hidden">
+      <!-- 왼쪽 회전 아이콘 -->
+      <div id="bgmDisc" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 spin-slow spin-paused" style="background: var(--md-primary-container); color: var(--md-primary);">
+        <span class="material-symbols-rounded text-[1.35rem]">music_note</span>
       </div>
-      <div class="toc-list" id="tocList"></div>
+      <!-- 가운데 곡 제목 / 만든이 -->
+      <div class="flex-1 min-w-0 leading-tight">
+        <div id="bgmTitle" class="text-[0.95rem] text-[#1e293b] truncate">Animal Friends</div>
+        <div class="text-[0.72rem] text-[#64748b]">YOHAN DADDY</div>
+      </div>
+      <!-- 오른쪽 M3 미니멀 버튼 -->
+      <div class="flex items-center gap-0.5 shrink-0">
+        <button id="bgmPlayBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="재생/일시정지">
+          <span id="bgmPlayIcon" class="material-symbols-rounded text-[1.5rem]">play_arrow</span>
+        </button>
+        <button id="bgmNextBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="다음 곡">
+          <span class="material-symbols-rounded text-[1.45rem]">skip_next</span>
+        </button>
+        <button id="bgmMuteBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#64748b] active:bg-black/5 transition" aria-label="소리 켜기/끄기">
+          <span id="bgmMuteIcon" class="material-symbols-rounded text-[1.3rem]">volume_up</span>
+        </button>
+      </div>
+      <!-- 하단 얇은 진행 바 -->
+      <div class="absolute bottom-0 left-0 w-full h-[2.5px] bg-black/5">
+        <div id="bgmProgress" class="h-full transition-all duration-300" style="width: 0%; background: var(--md-primary);"></div>
+      </div>
     </div>
+
+    <!-- 하단 M3 네비게이션 바 -->
+    <nav class="m3-pill rounded-full px-8 py-2.5 flex items-center justify-between">
+      <button id="openTocBtn" type="button" class="flex flex-col items-center text-[#475569] active:scale-95 transition" aria-label="스티커 도감(목차)">
+        <span class="material-symbols-rounded text-[1.6rem]">grid_view</span>
+      </button>
+      <button id="resetCardBtn" type="button" class="flex flex-col items-center text-[#475569] active:scale-95 transition" aria-label="처음으로">
+        <span class="material-symbols-rounded text-[1.6rem]">refresh</span>
+      </button>
+      <button id="openSettingsBtn" type="button" class="flex flex-col items-center text-[#475569] active:scale-95 transition" aria-label="설정">
+        <span class="material-symbols-rounded text-[1.6rem]">settings</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- 설정 시트 -->
-  <div class="sheet-overlay" id="settingsOverlay">
-    <div class="sheet-panel">
-      <div class="sheet-header">
-        <div class="sheet-title">설정</div>
-        <button class="sheet-close" id="settingsCloseBtn" aria-label="닫기">✕</button>
-      </div>
-
-      <div class="setting-group">
-        <div class="setting-label">배경화면 테마</div>
-        <div class="theme-grid">
-          <button class="option-btn" data-bg="./bg1.png" type="button">동물 친구들</button>
-          <button class="option-btn" data-bg="./bg2.png" type="button">시티 탈것</button>
-          <button class="option-btn" data-bg="./bg.png" type="button">포켓몬</button>
+  <!-- 테두리형 스티커 도감 = 목차 모달 -->
+  <div id="tocModal" class="hidden fixed inset-0 bg-black/35 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#fbfaf2] w-full max-w-md max-h-[82dvh] rounded-t-3xl sm:rounded-3xl p-5 flex flex-col shadow-2xl border border-[#e5e0cc]">
+      <div class="flex items-center justify-between pb-3 border-b border-[#e5e0cc]">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded" style="color: var(--md-primary);">grid_view</span>
+          <h2 class="text-xl text-[#1e293b]">스티커 도감 · 목차</h2>
         </div>
+        <button id="closeTocBtn" type="button" class="w-9 h-9 rounded-full bg-white text-[#64748b] flex items-center justify-center border border-[#e2e8f0]">
+          <span class="material-symbols-rounded">close</span>
+        </button>
       </div>
+      <div id="albumGrid" class="mt-3 overflow-y-auto no-scrollbar grid grid-cols-3 gap-2.5 pb-4">
+        <!-- JS로 30칸 스티커 생성 -->
+      </div>
+    </div>
+  </div>
 
-      <div class="setting-group">
-        <div class="setting-label">말하기 속도</div>
-        <div class="speed-grid">
-          <button class="option-btn" data-rate="0.7" type="button">느리게 (0.7x)</button>
-          <button class="option-btn" data-rate="0.9" type="button">보통 (0.9x)</button>
+  <!-- 설정 모달 -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-black/35 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#fbfaf2] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#e5e0cc]">
+      <div class="flex items-center justify-between pb-3 border-b border-[#e5e0cc]">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded" style="color: var(--md-primary);">settings</span>
+          <h2 class="text-xl text-[#1e293b]">설정</h2>
         </div>
+        <button id="closeSettingsBtn" type="button" class="w-9 h-9 rounded-full bg-white text-[#64748b] flex items-center justify-center border border-[#e2e8f0]">
+          <span class="material-symbols-rounded">close</span>
+        </button>
       </div>
 
-      <div class="setting-group">
-        <div class="setting-label">데이터 관리</div>
-        <button class="reset-btn" id="resetAllBtn" type="button">모든 기록 초기화 (도장·진도·설정)</button>
+      <div class="mt-5 space-y-5">
+        <div>
+          <span class="block text-base text-[#475569] mb-2">배경화면 테마</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-theme="animal" class="theme-btn py-2.5 px-3 rounded-2xl border-2 text-base flex items-center justify-center gap-1.5">
+              <span>🐾</span> 동물 친구들
+            </button>
+            <button type="button" data-theme="teenieping" class="theme-btn py-2.5 px-3 rounded-2xl border text-base flex items-center justify-center gap-1.5">
+              <span>💖</span> 티니핑 친구들
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-base text-[#334155]">카드 넘길 때 자동 듣기</span>
+          <input id="autoSpeakToggle" type="checkbox" class="w-5 h-5 accent-[#4c7ea3]" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-base text-[#334155]">문장 속 단어 색깔로 강조</span>
+          <input id="highlightToggle" type="checkbox" class="w-5 h-5 accent-[#4c7ea3]" checked />
+        </label>
       </div>
     </div>
   </div>
 
-  <!-- 카테고리 완주 칭찬 도장 -->
-  <div class="center-overlay" id="stampOverlay">
-    <div class="stamp-card">
-      <div class="stamp-emoji">🏆⭐</div>
-      <div class="stamp-title">참 잘했어요!</div>
-      <div class="stamp-desc" id="stampDesc">한 묶음을 끝까지 다 읽었어요!</div>
-      <button class="stamp-btn" id="stampCloseBtn" type="button">계속하기</button>
+  <!-- 글자 나눠보기 미니 모달 -->
+  <div id="splitModal" class="hidden fixed inset-0 bg-black/35 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl">
+      <div class="flex justify-center gap-3 my-4 flex-wrap" id="splitChars"></div>
+      <button id="closeSplitBtn" type="button" class="mt-2 px-6 py-2 rounded-full text-white text-base" style="background: var(--md-primary);">
+        닫기
+      </button>
     </div>
   </div>
 
-  <!-- 초기화 확인 모달 (모바일/PWA 안전) -->
-  <div class="center-overlay" id="resetConfirmOverlay">
-    <div class="confirm-card">
-      <div class="confirm-title">처음부터 다시 시작할까요?</div>
-      <div class="confirm-desc">모아둔 칭찬 도장, 보던 단어 진도, 배경·속도 설정이 모두 기본값으로 돌아갑니다.</div>
-      <div class="confirm-actions">
-        <button class="confirm-btn cancel" id="resetCancelBtn" type="button">취소</button>
-        <button class="confirm-btn danger" id="resetConfirmBtn" type="button">초기화</button>
-      </div>
-    </div>
-  </div>
+  <!-- 토스트 알림 -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 bg-[#1e293b]/90 text-white px-4 py-2 rounded-full text-sm z-50 shadow-lg"></div>
+
+  <!-- BGM 오디오 태그 -->
+  <audio id="bgmAudio" preload="none"></audio>
 
   <script>
-    const DONE_KEY = 'yohan_korean_words_done_cats_v1';
-    const SETTINGS_KEY = 'yohan_korean_words_settings_v2';
-    const LAST_INDEX_KEY = 'yohan_korean_words_last_index_v1';
+    // BGM 3곡 플레이리스트
+    const BGM_TRACKS = [
+      { title: 'Animal Friends', src: './audio/bgm1.mp3' },
+      { title: 'Sparkling Bounce', src: './audio/bgm2.mp3' },
+      { title: 'Groovy Adventure', src: './audio/bgm3.mp3' }
+    ];
 
-    const DEFAULT_SETTINGS = {
-      bg: './bg1.png',
-      rate: 0.9
+    // 앱 상태
+    let wordSets = [];
+    let currentSetIdx = 0;
+    let currentItemIdx = 0;
+    let isFlipped = false; // false: 앞면(단어), true: 뒷면(그림+문장)
+    let unlockedSets = new Set();
+
+    // 설정 (localStorage 저장)
+    let settings = {
+      theme: 'animal',
+      autoSpeak: false,
+      highlight: true
     };
 
-    let settings = Object.assign(
-      {},
-      DEFAULT_SETTINGS,
-      JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')
-    );
+    // BGM 상태
+    let bgmIdx = 0;
+    let bgmPlaying = false;
+    let bgmMuted = false;
 
-    let allWords = [];
-    let categories = []; // [{ name, startIndex, endIndex, count }]
-    let doneCats = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
-    let currentIndex = parseInt(localStorage.getItem(LAST_INDEX_KEY) || '0', 10) || 0;
-    let isFlipped = false;
-    let splashClosedAt = 0;
+    const toast = document.getElementById('toast');
+    const bgmAudio = document.getElementById('bgmAudio');
+    const bgmDisc = document.getElementById('bgmDisc');
+    const bgmTitle = document.getElementById('bgmTitle');
+    const bgmPlayIcon = document.getElementById('bgmPlayIcon');
+    const bgmMuteIcon = document.getElementById('bgmMuteIcon');
+    const bgmProgress = document.getElementById('bgmProgress');
 
-    const splashScreen = document.getElementById('splashScreen');
-    const card = document.getElementById('card');
-    const wordText = document.getElementById('wordText');
-    const frontSpeakBtn = document.getElementById('frontSpeakBtn');
-    const backSpeakBtn = document.getElementById('backSpeakBtn');
-    const jamoBtn = document.getElementById('jamoBtn');
-    const jamoHintBox = document.getElementById('jamoHintBox');
-    const imageBox = document.getElementById('imageBox');
-    const sentenceText = document.getElementById('sentenceText');
-    const touchArea = document.getElementById('touchArea');
-    const flipBtn = document.getElementById('flipBtn');
-    const tocBtn = document.getElementById('tocBtn');
-    const settingsBtn = document.getElementById('settingsBtn');
-    const tocOverlay = document.getElementById('tocOverlay');
-    const tocCloseBtn = document.getElementById('tocCloseBtn');
-    const tocList = document.getElementById('tocList');
-    const settingsOverlay = document.getElementById('settingsOverlay');
-    const settingsCloseBtn = document.getElementById('settingsCloseBtn');
-    const stampOverlay = document.getElementById('stampOverlay');
-    const stampDesc = document.getElementById('stampDesc');
-    const stampCloseBtn = document.getElementById('stampCloseBtn');
-    const resetAllBtn = document.getElementById('resetAllBtn');
-    const resetConfirmOverlay = document.getElementById('resetConfirmOverlay');
-    const resetCancelBtn = document.getElementById('resetCancelBtn');
-    const resetConfirmBtn = document.getElementById('resetConfirmBtn');
-    const miniControls = document.getElementById('miniControls');
-
-    // 한글 자모음 분해 테이블
-    const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-    const JUNGSUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
-    const JONGSUNG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-
-    function decomposeHangul(word) {
-      const result = [];
-      for (const ch of word) {
-        const code = ch.charCodeAt(0);
-        if (code >= 0xAC00 && code <= 0xD7A3) {
-          const offset = code - 0xAC00;
-          const cho = CHOSUNG[Math.floor(offset / 588)];
-          const jung = JUNGSUNG[Math.floor((offset % 588) / 28)];
-          const jong = JONGSUNG[offset % 28];
-          const formula = jong ? `${cho} + ${jung} + ${jong}` : `${cho} + ${jung}`;
-          result.push({ char: ch, formula });
-        }
-      }
-      return result;
-    }
-
-    // 설정 적용 & UI 동기화
-    function applySettings() {
-      document.body.style.backgroundImage = `url('${settings.bg}')`;
-
-      document.querySelectorAll('[data-bg]').forEach((btn) => {
-        btn.classList.toggle('selected', btn.dataset.bg === settings.bg);
-      });
-
-      document.querySelectorAll('[data-rate]').forEach((btn) => {
-        btn.classList.toggle('selected', parseFloat(btn.dataset.rate) === settings.rate);
-      });
-    }
-
-    function saveSettings() {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      applySettings();
-    }
-
-    applySettings();
-
-    // 커스텀 시작 화면 닫기
-    let splashClosed = false;
-    function closeSplash() {
-      if (splashClosed || !splashScreen) return;
-      splashClosed = true;
-      splashClosedAt = Date.now();
-      splashScreen.classList.add('hide');
-    }
-
-    splashScreen.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      closeSplash();
-    });
-
-    splashScreen.addEventListener('touchend', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      closeSplash();
-    });
-
-    setTimeout(closeSplash, 3500);
-
-    // 단어 데이터 불러오기 및 카테고리 목차 생성
-    fetch('./data/words.json')
-      .then((res) => {
-        if (!res.ok) throw new Error('data/words.json 파일을 찾을 수 없습니다.');
-        return res.json();
-      })
-      .then((data) => {
-        allWords = [];
-        categories = [];
-
-        if (Array.isArray(data)) {
-          const catMap = new Map();
-          data.forEach((entry) => {
-            if (entry && Array.isArray(entry.items)) {
-              const catName = entry.category || entry.title || `묶음 ${categories.length + 1}`;
-              const startIndex = allWords.length;
-              allWords.push(...entry.items);
-              categories.push({
-                name: catName,
-                startIndex,
-                endIndex: allWords.length - 1,
-                count: entry.items.length
-              });
-            } else if (entry && entry.word) {
-              const catName = entry.category || '기타';
-              if (!catMap.has(catName)) {
-                catMap.set(catName, {
-                  name: catName,
-                  startIndex: allWords.length,
-                  endIndex: allWords.length,
-                  count: 0
-                });
-                categories.push(catMap.get(catName));
-              }
-              const catObj = catMap.get(catName);
-              catObj.endIndex = allWords.length;
-              catObj.count += 1;
-              allWords.push(entry);
-            }
-          });
-        }
-
-        renderToc();
-        if (allWords.length > 0) {
-          renderCard();
-        }
-      })
-      .catch((err) => {
-        wordText.style.fontSize = '1.1rem';
-        wordText.textContent = 'words.json을 불러오지 못했어요';
-        console.error(err);
-      });
-
-    function getCategoryByIndex(idx) {
-      return categories.find((cat) => idx >= cat.startIndex && idx <= cat.endIndex);
-    }
-
-    function renderToc() {
-      tocList.innerHTML = '';
-      if (categories.length === 0) {
-        const empty = document.createElement('div');
-        empty.style.gridColumn = '1 / -1';
-        empty.style.textAlign = 'center';
-        empty.style.color = '#64748b';
-        empty.style.padding = '16px';
-        empty.textContent = '카테고리 정보가 없어요';
-        tocList.appendChild(empty);
-        return;
-      }
-
-      categories.forEach((cat) => {
-        const btn = document.createElement('button');
-        const isDone = doneCats.has(cat.name);
-        btn.className = 'toc-item' + (isDone ? ' done' : '');
-        btn.innerHTML = `${cat.name}<span>${cat.count}단어${isDone ? ' · ⭐ 완료' : ''}</span>`;
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          currentIndex = cat.startIndex;
-          tocOverlay.classList.remove('open');
-          renderCard();
-        });
-        tocList.appendChild(btn);
-      });
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    function renderSentenceWithHighlight(sentence, word) {
-      if (!sentence) return '';
-      const safeSentence = escapeHtml(sentence);
-      if (!word || !sentence.includes(word)) return safeSentence;
-      const safeWord = escapeHtml(word);
-      return safeSentence.split(safeWord).join(`<span class="highlight-word">${safeWord}</span>`);
+    function playPopSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.2);
+      } catch (e) {}
     }
 
-    function renderCard() {
-      isFlipped = false;
-      card.classList.remove('flipped');
-      jamoHintBox.classList.remove('show');
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    function loadState() {
+      try {
+        const savedSettings = localStorage.getItem('yohanV2Settings');
+        if (savedSettings) settings = { ...settings, ...JSON.parse(savedSettings) };
+        const savedUnlocked = localStorage.getItem('yohanV2Unlocked');
+        if (savedUnlocked) unlockedSets = new Set(JSON.parse(savedUnlocked));
+      } catch (e) {}
+      document.getElementById('autoSpeakToggle').checked = settings.autoSpeak;
+      document.getElementById('highlightToggle').checked = settings.highlight;
+      applyTheme(settings.theme);
+    }
 
-      if (allWords.length === 0) return;
-      if (currentIndex >= allWords.length || currentIndex < 0) currentIndex = 0;
-      localStorage.setItem(LAST_INDEX_KEY, String(currentIndex));
+    function saveSettings() {
+      try {
+        localStorage.setItem('yohanV2Settings', JSON.stringify(settings));
+      } catch (e) {}
+    }
 
-      const item = allWords[currentIndex];
+    function saveUnlocked() {
+      try {
+        localStorage.setItem('yohanV2Unlocked', JSON.stringify([...unlockedSets]));
+      } catch (e) {}
+    }
 
-      wordText.style.fontSize = '';
-      wordText.textContent = item.word;
-
-      // 자모음 분해 칩 갱신
-      const parts = decomposeHangul(item.word);
-      jamoHintBox.innerHTML = '';
-      if (parts.length > 0) {
-        jamoBtn.style.display = 'inline-flex';
-        parts.forEach((p) => {
-          const chip = document.createElement('span');
-          chip.className = 'jamo-chip';
-          chip.innerHTML = `${p.formula} = <strong>${p.char}</strong>`;
-          jamoHintBox.appendChild(chip);
-        });
+    function applyTheme(theme) {
+      settings.theme = theme;
+      if (theme === 'teenieping') {
+        document.body.className = 'bg-teenieping theme-teenieping flex flex-col items-center justify-between relative';
+        document.getElementById('themeBadge').textContent = '티니핑 친구들';
       } else {
-        jamoBtn.style.display = 'none';
+        document.body.className = 'bg-animal flex flex-col items-center justify-between relative';
+        document.getElementById('themeBadge').textContent = '동물 친구들';
       }
-
-      // 뒷면 예문 핵심 단어 강조
-      sentenceText.innerHTML = renderSentenceWithHighlight(item.sentence, item.word);
-
-      imageBox.innerHTML = '';
-      if (item.image && item.image.trim() !== '') {
-        const img = document.createElement('img');
-        img.src = item.image;
-        img.alt = item.word;
-        imageBox.appendChild(img);
-      } else {
-        const emojiDiv = document.createElement('div');
-        emojiDiv.className = 'emoji-display';
-        emojiDiv.textContent = item.emoji || '❓';
-        imageBox.appendChild(emojiDiv);
-      }
-    }
-
-    function toggleFlip() {
-      if (Date.now() - splashClosedAt < 350) return;
-      if (allWords.length === 0) return;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      isFlipped = !isFlipped;
-      card.classList.toggle('flipped', isFlipped);
-    }
-
-    function showStampModal(catName) {
-      stampDesc.textContent = `'${catName}' ${getCategoryCount(catName)}단어를 끝까지 다 읽었어요!`;
-      stampOverlay.classList.add('show');
-    }
-
-    function getCategoryCount(catName) {
-      const cat = categories.find((c) => c.name === catName);
-      return cat ? cat.count : '';
-    }
-
-    function showNext() {
-      if (allWords.length === 0) return;
-      const prevCat = getCategoryByIndex(currentIndex);
-      const isLastInCat = prevCat && currentIndex === prevCat.endIndex;
-
-      if (isLastInCat) {
-        doneCats.add(prevCat.name);
-        localStorage.setItem(DONE_KEY, JSON.stringify([...doneCats]));
-        renderToc();
-        showStampModal(prevCat.name);
-      }
-
-      currentIndex = (currentIndex + 1) % allWords.length;
-      renderCard();
-    }
-
-    function showPrev() {
-      if (allWords.length === 0) return;
-      currentIndex = (currentIndex - 1 + allWords.length) % allWords.length;
-      renderCard();
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.dataset.theme === theme;
+        btn.style.borderColor = active ? 'var(--md-primary)' : '#e2e8f0';
+        btn.style.background = active ? 'var(--md-primary-container)' : '#ffffff';
+        btn.style.color = active ? 'var(--md-primary)' : '#475569';
+      });
+      saveSettings();
     }
 
     function speakText(text) {
-      if (!('speechSynthesis' in window) || !text) return;
+      if (!text || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'ko-KR';
-      utterance.rate = settings.rate || 0.9;
-      window.speechSynthesis.speak(utterance);
+      const utter = new SpeechSynthesisUtterance(text.replace(/\n+/g, ', '));
+      utter.lang = 'ko-KR';
+      utter.rate = 0.88;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
     }
 
-    // 카드 안 버튼들 (누를 때 카드 뒤집힘 방지)
-    function bindSafeButton(el, handler) {
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        handler();
-      });
-      el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-      el.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
-    }
+    function renderCard(triggerAuto = false) {
+      if (!wordSets.length) return;
+      const currentSet = wordSets[currentSetIdx];
+      const item = currentSet.items[currentItemIdx];
 
-    bindSafeButton(frontSpeakBtn, () => {
-      if (allWords.length === 0) return;
-      speakText(allWords[currentIndex].word);
-    });
+      const cardContent = document.getElementById('cardContent');
+      cardContent.classList.remove('animate-pop');
+      void cardContent.offsetWidth;
+      cardContent.classList.add('animate-pop');
 
-    bindSafeButton(backSpeakBtn, () => {
-      if (allWords.length === 0) return;
-      speakText(allWords[currentIndex].sentence);
-    });
+      // 앞면 / 뒷면 표시 전환
+      document.getElementById('cardFront').classList.toggle('hidden', isFlipped);
+      document.getElementById('cardBack').classList.toggle('hidden', !isFlipped);
 
-    bindSafeButton(jamoBtn, () => {
-      jamoHintBox.classList.toggle('show');
-    });
+      document.getElementById('setBadge').textContent = currentSet.title || `${currentSet.set}세트`;
+      document.getElementById('wordTitle').textContent = item.word;
+      document.getElementById('progressText').textContent = `${currentItemIdx + 1} / ${currentSet.items.length}`;
 
-    jamoHintBox.addEventListener('click', (e) => e.stopPropagation());
-    jamoHintBox.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-    jamoHintBox.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
-
-    // 하단 버튼 이벤트
-    tocBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      tocOverlay.classList.add('open');
-    });
-
-    tocCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      tocOverlay.classList.remove('open');
-    });
-
-    tocOverlay.addEventListener('click', (e) => {
-      if (e.target === tocOverlay) tocOverlay.classList.remove('open');
-    });
-
-    settingsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      settingsOverlay.classList.add('open');
-    });
-
-    settingsCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      settingsOverlay.classList.remove('open');
-    });
-
-    settingsOverlay.addEventListener('click', (e) => {
-      if (e.target === settingsOverlay) settingsOverlay.classList.remove('open');
-    });
-
-    document.querySelectorAll('[data-bg]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        settings.bg = btn.dataset.bg;
-        saveSettings();
-      });
-    });
-
-    document.querySelectorAll('[data-rate]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        settings.rate = parseFloat(btn.dataset.rate);
-        saveSettings();
-      });
-    });
-
-    stampCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      stampOverlay.classList.remove('show');
-    });
-
-    stampOverlay.addEventListener('click', (e) => {
-      if (e.target === stampOverlay) stampOverlay.classList.remove('show');
-    });
-
-    // 초기화 확인 모달 열기/닫기/실행
-    resetAllBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      resetConfirmOverlay.classList.add('show');
-    });
-
-    resetCancelBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      resetConfirmOverlay.classList.remove('show');
-    });
-
-    resetConfirmOverlay.addEventListener('click', (e) => {
-      if (e.target === resetConfirmOverlay) resetConfirmOverlay.classList.remove('show');
-    });
-
-    resetConfirmBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      localStorage.removeItem(DONE_KEY);
-      localStorage.removeItem(LAST_INDEX_KEY);
-      localStorage.removeItem(SETTINGS_KEY);
-
-      doneCats.clear();
-      currentIndex = 0;
-      settings = Object.assign({}, DEFAULT_SETTINGS);
-
-      applySettings();
-      renderToc();
-      renderCard();
-
-      resetConfirmOverlay.classList.remove('show');
-      settingsOverlay.classList.remove('open');
-    });
-
-    flipBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleFlip();
-    });
-
-    // 모달·컨트롤 바 터치 전파 차단
-    [miniControls, tocOverlay, settingsOverlay, stampOverlay, resetConfirmOverlay].forEach((el) => {
-      el.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-      el.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
-    });
-
-    // PC 클릭
-    let usedTouch = false;
-    touchArea.addEventListener('click', () => {
-      if (usedTouch) {
-        usedTouch = false;
-        return;
+      // 이미지 로드 (실패 시 이모지로 자동 대체)
+      const wordImage = document.getElementById('wordImage');
+      const wordEmoji = document.getElementById('wordEmoji');
+      const imgPath = (item.image || '').trim();
+      if (imgPath) {
+        wordImage.src = imgPath;
+        wordImage.alt = item.word;
+        wordImage.classList.remove('hidden');
+        wordEmoji.classList.add('hidden');
+        wordImage.onerror = () => {
+          wordImage.classList.add('hidden');
+          wordEmoji.textContent = item.emoji || '📘';
+          wordEmoji.classList.remove('hidden');
+        };
+      } else {
+        wordImage.classList.add('hidden');
+        wordEmoji.textContent = item.emoji || '📘';
+        wordEmoji.classList.remove('hidden');
       }
-      toggleFlip();
+
+      // 문장 텍스트 (\n 줄바꿈 + 단어 하이라이트)
+      const sentenceEl = document.getElementById('sentenceText');
+      const rawSentence = escapeHtml(item.sentence || '');
+      if (settings.highlight && item.word) {
+        const target = escapeHtml(item.word.trim());
+        sentenceEl.innerHTML = rawSentence.replace(target, `<span class="word-highlight">${target}</span>`);
+      } else {
+        sentenceEl.textContent = item.sentence || '';
+      }
+
+      if (triggerAuto && settings.autoSpeak) {
+        speakText(isFlipped ? item.sentence : item.word);
+      }
+    }
+
+    function flipCard() {
+      if (!wordSets.length) return;
+      isFlipped = !isFlipped;
+      renderCard(true);
+    }
+
+    function moveCard(step) {
+      if (!wordSets.length) return;
+      const currentSet = wordSets[currentSetIdx];
+      const items = currentSet.items;
+      const nextIdx = currentItemIdx + step;
+
+      // 마지막 카드에서 다음으로 넘기면 세트 완료 → 스티커 해금!
+      if (nextIdx >= items.length) {
+        if (!unlockedSets.has(currentSet.set)) {
+          unlockedSets.add(currentSet.set);
+          saveUnlocked();
+          playPopSound();
+          showToast(`🎉 ${currentSet.set}세트 완료! 스티커를 얻었어요!`);
+        }
+        currentItemIdx = 0;
+      } else if (nextIdx < 0) {
+        currentItemIdx = items.length - 1;
+      } else {
+        currentItemIdx = nextIdx;
+      }
+
+      isFlipped = false; // 페이지 넘기면 항상 앞면(단어)부터
+      renderCard(true);
+    }
+
+    function renderAlbum() {
+      const grid = document.getElementById('albumGrid');
+      grid.innerHTML = '';
+      wordSets.forEach((setObj, idx) => {
+        const unlocked = unlockedSets.has(setObj.set);
+        const icon = (setObj.items && setObj.items[0] && setObj.items[0].emoji) || '📘';
+        const shortTitle = (setObj.title || `${setObj.set}세트`).replace(/^\d+세트\s*·\s*/, '');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `rounded-2xl p-2.5 flex flex-col items-center justify-center relative aspect-square border-2 transition active:scale-95 ${
+          unlocked ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-white/80 border-dashed border-slate-300'
+        }`;
+        btn.innerHTML = `
+          <span class="absolute top-1 left-2 text-[0.7rem] text-slate-400">${setObj.set}</span>
+          <span class="text-4xl my-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>
+          <span class="text-[0.68rem] truncate max-w-full ${unlocked ? 'text-slate-700' : 'text-slate-400'}">${unlocked ? shortTitle : '비밀 친구'}</span>
+        `;
+        btn.addEventListener('click', () => {
+          currentSetIdx = idx;
+          currentItemIdx = 0;
+          isFlipped = false;
+          document.getElementById('tocModal').classList.add('hidden');
+          renderCard(false);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // BGM 플레이어 컨트롤
+    function updateBgmUI() {
+      bgmTitle.textContent = BGM_TRACKS[bgmIdx].title;
+      bgmPlayIcon.textContent = bgmPlaying ? 'pause' : 'play_arrow';
+      bgmMuteIcon.textContent = bgmMuted ? 'volume_off' : 'volume_up';
+      bgmDisc.classList.toggle('spin-paused', !bgmPlaying);
+    }
+
+    function playCurrentBgm() {
+      bgmAudio.src = BGM_TRACKS[bgmIdx].src;
+      bgmAudio.muted = bgmMuted;
+      bgmAudio.volume = 0.25;
+      bgmAudio.play().then(() => {
+        bgmPlaying = true;
+        updateBgmUI();
+      }).catch(() => {
+        bgmPlaying = false;
+        updateBgmUI();
+        showToast('audio 폴더의 MP3 파일을 확인해 주세요.');
+      });
+    }
+
+    function toggleBgmPlay() {
+      if (bgmPlaying) {
+        bgmAudio.pause();
+        bgmPlaying = false;
+        updateBgmUI();
+      } else {
+        playCurrentBgm();
+      }
+    }
+
+    function nextBgm() {
+      bgmIdx = (bgmIdx + 1) % BGM_TRACKS.length;
+      bgmProgress.style.width = '0%';
+      if (bgmPlaying) playCurrentBgm();
+      else updateBgmUI();
+    }
+
+    bgmAudio.addEventListener('timeupdate', () => {
+      if (bgmAudio.duration) {
+        const pct = (bgmAudio.currentTime / bgmAudio.duration) * 100;
+        bgmProgress.style.width = `${pct}%`;
+      }
+    });
+    bgmAudio.addEventListener('ended', nextBgm);
+
+    document.getElementById('bgmPlayBtn').addEventListener('click', toggleBgmPlay);
+    document.getElementById('bgmNextBtn').addEventListener('click', nextBgm);
+    document.getElementById('bgmMuteBtn').addEventListener('click', () => {
+      bgmMuted = !bgmMuted;
+      bgmAudio.muted = bgmMuted;
+      updateBgmUI();
     });
 
-    // 모바일 터치: 좌우 스와이프(이동) + 위아래 스와이프(뒤집기) + 한 번 톡(뒤집기)
+    // words.json 데이터 불러오기
+    async function loadWords() {
+      try {
+        const res = await fetch(`./data/words.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error('JSON 파일을 찾을 수 없어요.');
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error('데이터가 비어 있어요.');
+        wordSets = data;
+        renderCard(false);
+      } catch (err) {
+        console.error(err);
+        document.getElementById('setBadge').textContent = '불러오기 오류';
+        document.getElementById('wordTitle').textContent = '데이터 확인';
+        showToast('data/words.json 파일을 확인해 주세요.');
+      }
+    }
+
+    // 버튼 이벤트 연결
+    document.getElementById('speakWordBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wordSets.length) speakText(wordSets[currentSetIdx].items[currentItemIdx].word);
+    });
+    document.getElementById('speakBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wordSets.length) speakText(wordSets[currentSetIdx].items[currentItemIdx].sentence);
+    });
+    document.getElementById('prevBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      moveCard(-1);
+    });
+    document.getElementById('nextBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      moveCard(1);
+    });
+    document.getElementById('resetCardBtn').addEventListener('click', () => {
+      currentItemIdx = 0;
+      isFlipped = false;
+      renderCard(false);
+      showToast('첫 카드로 돌아왔어요.');
+    });
+
+    // 화면 톡 치면 앞/뒷면 전환 + 좌우 스와이프 페이지 이동
     let touchStartX = 0;
-    let touchStartY = 0;
+    let isSwiping = false;
+    const cardArea = document.getElementById('cardArea');
 
-    touchArea.addEventListener('touchstart', (e) => {
-      usedTouch = true;
+    cardArea.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
+      isSwiping = false;
     }, { passive: true });
 
-    touchArea.addEventListener('touchend', (e) => {
-      const diffX = e.changedTouches[0].screenX - touchStartX;
-      const diffY = e.changedTouches[0].screenY - touchStartY;
-      const absX = Math.abs(diffX);
-      const absY = Math.abs(diffY);
-
-      if (absX > 40 && absX > absY) {
-        if (diffX < 0) showNext();
-        else showPrev();
-        return;
+    cardArea.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) {
+        isSwiping = true;
+        if (diff > 0) moveCard(1);
+        else moveCard(-1);
       }
-
-      if (absY > 30 && absY > absX) {
-        toggleFlip();
-        return;
-      }
-
-      toggleFlip();
     }, { passive: true });
+
+    cardArea.addEventListener('click', (e) => {
+      if (isSwiping || e.target.closest('button')) return;
+      flipCard();
+    });
+
+    // 키보드 방향키 지원 (노트북용)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') moveCard(-1);
+      if (e.key === 'ArrowRight') moveCard(1);
+      if (e.key === ' ') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    // 글자 나눠보기
+    document.getElementById('splitBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!wordSets.length) return;
+      const word = wordSets[currentSetIdx].items[currentItemIdx].word;
+      const box = document.getElementById('splitChars');
+      box.innerHTML = word.replace(/\s+/g, '').split('').map(ch =>
+        `<span class="w-16 h-16 rounded-2xl text-3xl flex items-center justify-center shadow-sm" style="background: var(--md-primary-container); color: var(--md-primary);">${escapeHtml(ch)}</span>`
+      ).join('');
+      document.getElementById('splitModal').classList.remove('hidden');
+    });
+    document.getElementById('closeSplitBtn').addEventListener('click', () => document.getElementById('splitModal').classList.add('hidden'));
+    document.getElementById('splitModal').addEventListener('click', (e) => {
+      if (e.target.id === 'splitModal') document.getElementById('splitModal').classList.add('hidden');
+    });
+
+    // 목차(도감) & 설정 모달
+    document.getElementById('openTocBtn').addEventListener('click', () => {
+      renderAlbum();
+      document.getElementById('tocModal').classList.remove('hidden');
+    });
+    document.getElementById('closeTocBtn').addEventListener('click', () => document.getElementById('tocModal').classList.add('hidden'));
+    document.getElementById('tocModal').addEventListener('click', (e) => {
+      if (e.target.id === 'tocModal') document.getElementById('tocModal').classList.add('hidden');
+    });
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('hidden'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.add('hidden'));
+    document.getElementById('settingsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'settingsModal') document.getElementById('settingsModal').classList.add('hidden');
+    });
+
+    document.getElementById('autoSpeakToggle').addEventListener('change', (e) => {
+      settings.autoSpeak = e.target.checked;
+      saveSettings();
+    });
+    document.getElementById('highlightToggle').addEventListener('change', (e) => {
+      settings.highlight = e.target.checked;
+      saveSettings();
+      renderCard(false);
+    });
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.theme);
+        showToast(btn.dataset.theme === 'teenieping' ? '티니핑 친구들 테마로 바꿨어요!' : '동물 친구들 테마로 바꿨어요!');
+      });
+    });
+
+    // 앱 초기화
+    window.addEventListener('load', () => {
+      loadState();
+      updateBgmUI();
+      loadWords();
+    });
   </script>
 </body>
 </html>
