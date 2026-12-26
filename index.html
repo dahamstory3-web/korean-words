@@ -234,11 +234,8 @@
   <div id="tocModal" class="hidden fixed inset-0 bg-black/35 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#fbfaf2] w-full max-w-md max-h-[82dvh] rounded-t-3xl sm:rounded-3xl p-5 flex flex-col shadow-2xl border border-[#e5e0cc]">
       <div class="flex items-center justify-between pb-3 border-b border-[#e5e0cc]">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded" style="color: var(--md-primary);">grid_view</span>
-          <h2 class="text-xl text-[#1e293b]">스티커 도감 · 목차</h2>
-        </div>
-        <button id="closeTocBtn" type="button" class="w-9 h-9 rounded-full bg-white text-[#64748b] flex items-center justify-center border border-[#e2e8f0]">
+        <span class="material-symbols-rounded text-[1.6rem]" style="color: var(--md-primary);">grid_view</span>
+        <button id="closeTocBtn" type="button" class="w-9 h-9 rounded-full bg-white text-[#64748b] flex items-center justify-center border border-[#e2e8f0]" aria-label="닫기">
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
@@ -518,16 +515,22 @@
         const unlocked = unlockedSets.has(setObj.set);
         const icon = (setObj.items && setObj.items[0] && setObj.items[0].emoji) || '📘';
         const shortTitle = (setObj.title || `${setObj.set}세트`).replace(/^\d+세트\s*·\s*/, '');
+        const useStickerImg = setObj.set >= 1 && setObj.set <= 10;
+        const stickerSrc = `./images/${setObj.set}.png`;
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `rounded-2xl p-2.5 flex flex-col items-center justify-center relative aspect-square border-2 transition active:scale-95 ${
+        btn.className = `rounded-2xl p-2 flex flex-col items-center justify-between relative min-h-[6.8rem] border-2 transition active:scale-95 ${
           unlocked ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-white/80 border-dashed border-slate-300'
         }`;
         btn.innerHTML = `
           <span class="absolute top-1 left-2 text-[0.7rem] text-slate-400">${setObj.set}</span>
-          <span class="text-4xl my-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>
-          <span class="text-[0.68rem] truncate max-w-full ${unlocked ? 'text-slate-700' : 'text-slate-400'}">${unlocked ? shortTitle : '비밀 친구'}</span>
+          ${useStickerImg
+            ? `<img src="${stickerSrc}" alt="${shortTitle}" class="w-12 h-12 sm:w-14 sm:h-14 object-contain mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+               <span style="display:none;" class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
+            : `<span class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
+          }
+          <span class="text-[0.68rem] leading-tight text-center break-keep w-full px-0.5 ${unlocked ? 'text-slate-700' : 'text-slate-400'}">${unlocked ? shortTitle : '비밀 친구'}</span>
         `;
         btn.addEventListener('click', () => {
           currentSetIdx = idx;
