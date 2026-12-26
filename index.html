@@ -1,10 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>요한이의 첫 한글 단어장</title>
+  <!-- PWA 설정 및 홈 화면 아이콘 -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="icon" type="image/png" href="./icon.png" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Jua & Material Symbols Rounded (M3 표준 아이콘) -->
@@ -33,6 +36,15 @@
       --md-outline: #f5d5e2;
     }
 
+    /* 포켓몬 테마 컬러 토큰 */
+    body.theme-pokemon {
+      --md-surface: #f4f9ff;
+      --md-primary: #2d74b8;
+      --md-primary-container: #fff3c4;
+      --md-secondary: #e05a2b;
+      --md-outline: #d5e6f5;
+    }
+
     body {
       font-family: 'Jua', sans-serif;
       background-color: var(--md-surface);
@@ -45,12 +57,15 @@
       transition: background 0.35s ease;
     }
 
-    /* 배경 그라데이션 */
+    /* 배경 이미지 연결 (bg.png / bg1.png / bg2.png) */
     .bg-animal {
-      background: radial-gradient(circle at 50% 38%, #fffdf5 0%, #fbf6e3 58%, #f3ecd4 100%);
+      background: #fbf6e3 url('./bg.png') center center / cover no-repeat fixed;
+    }
+    .bg-pokemon {
+      background: #eef6ff url('./bg1.png') center center / cover no-repeat fixed;
     }
     .bg-teenieping {
-      background: radial-gradient(circle at 50% 38%, #fffafd 0%, #ffeef5 58%, #f9e2ee 100%);
+      background: #ffeef5 url('./bg2.png') center center / cover no-repeat fixed;
     }
 
     /* Material Symbols 기본 스타일 */
@@ -264,12 +279,18 @@
       <div class="mt-5 space-y-5">
         <div>
           <span class="block text-base text-[#475569] mb-2">배경화면 테마</span>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-theme="animal" class="theme-btn py-2.5 px-3 rounded-2xl border-2 text-base flex items-center justify-center gap-1.5">
-              <span>🐾</span> 동물 친구들
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-theme="animal" class="theme-btn py-2.5 px-2 rounded-2xl border-2 text-sm flex flex-col items-center justify-center gap-1">
+              <span class="text-lg">🐾</span>
+              <span>동물 친구들</span>
             </button>
-            <button type="button" data-theme="teenieping" class="theme-btn py-2.5 px-3 rounded-2xl border text-base flex items-center justify-center gap-1.5">
-              <span>💖</span> 티니핑 친구들
+            <button type="button" data-theme="pokemon" class="theme-btn py-2.5 px-2 rounded-2xl border text-sm flex flex-col items-center justify-center gap-1">
+              <span class="text-lg">⚡</span>
+              <span>포켓몬 친구들</span>
+            </button>
+            <button type="button" data-theme="teenieping" class="theme-btn py-2.5 px-2 rounded-2xl border text-sm flex flex-col items-center justify-center gap-1">
+              <span class="text-lg">💖</span>
+              <span>티니핑 친구들</span>
             </button>
           </div>
         </div>
@@ -395,7 +416,10 @@
 
     function applyTheme(theme) {
       settings.theme = theme;
-      if (theme === 'teenieping') {
+      if (theme === 'pokemon') {
+        document.body.className = 'bg-pokemon theme-pokemon flex flex-col items-center justify-between relative';
+        document.getElementById('themeBadge').textContent = '포켓몬 친구들';
+      } else if (theme === 'teenieping') {
         document.body.className = 'bg-teenieping theme-teenieping flex flex-col items-center justify-between relative';
         document.getElementById('themeBadge').textContent = '티니핑 친구들';
       } else {
@@ -708,7 +732,12 @@
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         applyTheme(btn.dataset.theme);
-        showToast(btn.dataset.theme === 'teenieping' ? '티니핑 친구들 테마로 바꿨어요!' : '동물 친구들 테마로 바꿨어요!');
+        const msgMap = {
+          animal: '동물 친구들 테마로 바꿨어요!',
+          pokemon: '포켓몬 친구들 테마로 바꿨어요!',
+          teenieping: '티니핑 친구들 테마로 바꿨어요!'
+        };
+        showToast(msgMap[btn.dataset.theme] || '테마를 바꿨어요!');
       });
     });
 
