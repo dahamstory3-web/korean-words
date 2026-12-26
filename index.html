@@ -488,8 +488,7 @@
       const currentSet = wordSets[currentSetIdx];
       const items = currentSet.items;
       const nextIdx = currentItemIdx + step;
-
-      // 마지막 카드에서 다음으로 넘기면 세트 완료 → 스티커 해금!
+      // 마지막 카드에서 다음으로 넘기면 세트 완료 → 스티커 해금 후 다음 세트로 이동!
       if (nextIdx >= items.length) {
         if (!unlockedSets.has(currentSet.set)) {
           unlockedSets.add(currentSet.set);
@@ -497,6 +496,7 @@
           playPopSound();
           showToast(`🎉 ${currentSet.set}세트 완료! 스티커를 얻었어요!`);
         }
+        currentSetIdx = (currentSetIdx + 1) % wordSets.length;
         currentItemIdx = 0;
       } else if (nextIdx < 0) {
         currentItemIdx = items.length - 1;
@@ -530,7 +530,7 @@
                <span style="display:none;" class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
             : `<span class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
           }
-          <span class="text-[0.68rem] leading-tight text-center break-keep w-full px-0.5 ${unlocked ? 'text-slate-700' : 'text-slate-400'}">${unlocked ? shortTitle : '비밀 친구'}</span>
+          <span class="text-[0.68rem] leading-tight text-center break-keep w-full px-0.5 ${unlocked ? 'text-slate-700' : 'text-slate-500'}">${shortTitle}</span>
         `;
         btn.addEventListener('click', () => {
           currentSetIdx = idx;
