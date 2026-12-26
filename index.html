@@ -143,21 +143,18 @@
     <h1 class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight" style="color: var(--md-primary);">
       요한이의 첫 한글 단어장
     </h1>
-    <div class="mt-1.5 flex items-center justify-center gap-2">
-      <span id="setBadge" class="inline-block px-3 py-0.5 rounded-full bg-white/80 text-[#64748b] text-sm border border-[var(--md-outline)]">
+    <div class="mt-1.5 flex items-center justify-center">
+      <span id="setBadge" class="inline-block px-3.5 py-0.5 rounded-full bg-white/80 text-[#64748b] text-sm border border-[var(--md-outline)]">
         불러오는 중...
-      </span>
-      <span id="themeBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/70 text-[#7a8b9c] text-xs border border-[var(--md-outline)]">
-        동물 친구들
       </span>
     </div>
   </header>
 
   <!-- 메인 카드 영역 (톡 치면 앞/뒷면 전환, 좌우 스와이프로 페이지 이동) -->
-  <main id="cardArea" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 pb-36 z-10 cursor-pointer">
+  <main id="cardArea" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 pt-16 pb-32 z-10 cursor-pointer">
     <div id="cardContent" class="w-full flex flex-col items-center text-center">
       <!-- 앞면: 단어 집중 보기 -->
-      <div id="cardFront" class="w-full flex flex-col items-center justify-center min-h-[18rem]">
+      <div id="cardFront" class="w-full flex flex-col items-center justify-center min-h-[16rem]">
         <span id="wordTitle" class="text-[4.2rem] sm:text-[5rem] tracking-tight text-[#1e293b] leading-tight mb-5">단어장</span>
         <div class="flex items-center justify-center gap-3">
           <button id="splitBtn" type="button" class="w-12 h-12 rounded-full bg-white/90 border border-[var(--md-outline)] text-[#4c6278] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="글자 나눠보기" title="글자 나눠보기">
@@ -167,11 +164,10 @@
             <span class="material-symbols-rounded text-[1.55rem]">volume_up</span>
           </button>
         </div>
-        <span class="mt-7 text-xs text-[#94a3b8] tracking-wide">화면을 톡 치면 그림과 문장이 나와요</span>
       </div>
 
       <!-- 뒷면: 그림과 문장 보기 -->
-      <div id="cardBack" class="hidden w-full flex flex-col items-center justify-center min-h-[18rem]">
+      <div id="cardBack" class="hidden w-full flex flex-col items-center justify-center min-h-[16rem]">
         <!-- 일러스트 / 이모지 -->
         <div class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-3 relative">
           <img id="wordImage" src="" alt="단어 그림" class="hidden max-w-full max-h-full object-contain drop-shadow-md" />
@@ -184,17 +180,6 @@
         <!-- 문장 듣기 (아이콘 전용 원형 M3 버튼) -->
         <button id="speakBtn" type="button" class="mt-3 w-14 h-14 rounded-full flex items-center justify-center shadow-md active:scale-95 transition" style="background: var(--md-primary); color: #ffffff;" aria-label="문장 듣기" title="문장 듣기">
           <span class="material-symbols-rounded text-[1.85rem]">volume_up</span>
-        </button>
-      </div>
-
-      <!-- 이전 / 다음 이동 -->
-      <div class="mt-4 flex items-center justify-center gap-6">
-        <button id="prevBtn" type="button" class="w-10 h-10 rounded-full bg-white/85 border border-[var(--md-outline)] text-[#475569] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="이전">
-          <span class="material-symbols-rounded">chevron_left</span>
-        </button>
-        <span id="progressText" class="text-[#64748b] text-base min-w-[4rem] text-center">1 / 10</span>
-        <button id="nextBtn" type="button" class="w-10 h-10 rounded-full bg-white/85 border border-[var(--md-outline)] text-[#475569] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="다음">
-          <span class="material-symbols-rounded">chevron_right</span>
         </button>
       </div>
     </div>
@@ -418,13 +403,10 @@
       settings.theme = theme;
       if (theme === 'pokemon') {
         document.body.className = 'bg-pokemon theme-pokemon flex flex-col items-center justify-between relative';
-        document.getElementById('themeBadge').textContent = '포켓몬 친구들';
       } else if (theme === 'teenieping') {
         document.body.className = 'bg-teenieping theme-teenieping flex flex-col items-center justify-between relative';
-        document.getElementById('themeBadge').textContent = '티니핑 친구들';
       } else {
         document.body.className = 'bg-animal flex flex-col items-center justify-between relative';
-        document.getElementById('themeBadge').textContent = '동물 친구들';
       }
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const active = btn.dataset.theme === theme;
@@ -459,9 +441,9 @@
       document.getElementById('cardFront').classList.toggle('hidden', isFlipped);
       document.getElementById('cardBack').classList.toggle('hidden', !isFlipped);
 
-      document.getElementById('setBadge').textContent = currentSet.title || `${currentSet.set}세트`;
+      const formattedTitle = (currentSet.title || `${currentSet.set}세트`).replace(/^(\d+)세트\s*·\s*/, '$1. ');
+      document.getElementById('setBadge').textContent = formattedTitle;
       document.getElementById('wordTitle').textContent = item.word;
-      document.getElementById('progressText').textContent = `${currentItemIdx + 1} / ${currentSet.items.length}`;
 
       // 이미지 로드 (실패 시 이모지로 자동 대체)
       const wordImage = document.getElementById('wordImage');
@@ -638,14 +620,6 @@
     document.getElementById('speakBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       if (wordSets.length) speakText(wordSets[currentSetIdx].items[currentItemIdx].sentence);
-    });
-    document.getElementById('prevBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      moveCard(-1);
-    });
-    document.getElementById('nextBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      moveCard(1);
     });
     document.getElementById('resetCardBtn').addEventListener('click', () => {
       currentItemIdx = 0;
