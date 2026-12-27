@@ -314,8 +314,8 @@
       { title: '반짝반짝 통통', src: './audio/bgm2.mp3', thumb: './audio/bgm2.png' },
       { title: '신나는 모험', src: './audio/bgm3.mp3', thumb: './audio/bgm3.png' }
     ];
-
-    // 앱 상태
+    // 썸네일 3장 미리 불러오기 (곡 전환 시 깜빡임·지연 방지)
+    BGM_TRACKS.forEach(t => { const img = new Image(); img.src = t.thumb; });
     let wordSets = [];
     let currentSetIdx = 0;
     let currentItemIdx = 0;
