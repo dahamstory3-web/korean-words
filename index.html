@@ -138,6 +138,19 @@
 </head>
 <body class="bg-animal flex flex-col items-center justify-between relative">
 
+  <!-- 인트로 화면 (클릭하면 단어장 진입 + BGM 자동 재생) -->
+  <div id="introOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500 cursor-pointer" style="background: rgba(251, 246, 227, 0.92); backdrop-filter: blur(8px);">
+    <div class="animate-pop flex flex-col items-center">
+      <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden shadow-xl border-4 border-white mb-5 bg-white">
+        <img src="./icon.png" alt="요한이의 첫 한글 단어장" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <span style="display:none;" class="w-full h-full items-center justify-center text-7xl">📘</span>
+      </div>
+      <h1 class="text-[1.95rem] sm:text-[2.4rem] leading-tight tracking-tight whitespace-nowrap" style="color: var(--md-primary);">
+        요한이의 첫 한글 단어장
+      </h1>
+    </div>
+  </div>
+
   <!-- 상단 타이틀 영역 -->
   <header class="w-full max-w-md pt-14 pb-1 px-6 text-center z-10">
     <h1 class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight" style="color: var(--md-primary);">
@@ -747,6 +760,17 @@
       loadState();
       updateBgmUI();
       loadWords();
+
+      // 인트로 화면 클릭 시 닫기 + 배경음악 자동 재생
+      const introOverlay = document.getElementById('introOverlay');
+      if (introOverlay) {
+        introOverlay.addEventListener('click', () => {
+          introOverlay.style.opacity = '0';
+          introOverlay.style.pointerEvents = 'none';
+          setTimeout(() => introOverlay.classList.add('hidden'), 500);
+          playCurrentBgm();
+        });
+      }
     });
   </script>
 </body>
