@@ -300,6 +300,14 @@
           <span class="text-base text-[#334155]">문장 속 단어 색깔로 강조</span>
           <input id="highlightToggle" type="checkbox" class="w-5 h-5 accent-[#4c7ea3]" checked />
         </label>
+
+        <!-- 데이터 초기화 영역 -->
+        <div class="pt-3 border-t border-[#e5e0cc]">
+          <button id="resetAllDataBtn" type="button" class="w-full py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 text-sm flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <span class="material-symbols-rounded text-[1.15rem]">restart_alt</span>
+            <span>스티커 도감 및 설정 초기화</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -753,6 +761,26 @@
         };
         showToast(msgMap[btn.dataset.theme] || '테마를 바꿨어요!');
       });
+    });
+
+    // 스티커 도감 및 설정 초기화
+    document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+      if (!confirm('모은 스티커와 설정을 모두 처음 상태로 초기화할까요?')) return;
+      unlockedSets.clear();
+      settings = { theme: 'animal', autoSpeak: false, highlight: true };
+      try {
+        localStorage.removeItem('yohanV2Unlocked');
+        localStorage.removeItem('yohanV2Settings');
+      } catch (e) {}
+      document.getElementById('autoSpeakToggle').checked = false;
+      document.getElementById('highlightToggle').checked = true;
+      applyTheme('animal');
+      currentSetIdx = 0;
+      currentItemIdx = 0;
+      isFlipped = false;
+      renderCard(false);
+      document.getElementById('settingsModal').classList.add('hidden');
+      showToast('모든 기록과 설정을 초기화했어요.');
     });
 
     // 앱 초기화
