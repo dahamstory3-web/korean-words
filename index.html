@@ -189,9 +189,10 @@
   <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm flex flex-col gap-2.5 z-20">
     <!-- 초미니멀 알약 BGM 미니 플레이어 -->
     <div class="m3-pill rounded-full px-3 py-2 flex items-center gap-3 relative overflow-hidden">
-      <!-- 왼쪽 회전 아이콘 -->
-      <div id="bgmDisc" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 spin-slow spin-paused" style="background: var(--md-primary-container); color: var(--md-primary);">
-        <span class="material-symbols-rounded text-[1.35rem]">music_note</span>
+      <!-- 왼쪽 회전 아이콘 / 썸네일 -->
+      <div id="bgmDisc" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 overflow-hidden spin-slow spin-paused border border-white/80 shadow-sm" style="background: var(--md-primary-container); color: var(--md-primary);">
+        <img id="bgmThumb" src="./audio/bgm1.png" alt="곡 썸네일" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('bgmFallbackIcon').classList.remove('hidden');" />
+        <span id="bgmFallbackIcon" class="hidden material-symbols-rounded text-[1.35rem]">music_note</span>
       </div>
       <!-- 가운데 곡 제목 / 만든이 -->
       <div class="flex-1 min-w-0 leading-tight">
@@ -307,11 +308,11 @@
   <audio id="bgmAudio" preload="none"></audio>
 
   <script>
-    // BGM 3곡 플레이리스트 (파일명은 영문 유지, 표시 제목만 한글)
+    // BGM 3곡 플레이리스트 (파일명 영문 유지, 썸네일 bgm1.png~bgm3.png 연결, 표시 제목 한글)
     const BGM_TRACKS = [
-      { title: '숲속 동물 친구들', src: './audio/bgm1.mp3' },
-      { title: '반짝반짝 통통', src: './audio/bgm2.mp3' },
-      { title: '신나는 모험', src: './audio/bgm3.mp3' }
+      { title: '숲속 동물 친구들', src: './audio/bgm1.mp3', thumb: './audio/bgm1.png' },
+      { title: '반짝반짝 통통', src: './audio/bgm2.mp3', thumb: './audio/bgm2.png' },
+      { title: '신나는 모험', src: './audio/bgm3.mp3', thumb: './audio/bgm3.png' }
     ];
 
     // 앱 상태
@@ -336,6 +337,8 @@
     const toast = document.getElementById('toast');
     const bgmAudio = document.getElementById('bgmAudio');
     const bgmDisc = document.getElementById('bgmDisc');
+    const bgmThumb = document.getElementById('bgmThumb');
+    const bgmFallbackIcon = document.getElementById('bgmFallbackIcon');
     const bgmTitle = document.getElementById('bgmTitle');
     const bgmPlayIcon = document.getElementById('bgmPlayIcon');
     const bgmMuteIcon = document.getElementById('bgmMuteIcon');
@@ -545,7 +548,11 @@
 
     // BGM 플레이어 컨트롤
     function updateBgmUI() {
-      bgmTitle.textContent = BGM_TRACKS[bgmIdx].title;
+      const track = BGM_TRACKS[bgmIdx];
+      bgmTitle.textContent = track.title;
+      bgmThumb.classList.remove('hidden');
+      bgmFallbackIcon.classList.add('hidden');
+      bgmThumb.src = track.thumb;
       bgmPlayIcon.textContent = bgmPlaying ? 'pause' : 'play_arrow';
       bgmMuteIcon.textContent = bgmMuted ? 'volume_off' : 'volume_up';
       bgmDisc.classList.toggle('spin-paused', !bgmPlaying);
