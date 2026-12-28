@@ -87,13 +87,13 @@
       padding: 0 2px;
       border-radius: 4px;
     }
-
-    /* M3 알약(Pill) Elevation */
+    /* M3 알약(Pill) Elevation - 배경이 은은하게 비치는 반투명 글래스 스타일 */
     .m3-pill {
-      background: var(--md-surface-container);
-      box-shadow: 0 8px 24px rgba(55, 75, 95, 0.12);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 6px 20px rgba(55, 75, 95, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
     }
 
     /* 회전 애니메이션 (BGM 재생 중) */
@@ -202,46 +202,46 @@
   <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm flex flex-col gap-2.5 z-20">
     <!-- 초미니멀 알약 BGM 미니 플레이어 -->
     <div class="m3-pill rounded-full px-3 py-2 flex items-center gap-3 relative overflow-hidden">
-      <!-- 왼쪽 회전 아이콘 / 썸네일 -->
-      <div id="bgmDisc" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 overflow-hidden spin-slow spin-paused border border-white/80 shadow-sm" style="background: var(--md-primary-container); color: var(--md-primary);">
+  <!-- 하단 고정 영역: 반투명 1줄 통합 바 (BGM + 목차 + 설정) -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm z-20">
+    <div class="m3-pill rounded-full px-2.5 py-1.5 flex items-center gap-2 relative overflow-hidden">
+      <!-- 왼쪽: 목차(스티커 도감) -->
+      <button id="openTocBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#475569] active:bg-black/5 transition shrink-0" aria-label="스티커 도감(목차)">
+        <span class="material-symbols-rounded text-[1.4rem]">grid_view</span>
+      </button>
+
+      <!-- 회전 썸네일 -->
+      <div id="bgmDisc" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 overflow-hidden spin-slow spin-paused border border-white/80 shadow-sm" style="background: var(--md-primary-container); color: var(--md-primary);">
         <img id="bgmThumb" src="./audio/bgm1.png" alt="곡 썸네일" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('bgmFallbackIcon').classList.remove('hidden');" />
-        <span id="bgmFallbackIcon" class="hidden material-symbols-rounded text-[1.35rem]">music_note</span>
+        <span id="bgmFallbackIcon" class="hidden material-symbols-rounded text-[1.2rem]">music_note</span>
       </div>
-      <!-- 가운데 곡 제목 / 작곡가 -->
+
       <!-- 가운데 곡 제목 -->
       <div class="flex-1 min-w-0 leading-tight flex items-center">
-        <div id="bgmTitle" class="text-[0.95rem] text-[#1e293b] truncate">숲속 동물 친구들</div>
+        <div id="bgmTitle" class="text-[0.88rem] text-[#1e293b] truncate">숲속 동물 친구들</div>
       </div>
-      <!-- 오른쪽 M3 미니멀 버튼 -->
-      <div class="flex items-center gap-0.5 shrink-0">
-        <button id="bgmPlayBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="재생/일시정지">
-          <span id="bgmPlayIcon" class="material-symbols-rounded text-[1.5rem]">play_arrow</span>
+
+      <!-- 오른쪽: 재생/다음/음소거 + 설정 -->
+      <div class="flex items-center gap-0 shrink-0">
+        <button id="bgmPlayBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="재생/일시정지">
+          <span id="bgmPlayIcon" class="material-symbols-rounded text-[1.4rem]">play_arrow</span>
         </button>
-        <button id="bgmNextBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="다음 곡">
-          <span class="material-symbols-rounded text-[1.45rem]">skip_next</span>
+        <button id="bgmNextBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="다음 곡">
+          <span class="material-symbols-rounded text-[1.35rem]">skip_next</span>
         </button>
-        <button id="bgmMuteBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#64748b] active:bg-black/5 transition" aria-label="소리 켜기/끄기">
-          <span id="bgmMuteIcon" class="material-symbols-rounded text-[1.3rem]">volume_up</span>
+        <button id="bgmMuteBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#64748b] active:bg-black/5 transition" aria-label="소리 켜기/끄기">
+          <span id="bgmMuteIcon" class="material-symbols-rounded text-[1.2rem]">volume_up</span>
+        </button>
+        <button id="openSettingsBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#475569] active:bg-black/5 transition" aria-label="설정">
+          <span class="material-symbols-rounded text-[1.25rem]">settings</span>
         </button>
       </div>
+
       <!-- 하단 얇은 진행 바 -->
       <div class="absolute bottom-0 left-0 w-full h-[2.5px] bg-black/5">
         <div id="bgmProgress" class="h-full transition-all duration-300" style="width: 0%; background: var(--md-primary);"></div>
       </div>
     </div>
-
-    <!-- 하단 M3 네비게이션 바 -->
-    <nav class="m3-pill rounded-full px-8 py-2.5 flex items-center justify-between">
-      <button id="openTocBtn" type="button" class="flex flex-col items-center text-[#475569] active:scale-95 transition" aria-label="스티커 도감(목차)">
-        <span class="material-symbols-rounded text-[1.6rem]">grid_view</span>
-      </button>
-      <button id="resetCardBtn" type="button" class="flex flex-col items-center text-[#475569] active:scale-95 transition" aria-label="처음으로">
-        <span class="material-symbols-rounded text-[1.6rem]">refresh</span>
-      </button>
-      <button id="openSettingsBtn" type="button" class="flex flex-col items-center text-[#475569] active:scale-95 transition" aria-label="설정">
-        <span class="material-symbols-rounded text-[1.6rem]">settings</span>
-      </button>
-    </nav>
   </div>
 
   <!-- 테두리형 스티커 도감 = 목차 모달 -->
@@ -663,12 +663,6 @@
     document.getElementById('speakBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       if (wordSets.length) speakText(wordSets[currentSetIdx].items[currentItemIdx].sentence);
-    });
-    document.getElementById('resetCardBtn').addEventListener('click', () => {
-      currentItemIdx = 0;
-      isFlipped = false;
-      renderCard(false);
-      showToast('첫 카드로 돌아왔어요.');
     });
 
     // 화면 톡 치면 앞/뒷면 전환 + 좌우 스와이프 페이지 이동
