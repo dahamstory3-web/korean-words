@@ -455,7 +455,19 @@
 
       const formattedTitle = (currentSet.title || `${currentSet.set}세트`).replace(/^(\d+)세트\s*·\s*/, '$1. ');
       document.getElementById('setBadge').textContent = formattedTitle;
-      document.getElementById('wordTitle').textContent = item.word;
+      const wordTitleEl = document.getElementById('wordTitle');
+      wordTitleEl.textContent = item.word;
+
+      // 글자 수에 따라 크기 자동 조절 (짧은 단어는 크게, 긴 단어는 알맞게)
+      const len = (item.word || '').replace(/\s+/g, '').length;
+      if (len >= 6) {
+        wordTitleEl.className = 'text-[2.6rem] sm:text-[3.2rem] tracking-tight text-[#1e293b] leading-tight mb-5 break-keep';
+      } else if (len >= 4) {
+        wordTitleEl.className = 'text-[3.3rem] sm:text-[4rem] tracking-tight text-[#1e293b] leading-tight mb-5 break-keep';
+      } else {
+        wordTitleEl.className = 'text-[4.2rem] sm:text-[5rem] tracking-tight text-[#1e293b] leading-tight mb-5';
+      }
+
 
       // 이미지 로드 (실패 시 이모지로 자동 대체)
       const wordImage = document.getElementById('wordImage');
