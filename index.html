@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>요한이의 첫 한글 단어장</title>
+  <title>요한이의 동물 친구들</title>
   <!-- PWA 설정 및 홈 화면 아이콘 -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.png" />
@@ -138,6 +138,13 @@
 </head>
 <body class="bg-animal flex flex-col items-center justify-between relative">
 
+  <!-- 인트로 화면 (터치하면 들어가며 배경음악 시작) -->
+  <div id="introOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#fbf6e3] transition-opacity duration-500 cursor-pointer p-6">
+    <div class="flex flex-col items-center text-center animate-pop">
+      <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-[2.5rem] bg-white shadow-xl border-4 border-white flex items-center justify-center overflow-hidden mb-6">
+        <img src="./icon.png" alt="요한이의 친구들" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span style="display:none;" class="text-7xl">📘</span>
+      </div>
       <h1 id="introTitle" class="text-[1.95rem] sm:text-[2.4rem] leading-tight tracking-tight whitespace-nowrap" style="color: var(--md-primary);">
         요한이의 동물 친구들
       </h1>
@@ -146,16 +153,8 @@
 
   <!-- 상단 타이틀 영역 -->
   <header class="w-full max-w-md pt-14 pb-1 px-6 text-center z-10">
-    <h1 id="appTitle" class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight" style="color: var(--md-primary);">
+    <h1 id="appTitle" class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight whitespace-nowrap" style="color: var(--md-primary);">
       요한이의 동물 친구들
-    </h1>
-    </div>
-  </div>
-
-  <!-- 상단 타이틀 영역 -->
-  <header class="w-full max-w-md pt-14 pb-1 px-6 text-center z-10">
-    <h1 class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight" style="color: var(--md-primary);">
-      요한이의 첫 한글 단어장
     </h1>
     <div class="mt-2 flex items-center justify-center">
       <span id="setBadge" class="inline-block px-3.5 py-0.5 rounded-full bg-white/80 text-[#64748b] text-sm border border-[var(--md-outline)]">
@@ -165,7 +164,7 @@
   </header>
 
   <!-- 메인 카드 영역 (톡 치면 앞/뒷면 전환, 좌우 스와이프로 페이지 이동) -->
-  <main id="cardArea" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 pt-20 pb-32 z-10 cursor-pointer">
+  <main id="cardArea" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 pt-12 pb-32 z-10 cursor-pointer">
     <div id="cardContent" class="w-full flex flex-col items-center text-center">
       <!-- 앞면: 단어 집중 보기 -->
       <div id="cardFront" class="w-full flex flex-col items-center justify-center min-h-[16rem]">
