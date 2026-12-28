@@ -821,7 +821,10 @@ let settings = {
       renderCard(false);
       document.getElementById('settingsModal').classList.add('hidden');
       showToast('모든 기록과 설정을 초기화했어요.');
-      document.getElementById('stickerRewardModal').addEventListener('click', () => {
+    });
+
+    // 스티커 획득 축하 모달 닫기
+    document.getElementById('stickerRewardModal').addEventListener('click', () => {
       document.getElementById('stickerRewardModal').classList.add('hidden');
     });
 
