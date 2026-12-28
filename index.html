@@ -540,10 +540,10 @@
       grid.innerHTML = '';
       wordSets.forEach((setObj, idx) => {
         const unlocked = unlockedSets.has(setObj.set);
-        const icon = (setObj.items && setObj.items[0] && setObj.items[0].emoji) || '📘';
+        const firstItem = (setObj.items && setObj.items[0]) || {};
+        const icon = firstItem.emoji || '📘';
+        const stickerSrc = (firstItem.image || '').trim();
         const shortTitle = (setObj.title || `${setObj.set}세트`).replace(/^\d+세트\s*·\s*/, '');
-        const useStickerImg = setObj.set >= 1 && setObj.set <= 10;
-        const stickerSrc = `./images/${setObj.set}.png`;
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -552,12 +552,12 @@
         }`;
         btn.innerHTML = `
           <span class="absolute top-1 left-2 text-[0.7rem] text-slate-400">${setObj.set}</span>
-          ${useStickerImg
-            ? `<img src="${stickerSrc}" alt="${shortTitle}" class="w-12 h-12 sm:w-14 sm:h-14 object-contain mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          ${stickerSrc
+            ? `<img src="${stickerSrc}" alt="${escapeHtml(shortTitle)}" class="w-12 h-12 sm:w-14 sm:h-14 object-contain mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
                <span style="display:none;" class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
             : `<span class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
           }
-          <span class="text-[0.68rem] leading-tight text-center break-keep w-full px-0.5 ${unlocked ? 'text-slate-700' : 'text-slate-500'}">${shortTitle}</span>
+          <span class="text-[0.68rem] leading-tight text-center break-keep w-full px-0.5 ${unlocked ? 'text-slate-700' : 'text-slate-500'}">${escapeHtml(shortTitle)}</span>
         `;
         btn.addEventListener('click', () => {
           currentSetIdx = idx;
