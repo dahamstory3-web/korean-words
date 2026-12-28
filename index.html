@@ -211,9 +211,11 @@
       </div>
 
       <!-- 가운데 곡 제목 -->
-      <div class="flex-1 min-w-0 leading-tight flex items-center">
-        <div id="bgmTitle" class="text-[0.95rem] text-[#1e293b] truncate">숲속 동물 친구들</div>
+      <div class="flex-1 min-w-0 leading-tight flex flex-col justify-center">
+        <div id="bgmTitle" class="text-[0.9rem] text-[#1e293b] truncate">Animal Friends</div>
+        <div class="text-[0.65rem] text-[#64748b] truncate">YOHAN DADDY</div>
       </div>
+
 
       <!-- 오른쪽: 재생/일시정지, 다음 곡 -->
       <div class="flex items-center gap-0.5 shrink-0">
@@ -518,6 +520,7 @@
       const currentSet = wordSets[currentSetIdx];
       const items = currentSet.items;
       const nextIdx = currentItemIdx + step;
+
       // 마지막 카드에서 다음으로 넘기면 세트 완료 → 스티커 해금 후 다음 세트로 이동!
       if (nextIdx >= items.length) {
         if (!unlockedSets.has(currentSet.set)) {
@@ -529,7 +532,9 @@
         currentSetIdx = (currentSetIdx + 1) % wordSets.length;
         currentItemIdx = 0;
       } else if (nextIdx < 0) {
-        currentItemIdx = items.length - 1;
+        // 첫 카드에서 이전으로 넘기면 이전 세트의 마지막 카드로 정확히 이동
+        currentSetIdx = (currentSetIdx - 1 + wordSets.length) % wordSets.length;
+        currentItemIdx = wordSets[currentSetIdx].items.length - 1;
       } else {
         currentItemIdx = nextIdx;
       }
@@ -537,6 +542,7 @@
       isFlipped = false; // 페이지 넘기면 항상 앞면(단어)부터
       renderCard(true);
     }
+
 
     function renderAlbum() {
       const grid = document.getElementById('albumGrid');
