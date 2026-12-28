@@ -151,16 +151,16 @@
     </div>
   </div>
 
-  <!-- 최상단 모서리 버튼 (목차 / 설정) -->
-  <button id="openTocBtn" type="button" class="fixed top-4 left-4 w-10 h-10 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition z-30" aria-label="스티커 도감(목차)">
+  <!-- 최하단 모서리 버튼 (목차 / 설정) -->
+  <button id="openTocBtn" type="button" class="fixed bottom-4 left-4 w-10 h-10 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition z-30" aria-label="스티커 도감(목차)">
     <span class="material-symbols-rounded text-[1.45rem]">grid_view</span>
   </button>
-  <button id="openSettingsBtn" type="button" class="fixed top-4 right-4 w-10 h-10 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition z-30" aria-label="설정">
+  <button id="openSettingsBtn" type="button" class="fixed bottom-4 right-4 w-10 h-10 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition z-30" aria-label="설정">
     <span class="material-symbols-rounded text-[1.45rem]">settings</span>
   </button>
 
   <!-- 상단 타이틀 영역 -->
-  <header class="w-full max-w-md pt-16 pb-1 px-6 text-center z-10">
+  <header class="w-full max-w-md pt-20 pb-1 px-6 text-center z-10">
     <h1 id="appTitle" class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight whitespace-nowrap" style="color: var(--md-primary);">
       요한이의 동물 친구들
     </h1>
@@ -206,8 +206,8 @@
     </div>
   </main>
 
-  <!-- 하단 고정 영역: 독립된 반투명 미니 오디오 바 -->
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-xs z-20">
+  <!-- 상단 고정 영역: 독립된 반투명 미니 오디오 바 -->
+  <div class="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-xs z-20">
     <div class="m3-pill rounded-full px-3 py-1.5 flex items-center gap-3 relative overflow-hidden">
       <!-- 회전 썸네일 -->
       <div id="bgmDisc" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 overflow-hidden spin-slow spin-paused border border-white/80 shadow-sm" style="background: var(--md-primary-container); color: var(--md-primary);">
