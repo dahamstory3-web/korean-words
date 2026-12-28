@@ -151,8 +151,16 @@
     </div>
   </div>
 
+  <!-- 최상단 모서리 버튼 (목차 / 설정) -->
+  <button id="openTocBtn" type="button" class="fixed top-4 left-4 w-10 h-10 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition z-30" aria-label="스티커 도감(목차)">
+    <span class="material-symbols-rounded text-[1.45rem]">grid_view</span>
+  </button>
+  <button id="openSettingsBtn" type="button" class="fixed top-4 right-4 w-10 h-10 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition z-30" aria-label="설정">
+    <span class="material-symbols-rounded text-[1.45rem]">settings</span>
+  </button>
+
   <!-- 상단 타이틀 영역 -->
-  <header class="w-full max-w-md pt-14 pb-1 px-6 text-center z-10">
+  <header class="w-full max-w-md pt-16 pb-1 px-6 text-center z-10">
     <h1 id="appTitle" class="text-[2.1rem] sm:text-[2.4rem] leading-tight tracking-tight whitespace-nowrap" style="color: var(--md-primary);">
       요한이의 동물 친구들
     </h1>
@@ -198,14 +206,9 @@
     </div>
   </main>
 
-  <!-- 하단 고정 영역: 반투명 1줄 통합 바 (BGM + 목차 + 설정) -->
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm z-20">
-    <div class="m3-pill rounded-full px-2.5 py-1.5 flex items-center gap-2 relative overflow-hidden">
-      <!-- 왼쪽: 목차(스티커 도감) -->
-      <button id="openTocBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#475569] active:bg-black/5 transition shrink-0" aria-label="스티커 도감(목차)">
-        <span class="material-symbols-rounded text-[1.4rem]">grid_view</span>
-      </button>
-
+  <!-- 하단 고정 영역: 독립된 반투명 미니 오디오 바 -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-xs z-20">
+    <div class="m3-pill rounded-full px-3 py-1.5 flex items-center gap-3 relative overflow-hidden">
       <!-- 회전 썸네일 -->
       <div id="bgmDisc" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 overflow-hidden spin-slow spin-paused border border-white/80 shadow-sm" style="background: var(--md-primary-container); color: var(--md-primary);">
         <img id="bgmThumb" src="./audio/bgm1.png" alt="곡 썸네일" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('bgmFallbackIcon').classList.remove('hidden');" />
@@ -214,22 +217,16 @@
 
       <!-- 가운데 곡 제목 -->
       <div class="flex-1 min-w-0 leading-tight flex items-center">
-        <div id="bgmTitle" class="text-[0.88rem] text-[#1e293b] truncate">숲속 동물 친구들</div>
+        <div id="bgmTitle" class="text-[0.95rem] text-[#1e293b] truncate">숲속 동물 친구들</div>
       </div>
 
-      <!-- 오른쪽: 재생/다음/음소거 + 설정 -->
-      <div class="flex items-center gap-0 shrink-0">
-        <button id="bgmPlayBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="재생/일시정지">
-          <span id="bgmPlayIcon" class="material-symbols-rounded text-[1.4rem]">play_arrow</span>
+      <!-- 오른쪽: 재생/일시정지, 다음 곡 -->
+      <div class="flex items-center gap-0.5 shrink-0">
+        <button id="bgmPlayBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="재생/일시정지">
+          <span id="bgmPlayIcon" class="material-symbols-rounded text-[1.5rem]">play_arrow</span>
         </button>
-        <button id="bgmNextBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="다음 곡">
-          <span class="material-symbols-rounded text-[1.35rem]">skip_next</span>
-        </button>
-        <button id="bgmMuteBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#64748b] active:bg-black/5 transition" aria-label="소리 켜기/끄기">
-          <span id="bgmMuteIcon" class="material-symbols-rounded text-[1.2rem]">volume_up</span>
-        </button>
-        <button id="openSettingsBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#475569] active:bg-black/5 transition" aria-label="설정">
-          <span class="material-symbols-rounded text-[1.25rem]">settings</span>
+        <button id="bgmNextBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#1e293b] active:bg-black/5 transition" aria-label="다음 곡">
+          <span id="bgmNextIcon" class="material-symbols-rounded text-[1.45rem]">skip_next</span>
         </button>
       </div>
 
@@ -349,7 +346,6 @@
     // BGM 상태
     let bgmIdx = 0;
     let bgmPlaying = false;
-    let bgmMuted = false;
 
     const toast = document.getElementById('toast');
     const bgmAudio = document.getElementById('bgmAudio');
@@ -358,7 +354,6 @@
     const bgmFallbackIcon = document.getElementById('bgmFallbackIcon');
     const bgmTitle = document.getElementById('bgmTitle');
     const bgmPlayIcon = document.getElementById('bgmPlayIcon');
-    const bgmMuteIcon = document.getElementById('bgmMuteIcon');
     const bgmProgress = document.getElementById('bgmProgress');
 
     function showToast(msg) {
@@ -583,13 +578,11 @@
       bgmFallbackIcon.classList.add('hidden');
       bgmThumb.src = track.thumb;
       bgmPlayIcon.textContent = bgmPlaying ? 'pause' : 'play_arrow';
-      bgmMuteIcon.textContent = bgmMuted ? 'volume_off' : 'volume_up';
       bgmDisc.classList.toggle('spin-paused', !bgmPlaying);
     }
 
     function playCurrentBgm() {
       bgmAudio.src = BGM_TRACKS[bgmIdx].src;
-      bgmAudio.muted = bgmMuted;
       bgmAudio.volume = 0.25;
       bgmAudio.play().then(() => {
         bgmPlaying = true;
@@ -628,11 +621,6 @@
 
     document.getElementById('bgmPlayBtn').addEventListener('click', toggleBgmPlay);
     document.getElementById('bgmNextBtn').addEventListener('click', nextBgm);
-    document.getElementById('bgmMuteBtn').addEventListener('click', () => {
-      bgmMuted = !bgmMuted;
-      bgmAudio.muted = bgmMuted;
-      updateBgmUI();
-    });
 
     // words.json 데이터 불러오기
     async function loadWords() {
