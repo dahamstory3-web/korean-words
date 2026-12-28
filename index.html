@@ -51,7 +51,13 @@
     }
 
     .bg-animal {
-      background: radial-gradient(circle at 50% 38%, #fffdf5 0%, #fbf6e3 58%, #f3ecd4 100%);
+      background: url('./images/bg_animal.png') center/cover no-repeat, radial-gradient(circle at 50% 38%, #fffdf5 0%, #fbf6e3 58%, #f3ecd4 100%);
+    }
+    .bg-pokemon {
+      background: url('./images/bg_pokemon.png') center/cover no-repeat, radial-gradient(circle at 50% 38%, #fffef7 0%, #fff6d6 58%, #f7e9b5 100%);
+    }
+    .bg-teenieping {
+      background: url('./images/bg_teenieping.png') center/cover no-repeat, radial-gradient(circle at 50% 38%, #fffafd 0%, #ffeef5 58%, #f9e2ee 100%);
     }
     .bg-pokemon {
       background: radial-gradient(circle at 50% 38%, #fffef7 0%, #fff6d6 58%, #f7e9b5 100%);
@@ -301,7 +307,7 @@
       { id: 3, word: '딸기', emoji: '🍓', image: './images/3.png', sentence: '새콤달콤한 딸기를\n그릇에 담았어요.' }
     ];
 
-    const SETS = [
+    let allItems = [...SAMPLE_ITEMS];
       { set: 1, title: '맛있는 음식과 과일', icon: '🍎' },
       { set: 2, title: '동물 친구들', icon: '🐶' },
       { set: 3, title: '우리 집 물건', icon: '🧸' },
@@ -387,7 +393,8 @@
     }
 
     function renderCard(triggerAuto = false) {
-      const item = SAMPLE_ITEMS[currentItemIdx];
+      const item = allItems[currentItemIdx];
+      if (!item) return;
       const cardContent = document.getElementById('cardContent');
       cardContent.classList.remove('animate-pop');
       void cardContent.offsetWidth;
@@ -401,12 +408,20 @@
 
       const wordImage = document.getElementById('wordImage');
       const wordEmoji = document.getElementById('wordEmoji');
-      wordImage.classList.add('hidden');
-      wordEmoji.textContent = item.emoji;
-      wordEmoji.classList.remove('hidden');
+      const imgSrc = item.image || `./images/${item.id}.png`;
+      wordImage.onload = () => {
+        wordImage.classList.remove('hidden');
+        wordEmoji.classList.add('hidden');
+      };
+      wordImage.onerror = () => {
+        wordImage.classList.add('hidden');
+        wordEmoji.textContent = item.emoji || '✨';
+        wordEmoji.classList.remove('hidden');
+      };
+      wordImage.src = imgSrc;
 
       const sentenceEl = document.getElementById('sentenceText');
-      sentenceEl.innerHTML = item.sentence.replace(item.word, `<span class="word-highlight">${item.word}</span>`);
+      sentenceEl.innerHTML = (item.sentence || '').replace(item.word, `<span class="word-highlight">${item.word}</span>`);
 
       if (triggerAuto && autoSpeak) speakText(isFlipped ? item.sentence : item.word);
     }
@@ -417,7 +432,8 @@
     }
 
     function moveCard(step) {
-      currentItemIdx = (currentItemIdx + step + SAMPLE_ITEMS.length) % SAMPLE_ITEMS.length;
+      if (!allItems.length) return;
+      currentItemIdx = (currentItemIdx + step + allItems.length) % allItems.length;
       isFlipped = false;
       renderCard(true);
     }
@@ -494,7 +510,11 @@
 
     document.getElementById('speakWordBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      speakText(SAMPLE_ITEMS[currentItemIdx].word);
+      speakText(allItems[currentItemIdx].word);
+    });
+    document.getElementById('speakBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakText(allItems[currentItemIdx].sentence);
     });
     document.getElementById('speakBtn').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -528,7 +548,7 @@
     // 글자 나눠보기
     document.getElementById('splitBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      const word = SAMPLE_ITEMS[currentItemIdx].word;
+      const word = allItems[currentItemIdx].word;
       const box = document.getElementById('splitChars');
       box.innerHTML = word.split('').map(ch => {
         const jamo = decomposeHangul(ch).map(j =>
@@ -577,6 +597,20 @@
     applyTheme('animal');
     renderCard(false);
     updateBgmUI();
+
+    // 실제 words.json 데이터 불러오기
+    fetch('./words.json')
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          allItems = data;
+          currentItemIdx = 0;
+          renderCard(false);
+        }
+      })
+      .catch(() => {
+        // 로컬 테스트나 파일이 없을 때는 SAMPLE_ITEMS 유지
+      });
   </script>
 </body>
 </html>
