@@ -711,13 +711,19 @@ let settings = {
     }, { passive: true });
 
     cardArea.addEventListener('touchend', (e) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 45) {
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+
+      // 세로로 움직인 거리가 가로보다 크면(위/아래 스와이프) 아무 동작 안 함
+      if (Math.abs(diffY) > Math.abs(diffX)) return;
+
+      if (Math.abs(diffX) > 45) {
         isSwiping = true;
-        if (diff > 0) moveCard(1);  // 왼쪽으로 밀면 다음 단어
-        else moveCard(-1);          // 오른쪽으로 밀면 이전 단어
+        if (diffX > 0) moveCard(1);  // 왼쪽으로 밀면 다음 단어
+        else moveCard(-1);           // 오른쪽으로 밀면 이전 단어
       }
     }, { passive: true });
+
 
     cardArea.addEventListener('click', (e) => {
       if (isSwiping || e.target.closest('button')) return;
