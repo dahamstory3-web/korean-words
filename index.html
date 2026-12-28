@@ -707,34 +707,44 @@ let settings = {
     // 화면 톡 치면 앞/뒷면 전환 + 좌우 스와이프 페이지 이동
     let touchStartX = 0;
     let touchStartY = 0;
-    let isSwiping = false;
+    let lastTouchTime = 0;
     const cardArea = document.getElementById('cardArea');
 
     cardArea.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
-      isSwiping = false;
     }, { passive: true });
 
     cardArea.addEventListener('touchend', (e) => {
+      // 버튼(듣기, 글자 나눠보기 등)을 누른 경우는 카드 뒤집기/스와이프 무시
+      if (e.target.closest('button')) return;
+
+      lastTouchTime = Date.now();
       const diffX = touchStartX - e.changedTouches[0].screenX;
       const diffY = touchStartY - e.changedTouches[0].screenY;
 
-      // 세로로 움직인 거리가 가로보다 크면(위/아래 스와이프) 무시
+      // 1) 거의 안 움직이고 '톡' 쳤을 때 → 바로 앞/뒷면 전환
+      if (Math.abs(diffX) < 15 && Math.abs(diffY) < 15) {
+        flipCard();
+        return;
+      }
+
+      // 2) 세로로 움직인 거리가 가로보다 크면(위/아래 스와이프) 무시
       if (Math.abs(diffY) > Math.abs(diffX)) return;
 
+      // 3) 뚜렷하게 좌우로 밀었을 때만 페이지 이동
       if (Math.abs(diffX) > 45) {
-        isSwiping = true;
         if (diffX > 0) moveCard(1);  // 왼쪽으로 밀면 다음 단어
         else moveCard(-1);           // 오른쪽으로 밀면 이전 단어
       }
     }, { passive: true });
 
-
+    // PC 마우스 클릭 대응 (모바일 터치 직후 중복 실행 방지)
     cardArea.addEventListener('click', (e) => {
-      if (isSwiping || e.target.closest('button')) return;
+      if (Date.now() - lastTouchTime < 500 || e.target.closest('button')) return;
       flipCard();
     });
+
 
     // 한글 음절을 초성·중성·종성(자모)으로 분리
     function decomposeHangul(char) {
