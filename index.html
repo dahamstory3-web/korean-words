@@ -47,6 +47,10 @@
     }
 
     html, body {
+    #cardArea {
+      touch-action: none;
+    }
+
       font-family: 'Jua', sans-serif;
       background-color: var(--md-surface);
       color: var(--md-on-surface);
@@ -702,11 +706,13 @@ let settings = {
 
     // 화면 톡 치면 앞/뒷면 전환 + 좌우 스와이프 페이지 이동
     let touchStartX = 0;
+    let touchStartY = 0;
     let isSwiping = false;
     const cardArea = document.getElementById('cardArea');
 
     cardArea.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
       isSwiping = false;
     }, { passive: true });
 
@@ -714,7 +720,7 @@ let settings = {
       const diffX = touchStartX - e.changedTouches[0].screenX;
       const diffY = touchStartY - e.changedTouches[0].screenY;
 
-      // 세로로 움직인 거리가 가로보다 크면(위/아래 스와이프) 아무 동작 안 함
+      // 세로로 움직인 거리가 가로보다 크면(위/아래 스와이프) 무시
       if (Math.abs(diffY) > Math.abs(diffX)) return;
 
       if (Math.abs(diffX) > 45) {
