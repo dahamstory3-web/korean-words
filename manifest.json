@@ -1,6 +1,6 @@
 {
-  "name": "요한이의 첫 한글 단어장",
-  "short_name": "한글단어장",
+  "name": "요한이의 동물 친구들",
+  "short_name": "요한이의 동물 친구들",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fbfaf2",
