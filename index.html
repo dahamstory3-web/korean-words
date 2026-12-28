@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>요한이의 동물 친구들</title>
+    <meta name="robots" content="noindex, nofollow" />
   <!-- PWA 설정 및 홈 화면 아이콘 -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.png" />
@@ -139,17 +140,10 @@
 <body class="bg-animal flex flex-col items-center justify-between relative">
 
   <!-- 인트로 화면 (터치하면 들어가며 배경음악 시작) -->
-  <div id="introOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#fbf6e3] transition-opacity duration-500 cursor-pointer p-6">
-    <div class="flex flex-col items-center text-center animate-pop">
-      <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-[2.5rem] bg-white shadow-xl border-4 border-white flex items-center justify-center overflow-hidden mb-6">
-        <img src="./icon.png" alt="요한이의 친구들" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <span style="display:none;" class="text-7xl">📘</span>
-      </div>
-      <h1 id="introTitle" class="text-[1.95rem] sm:text-[2.4rem] leading-tight tracking-tight whitespace-nowrap" style="color: var(--md-primary);">
-        요한이의 동물 친구들
-      </h1>
-    </div>
+  <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#e8f5ff] transition-opacity duration-500 cursor-pointer overflow-hidden">
+    <img src="./intro.webp" alt="요한이의 동물 친구들" class="w-full h-full object-cover object-center" />
   </div>
+
 
   <!-- 최하단 모서리 버튼 (목차 / 설정) -->
   <button id="openTocBtn" type="button" class="fixed bottom-4 left-4 w-10 h-10 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition z-30" aria-label="스티커 도감(목차)">
@@ -196,7 +190,8 @@
         </div>
 
         <!-- 예문 텍스트 -->
-        <p id="sentenceText" class="sentence-text text-[1.45rem] sm:text-[1.65rem] text-[#334155] px-2 min-h-[4.2rem] w-full text-center"></p>
+        <p id="sentenceText" class="sentence-text text-[1.15rem] sm:text-[1.35rem] leading-snug text-[#334155] max-w-[260px] mx-auto break-keep bg-white/80 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-sm min-h-[3.8rem] flex items-center justify-center text-center"></p>
+
 
         <!-- 문장 듣기 (단어 TTS 버튼과 크기·모양·색깔 통일) -->
         <button id="speakBtn" type="button" class="mt-2 w-12 h-12 rounded-full flex items-center justify-center shadow-md active:scale-95 transition" style="background: var(--md-primary); color: #ffffff;" aria-label="문장 듣기" title="문장 듣기">
