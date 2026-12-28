@@ -236,7 +236,10 @@
   <div id="tocModal" class="hidden fixed inset-0 bg-black/35 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#fbfaf2] w-full max-w-md max-h-[82dvh] rounded-t-3xl sm:rounded-3xl p-5 flex flex-col shadow-2xl border border-[#e5e0cc]">
       <div class="flex items-center justify-between pb-3 border-b border-[#e5e0cc]">
-        <span class="material-symbols-rounded text-[1.6rem]" style="color: var(--md-primary);">grid_view</span>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-[1.6rem]" style="color: var(--md-primary);">grid_view</span>
+          <h2 class="text-xl text-[#1e293b]">스티커 도감 및 목차</h2>
+        </div>
         <button id="closeTocBtn" type="button" class="w-9 h-9 rounded-full bg-white text-[#64748b] flex items-center justify-center border border-[#e2e8f0]" aria-label="닫기">
           <span class="material-symbols-rounded">close</span>
         </button>
@@ -319,9 +322,9 @@
   <script>
     // BGM 3곡 플레이리스트 (한글 제목, 썸네일 bgm1.png~bgm3.png 연결)
     const BGM_TRACKS = [
-      { title: '숲속 동물 친구들', src: './audio/bgm1.mp3', thumb: './audio/bgm1.png' },
-      { title: '반짝반짝 통통', src: './audio/bgm2.mp3', thumb: './audio/bgm2.png' },
-      { title: '신나는 숲속 모험', src: './audio/bgm3.mp3', thumb: './audio/bgm3.png' }
+      { title: 'Animal Friends', src: './audio/bgm1.mp3', thumb: './audio/bgm1.png' },
+      { title: 'Sparkling Bounce', src: './audio/bgm2.mp3', thumb: './audio/bgm2.png' },
+      { title: 'Groovy Adventure', src: './audio/bgm3.mp3', thumb: './audio/bgm3.png' }
     ];
     // 썸네일 3장 미리 불러오기 (곡 전환 시 깜빡임·지연 방지)
     BGM_TRACKS.forEach(t => { const img = new Image(); img.src = t.thumb; });
