@@ -1,482 +1,2282 @@
 [
-{
-"set": 1,
-"title": "1세트 · 맛있는 음식과 과일",
-"items": [
-{ "id": 1, "word": "사과", "emoji": "🍎", "image": "./images/1.png", "sentence": "빨간 사과가\n아삭하고 달콤해요." },
-{ "id": 2, "word": "수박", "emoji": "🍉", "image": "./images/2.png", "sentence": "시원한 수박을\n한 입 베어 물었어요." },
-{ "id": 3, "word": "딸기", "emoji": "🍓", "image": "./images/3.png", "sentence": "새콤달콤한 딸기를\n그릇에 담았어요." },
-{ "id": 4, "word": "바나나", "emoji": "🍌", "image": "./images/4.png", "sentence": "노란 바나나 껍질을\n쭉 벗겨 먹어요." },
-{ "id": 5, "word": "포도", "emoji": "🍇", "image": "./images/5.png", "sentence": "동그란 포도 알을\n하나씩 따 먹어요." },
-{ "id": 6, "word": "김밥", "emoji": "🍙", "image": "./images/6.png", "sentence": "소풍 갈 때 맛있는\n김밥을 싸 갔어요." },
-{ "id": 7, "word": "달걀", "emoji": "🥚", "image": "./images/7.png", "sentence": "따끈하게 삶은 달걀을\n까서 먹어요." },
-{ "id": 8, "word": "식빵", "emoji": "🍞", "image": "./images/8.png", "sentence": "부드러운 식빵에\n딸기잼을 발랐어요." },
-{ "id": 9, "word": "우유", "emoji": "🥛", "image": "./images/9.png", "sentence": "아침마다 흰 우유를\n컵에 따라 마셔요." },
-{ "id": 10, "word": "만두", "emoji": "🥟", "image": "./images/10.png", "sentence": "뜨끈한 국물에\n만두를 넣어 먹어요." }
-]
-},
-{
-"set": 2,
-"title": "2세트 · 동물 친구들",
-"items": [
-{ "id": 11, "word": "강아지", "emoji": "🐶", "image": "", "sentence": "강아지가 꼬리를\n살랑살랑 흔들어요." },
-{ "id": 12, "word": "고양이", "emoji": "🐱", "image": "", "sentence": "고양이가 햇볕 아래서\n낮잠을 자요." },
-{ "id": 13, "word": "호랑이", "emoji": "🐯", "image": "", "sentence": "줄무늬 호랑이가\n어흥 하고 울어요." },
-{ "id": 14, "word": "거북이", "emoji": "🐢", "image": "", "sentence": "거북이가 단단한\n등껍질을 지고 걸어요." },
-{ "id": 15, "word": "코끼리", "emoji": "🐘", "image": "", "sentence": "코끼리가 긴 코로\n물을 뿜어내요." },
-{ "id": 16, "word": "다람쥐", "emoji": "🐿️", "image": "", "sentence": "다람쥐가 도토리를\n양볼에 가득 모았어요." },
-{ "id": 17, "word": "펭귄", "emoji": "🐧", "image": "", "sentence": "펭귄이 뒤뚱뒤뚱\n얼음 위를 걸어가요." },
-{ "id": 18, "word": "나비", "emoji": "🦋", "image": "", "sentence": "예쁜 나비가\n꽃밭 위를 날아다녀요." },
-{ "id": 19, "word": "개구리", "emoji": "🐸", "image": "", "sentence": "초록 개구리가\n연잎 위로 폴짝 뛰어요." },
-{ "id": 20, "word": "고래", "emoji": "🐳", "image": "", "sentence": "커다란 고래가\n깊은 바다를 헤엄쳐요." }
-]
-},
-{
-"set": 3,
-"title": "3세트 · 우리 집 물건",
-"items": [
-{ "id": 21, "word": "칫솔", "emoji": "🪥", "image": "", "sentence": "밥을 먹고 나면\n칫솔로 이를 닦아요." },
-{ "id": 22, "word": "수건", "emoji": "🧣", "image": "", "sentence": "세수한 뒤 깨끗한\n수건으로 닦아요." },
-{ "id": 23, "word": "베개", "emoji": "🛏️", "image": "", "sentence": "푹신한 베개를 베고\n편안하게 자요." },
-{ "id": 24, "word": "시계", "emoji": "⏰", "image": "", "sentence": "벽에 걸린 시계를 보고\n시간을 알아요." },
-{ "id": 25, "word": "거울", "emoji": "🪞", "image": "", "sentence": "거울을 보며\n활짝 웃어 보았어요." },
-{ "id": 26, "word": "우산", "emoji": "☂️", "image": "", "sentence": "비가 올 때는\n노란 우산을 쓰고 가요." },
-{ "id": 27, "word": "가위", "emoji": "✂️", "image": "", "sentence": "색종이를 가위로\n조심조심 오려요." },
-{ "id": 28, "word": "컵", "emoji": "🥤", "image": "", "sentence": "유리 컵에 시원한 물을\n가득 담았어요." },
-{ "id": 29, "word": "의자", "emoji": "🪑", "image": "", "sentence": "책상 앞 의자에\n바른 자세로 앉아요." },
-{ "id": 30, "word": "신발", "emoji": "👟", "image": "", "sentence": "외출하기 전에 신발을\n가지런히 신어요." }
-]
-},
-{
-"set": 4,
-"title": "4세트 · 탈것과 우리 동네",
-"items": [
-{ "id": 31, "word": "자동차", "emoji": "🚗", "image": "", "sentence": "자동차가 넓은 도로를\n씽씽 달려요." },
-{ "id": 32, "word": "비행기", "emoji": "✈️", "image": "", "sentence": "비행기가 하얀 구름 위를\n날아가요." },
-{ "id": 33, "word": "기차", "emoji": "🚆", "image": "", "sentence": "긴 기차가 철길을 따라\n칙칙폭폭 가요." },
-{ "id": 34, "word": "소방차", "emoji": "🚒", "image": "", "sentence": "소방차가 삐뽀삐뽀\n불을 끄러 가요." },
-{ "id": 35, "word": "신호등", "emoji": "🚦", "image": "", "sentence": "신호등이 초록불로 바뀌면\n건너요." },
-{ "id": 36, "word": "도서관", "emoji": "📚", "image": "", "sentence": "도서관에서는 조용히\n책을 읽어요." },
-{ "id": 37, "word": "놀이터", "emoji": "🛝", "image": "", "sentence": "친구들과 놀이터에서\n그네를 타요." },
-{ "id": 38, "word": "병원", "emoji": "🏥", "image": "", "sentence": "배가 아파서 병원에\n진료를 보러 갔어요." },
-{ "id": 39, "word": "학교", "emoji": "🏫", "image": "", "sentence": "아침에 가방을 메고\n학교에 가요." },
-{ "id": 40, "word": "우체국", "emoji": "📮", "image": "", "sentence": "우체국에서 할머니께 보낼\n소포를 부쳐요." }
-]
-},
-{
-"set": 5,
-"title": "5세트 · 자연과 날씨",
-"items": [
-{ "id": 41, "word": "하늘", "emoji": "🌤️", "image": "", "sentence": "오늘 하늘이\n아주 파랗고 맑아요." },
-{ "id": 42, "word": "구름", "emoji": "☁️", "image": "", "sentence": "하얀 구름이 솜사탕처럼\n둥둥 떠가요." },
-{ "id": 43, "word": "무지개", "emoji": "🌈", "image": "", "sentence": "비가 그친 뒤\n예쁜 무지개가 떴어요." },
-{ "id": 44, "word": "바람", "emoji": "💨", "image": "", "sentence": "시원한 바람이\n나뭇잎을 흔들어요." },
-{ "id": 45, "word": "눈사람", "emoji": "⛄", "image": "", "sentence": "하얀 눈을 뭉쳐\n귀여운 눈사람을 만들어요." },
-{ "id": 46, "word": "나무", "emoji": "🌳", "image": "", "sentence": "커다란 나무 아래에\n시원한 그늘이 생겨요." },
-{ "id": 47, "word": "바다", "emoji": "🌊", "image": "", "sentence": "넓은 바다에서 파도가\n철썩철썩 쳐요." },
-{ "id": 48, "word": "별빛", "emoji": "✨", "image": "", "sentence": "밤하늘의 별빛이\n반짝반짝 빛나요." },
-{ "id": 49, "word": "낙엽", "emoji": "🍂", "image": "", "sentence": "가을이 되자\n빨간 낙엽이 떨어져요." },
-{ "id": 50, "word": "새싹", "emoji": "🌱", "image": "", "sentence": "따뜻한 봄이 오니\n연두빛 새싹이 돋아요." }
-]
-},
-{
-"set": 6,
-"title": "6세트 · 몸을 움직이는 말",
-"items": [
-{ "id": 51, "word": "달리다", "emoji": "🏃", "image": "", "sentence": "운동장을\n힘차게 달려요." },
-{ "id": 52, "word": "뛰어오르다", "emoji": "🦘", "image": "", "sentence": "개구리가 하늘 높이\n뛰어오르다 착지해요." },
-{ "id": 53, "word": "기다리다", "emoji": "⏳", "image": "", "sentence": "내 차례가 올 때까지\n얌전히 기다려요." },
-{ "id": 54, "word": "건너다", "emoji": "🚶", "image": "", "sentence": "초록불에 손을 들고\n길을 건너요." },
-{ "id": 55, "word": "올라가다", "emoji": "🧗", "image": "", "sentence": "미끄럼틀 계단을\n한 칸씩 올라가요." },
-{ "id": 56, "word": "내려놓다", "emoji": "📦", "image": "", "sentence": "무거운 상자를 바닥에\n조심히 내려놓아요." },
-{ "id": 57, "word": "흔들다", "emoji": "👋", "image": "", "sentence": "멀어지는 친구에게\n손을 크게 흔들어요." },
-{ "id": 58, "word": "안아 주다", "emoji": "🤗", "image": "", "sentence": "속상한 동생을\n꼭 안아 주었어요." },
-{ "id": 59, "word": "찾아보다", "emoji": "🔍", "image": "", "sentence": "모르는 글자는 책에서\n다시 찾아보아요." },
-{ "id": 60, "word": "숨다", "emoji": "🙈", "image": "", "sentence": "술래에게 안 들키게\n나무 뒤에 숨어요." }
-]
-},
-{
-"set": 7,
-"title": "7세트 · 손과 생활 행동",
-"items": [
-{ "id": 61, "word": "정리하다", "emoji": "🧹", "image": "", "sentence": "놀이한 장난감을\n바구니에 정리해요." },
-{ "id": 62, "word": "서두르다", "emoji": "💨", "image": "", "sentence": "늦지 않으려고 신발을\n서둘러 신어요." },
-{ "id": 63, "word": "나누어 주다", "emoji": "🤲", "image": "", "sentence": "맛있는 간식을 친구와\n나누어 먹어요." },
-{ "id": 64, "word": "빌리다", "emoji": "📖", "image": "", "sentence": "도서관에서 재미있는\n그림책을 빌렸어요." },
-{ "id": 65, "word": "접다", "emoji": "📄", "image": "", "sentence": "색종이를 반으로\n딱 맞게 접어요." },
-{ "id": 66, "word": "오리다", "emoji": "✂️", "image": "", "sentence": "선을 따라 가위로\n조심조심 오려요." },
-{ "id": 67, "word": "씻다", "emoji": "🧼", "image": "", "sentence": "외출하고 돌아오면\n손을 깨끗이 씻어요." },
-{ "id": 68, "word": "닦다", "emoji": "🧽", "image": "", "sentence": "물이 묻은 식탁을\n행주로 쓱쓱 닦아요." },
-{ "id": 69, "word": "만들다", "emoji": "🧱", "image": "", "sentence": "블록을 쌓아서\n멋진 성을 만들어요." },
-{ "id": 70, "word": "돌려주다", "emoji": "🔄", "image": "", "sentence": "빌린 연필은 다 쓴 뒤\n꼭 돌려주어요." }
-]
-},
-{
-"set": 8,
-"title": "8세트 · 마음과 기분",
-"items": [
-{ "id": 71, "word": "기쁘다", "emoji": "😄", "image": "", "sentence": "칭찬을 들어서\n마음이 정말 기뻐요." },
-{ "id": 72, "word": "부끄럽다", "emoji": "😊", "image": "", "sentence": "많은 사람 앞에 서니\n조금 부끄러워요." },
-{ "id": 73, "word": "속상하다", "emoji": "😢", "image": "", "sentence": "만든 블록이 무너져서\n속상해요." },
-{ "id": 74, "word": "씩씩하다", "emoji": "💪", "image": "", "sentence": "주사를 맞을 때도\n울지 않고 씩씩해요." },
-{ "id": 75, "word": "궁금하다", "emoji": "🤔", "image": "", "sentence": "선물 상자 안에 무엇이 들었는지\n궁금해요." },
-{ "id": 76, "word": "놀라다", "emoji": "😲", "image": "", "sentence": "큰 천둥 소리에\n깜짝 놀랐어요." },
-{ "id": 77, "word": "고맙다", "emoji": "🙏", "image": "", "sentence": "도와준 친구에게\n고맙다고 말해요." },
-{ "id": 78, "word": "미안하다", "emoji": "🙇", "image": "", "sentence": "실수로 부딪히면 먼저\n미안하다고 해요." },
-{ "id": 79, "word": "신나다", "emoji": "🥳", "image": "", "sentence": "놀이터에 놀러 갈 생각에\n무척 신나요." },
-{ "id": 80, "word": "부럽다", "emoji": "🤩", "image": "", "sentence": "자전거를 잘 타는 형이\n정말 부러워요." }
-]
-},
-{
-"set": 9,
-"title": "9세트 · 모습과 느낌",
-"items": [
-{ "id": 81, "word": "조용하다", "emoji": "🤫", "image": "", "sentence": "밤이 되니\n온 동네가 조용해요." },
-{ "id": 82, "word": "시끄럽다", "emoji": "📢", "image": "", "sentence": "차가 많이 지나다니는 도로는\n시끄러워요." },
-{ "id": 83, "word": "깨끗하다", "emoji": "✨", "image": "", "sentence": "청소를 마친 방이\n반짝반짝 깨끗해요." },
-{ "id": 84, "word": "복잡하다", "emoji": "🧩", "image": "", "sentence": "길이 여러 갈래로 나뉘어서\n복잡해요." },
-{ "id": 85, "word": "부드럽다", "emoji": "☁️", "image": "", "sentence": "강아지 털을 만지니\n아주 부드러워요." },
-{ "id": 86, "word": "단단하다", "emoji": "🪨", "image": "", "sentence": "돌멩이는 손으로 눌러도\n단단해요." },
-{ "id": 87, "word": "가볍다", "emoji": "🪶", "image": "", "sentence": "깃털은 바람에 날릴 만큼\n가벼워요." },
-{ "id": 88, "word": "무겁다", "emoji": "🏋️", "image": "", "sentence": "책이 가득 든 가방은\n무거워요." },
-{ "id": 89, "word": "따뜻하다", "emoji": "☀️", "image": "", "sentence": "봄볕이 비추니\n날씨가 따뜻해요." },
-{ "id": 90, "word": "차갑다", "emoji": "🧊", "image": "", "sentence": "냉장고에서 꺼낸 얼음물이\n차가워요." }
-]
-},
-{
-"set": 10,
-"title": "10세트 · 크기와 정도",
-"items": [
-{ "id": 91, "word": "넓다", "emoji": "🏟️", "image": "", "sentence": "우리 학교 운동장은\n아주 넓어요." },
-{ "id": 92, "word": "좁다", "emoji": "🚪", "image": "", "sentence": "골목길이 좁아서\n한 줄로 걸어가요." },
-{ "id": 93, "word": "깊다", "emoji": "🌊", "image": "", "sentence": "수영장 저쪽 끝은\n물이 깊어요." },
-{ "id": 94, "word": "낮다", "emoji": "🛋️", "image": "", "sentence": "어린이용 의자는\n높이가 낮아요." },
-{ "id": 95, "word": "빠르다", "emoji": "⚡", "image": "", "sentence": "고속 기차는\n바람처럼 빨라요." },
-{ "id": 96, "word": "느리다", "emoji": "🐌", "image": "", "sentence": "달팽이는 아주 천천히\n느리게 가요." },
-{ "id": 97, "word": "달콤하다", "emoji": "🍯", "image": "", "sentence": "꿀이 들어간 차가\n아주 달콤해요." },
-{ "id": 98, "word": "시큼하다", "emoji": "🍋", "image": "", "sentence": "노란 레몬은 맛이\n무척 시큼해요." },
-{ "id": 99, "word": "반갑다", "emoji": "🙌", "image": "", "sentence": "오랜만에 만난 친구가\n정말 반가워요." },
-{ "id": 100, "word": "소중하다", "emoji": "💖", "image": "", "sentence": "우리 가족은 세상에서\n가장 소중해요." }
-]
-},
-{
-"set": 11,
-"title": "11세트 · 겹받침이 있는 말 1",
-"items": [
-{ "id": 101, "word": "닭", "emoji": "🐓", "image": "", "sentence": "아침이 되자 닭이\n꼬끼오 하고 울어요." },
-{ "id": 102, "word": "흙", "emoji": "🌱", "image": "", "sentence": "화분에 검은 흙을 가득 담아\n꽃을 심어요." },
-{ "id": 103, "word": "값", "emoji": "🏷️", "image": "", "sentence": "물건의 값만큼 돈을 내고\n영수증을 받아요." },
-{ "id": 104, "word": "삶", "emoji": "🌈", "image": "", "sentence": "가족과 함께 웃는\n행복한 삶이에요." },
-{ "id": 105, "word": "몫", "emoji": "🍰", "image": "", "sentence": "케이크를 똑같이 나누어\n내 몫을 챙겨요." },
-{ "id": 106, "word": "읽다", "emoji": "📖", "image": "", "sentence": "잠들기 전에 재미있는\n동화책을 읽어요." },
-{ "id": 107, "word": "맑다", "emoji": "☀️", "image": "", "sentence": "구름 한 점 없이\n하늘이 정말 맑아요." },
-{ "id": 108, "word": "넓다", "emoji": "🏞️", "image": "", "sentence": "푸른 초원이 눈앞에\n넓게 펼쳐져 있어요." },
-{ "id": 109, "word": "앉다", "emoji": "🪑", "image": "", "sentence": "의자에 등을 곧게 펴고\n바르게 앉아요." },
-{ "id": 110, "word": "없다", "emoji": "🤷", "image": "", "sentence": "필통을 열어 보니\n지우개가 없어요." }
-]
-},
-{
-"set": 12,
-"title": "12세트 · 겹받침이 있는 말 2",
-"items": [
-{ "id": 111, "word": "짧다", "emoji": "📏", "image": "", "sentence": "다 쓴 연필이\n손가락만큼 짧아졌어요." },
-{ "id": 112, "word": "밝다", "emoji": "💡", "image": "", "sentence": "불을 켜니 어두운 방이\n환하게 밝아졌어요." },
-{ "id": 113, "word": "붉다", "emoji": "🌅", "image": "", "sentence": "저녁이 되자 하늘이\n붉은빛으로 물들었어요." },
-{ "id": 114, "word": "젊다", "emoji": "🧑", "image": "", "sentence": "우리 삼촌은 마음이 따뜻하고\n젊으세요." },
-{ "id": 115, "word": "굶다", "emoji": "🍽️", "image": "", "sentence": "아침밥을 굶지 않고\n든든하게 먹어요." },
-{ "id": 116, "word": "얹다", "emoji": "🍕", "image": "", "sentence": "빵 위에 맛있는 치즈를\n한 장 얹어요." },
-{ "id": 117, "word": "끊다", "emoji": "✂️", "image": "", "sentence": "테이프를 가위로\n알맞게 끊어 써요." },
-{ "id": 118, "word": "끓이다", "emoji": "🍲", "image": "", "sentence": "냄비에 보글보글\n된장찌개를 끓여요." },
-{ "id": 119, "word": "핥다", "emoji": "👅", "image": "", "sentence": "강아지가 내 손을\n혀로 살짝 핥았어요." },
-{ "id": 120, "word": "많다", "emoji": "📚", "image": "", "sentence": "도서관에는 읽고 싶은 책이\n정말 많아요." }
-]
-},
-{
-"set": 13,
-"title": "13세트 · 소리가 이어지는 말 (연음)",
-"items": [
-{ "id": 121, "word": "어린이", "emoji": "🧒", "image": "", "sentence": "횡단보도에서는 어린이가\n조심해야 해요." },
-{ "id": 122, "word": "웃음", "emoji": "😄", "image": "", "sentence": "즐거운 이야기를 하니\n웃음이 나와요." },
-{ "id": 123, "word": "꽃잎", "emoji": "🌸", "image": "", "sentence": "바람이 불어\n분홍 꽃잎이 흩날려요." },
-{ "id": 124, "word": "부엌", "emoji": "🍳", "image": "", "sentence": "부엌에서 맛있는\n저녁 밥 냄새가 나요." },
-{ "id": 125, "word": "바깥", "emoji": "🚪", "image": "", "sentence": "바깥 날씨가 추우니\n외투를 꼭 입어요." },
-{ "id": 126, "word": "달빛", "emoji": "🌕", "image": "", "sentence": "밤하늘의 둥근 달빛이\n창문을 비추어요." },
-{ "id": 127, "word": "별빛", "emoji": "🌟", "image": "", "sentence": "시골 하늘에는 별빛이\n쏟아질 듯해요." },
-{ "id": 128, "word": "옷장", "emoji": "👕", "image": "", "sentence": "입을 옷을 옷장에서 꺼내어\n준비해요." },
-{ "id": 129, "word": "책상", "emoji": "🪑", "image": "", "sentence": "책상 위를 깨끗하게 치우고\n공부해요." },
-{ "id": 130, "word": "발자국", "emoji": "👣", "image": "", "sentence": "눈 위에 내 작은 발자국이\n찍혔어요." }
-]
-},
-{
-"set": 14,
-"title": "14세트 · 쌍자음과 거센소리",
-"items": [
-{ "id": 131, "word": "까치", "emoji": "🐦", "image": "", "sentence": "나뭇가지 위에\n까치가 앉아 울어요." },
-{ "id": 132, "word": "토끼", "emoji": "🐰", "image": "", "sentence": "귀가 긴 토끼가\n깡충깡충 뛰어가요." },
-{ "id": 133, "word": "뿌리", "emoji": "🌿", "image": "", "sentence": "나무의 튼튼한 뿌리가\n땅속 깊이 뻗어요." },
-{ "id": 134, "word": "찌개", "emoji": "🥘", "image": "", "sentence": "뜨끈한 김치찌개를\n호호 불며 먹어요." },
-{ "id": 135, "word": "꼬리", "emoji": "🦊", "image": "", "sentence": "여우가 복슬복슬한\n꼬리를 흔들어요." },
-{ "id": 136, "word": "코끼리", "emoji": "🐘", "image": "", "sentence": "코끼리가 커다란 귀를\n팔랑거려요." },
-{ "id": 137, "word": "바퀴", "emoji": "🛞", "image": "", "sentence": "자전거 바퀴가\n동그랗게 잘 굴러가요." },
-{ "id": 138, "word": "파도", "emoji": "🌊", "image": "", "sentence": "시원한 파도가\n모래사장까지 밀려와요." },
-{ "id": 139, "word": "태극기", "emoji": "🇰🇷", "image": "", "sentence": "국경일에는 집에\n태극기를 달아요." },
-{ "id": 140, "word": "카메라", "emoji": "📷", "image": "", "sentence": "웃는 모습을 카메라로\n찰칵 찍었어요." }
-]
-},
-{
-"set": 15,
-"title": "15세트 · 헷갈리기 쉬운 받침",
-"items": [
-{ "id": 141, "word": "숟가락", "emoji": "🥄", "image": "", "sentence": "국을 떠먹을 때는\n숟가락을 사용해요." },
-{ "id": 142, "word": "젓가락", "emoji": "🥢", "image": "", "sentence": "반찬을 집을 때는\n젓가락을 사용해요." },
-{ "id": 143, "word": "무릎", "emoji": "🦵", "image": "", "sentence": "넘어져서 무릎에\n작은 밴드를 붙였어요." },
-{ "id": 144, "word": "앞치마", "emoji": "🧑‍🍳", "image": "", "sentence": "요리할 때 옷이 안 젖게\n앞치마를 매요." },
-{ "id": 145, "word": "옆집", "emoji": "🏠", "image": "", "sentence": "엘리베이터에서\n옆집 친구를 만났어요." },
-{ "id": 146, "word": "빗방울", "emoji": "💧", "image": "", "sentence": "창문에 투명한 빗방울이\n똑똑 떨어져요." },
-{ "id": 147, "word": "햇살", "emoji": "🌞", "image": "", "sentence": "따뜻한 햇살이\n방 안으로 비추어요." },
-{ "id": 148, "word": "옛날", "emoji": "📜", "image": "", "sentence": "할머니께서 옛날 이야기를\n들려주셔요." },
-{ "id": 149, "word": "첫날", "emoji": "📅", "image": "", "sentence": "새 학년 첫날에는\n마음이 두근거려요." },
-{ "id": 150, "word": "끝나다", "emoji": "🏁", "image": "", "sentence": "즐거운 수업이 끝나고\n집에 갈 시간이에요." }
-]
-},
-{
-"set": 16,
-"title": "16세트 · 소리를 흉내 내는 말 (의성어)",
-"items": [
-{ "id": 151, "word": "야옹", "emoji": "🐱", "image": "", "sentence": "아기 고양이가\n야옹 하고 울어요." },
-{ "id": 152, "word": "멍멍", "emoji": "🐶", "image": "", "sentence": "강아지가 반갑다고\n멍멍 짖어요." },
-{ "id": 153, "word": "짹짹", "emoji": "🐦", "image": "", "sentence": "나뭇가지에서 참새가\n짹짹 노래해요." },
-{ "id": 154, "word": "개굴개굴", "emoji": "🐸", "image": "", "sentence": "비가 오니 개구리가\n개굴개굴 울어요." },
-{ "id": 155, "word": "보글보글", "emoji": "🍲", "image": "", "sentence": "냄비에서 된장찌개가\n보글보글 끓어요." },
-{ "id": 156, "word": "똑똑", "emoji": "🚪", "image": "", "sentence": "방에 들어갈 때는\n똑똑 노크를 해요." },
-{ "id": 157, "word": "찰칵", "emoji": "📸", "image": "", "sentence": "웃는 모습을\n찰칵 사진으로 찍었어요." },
-{ "id": 158, "word": "철썩철썩", "emoji": "🌊", "image": "", "sentence": "바닷가에서 파도가\n철썩철썩 밀려와요." },
-{ "id": 159, "word": "칙칙폭폭", "emoji": "🚂", "image": "", "sentence": "커다란 기차가\n칙칙폭폭 힘차게 달려요." },
-{ "id": 160, "word": "우르르쾅쾅", "emoji": "⛈️", "image": "", "sentence": "어두운 하늘에서 천둥이\n우르르쾅쾅 쳐요." }
-]
-},
-{
-"set": 17,
-"title": "17세트 · 움직임을 흉내 내는 말 (의태어 1)",
-"items": [
-{ "id": 161, "word": "엉금엉금", "emoji": "🐢", "image": "", "sentence": "거북이가 엉금엉금\n천천히 걸어가요." },
-{ "id": 162, "word": "깡충깡충", "emoji": "🐰", "image": "", "sentence": "토끼가 풀밭을\n깡충깡충 뛰어다녀요." },
-{ "id": 163, "word": "뒤뚱뒤뚱", "emoji": "🐧", "image": "", "sentence": "펭귄이 얼음 위를\n뒤뚱뒤뚱 걸어요." },
-{ "id": 164, "word": "어슬렁어슬렁", "emoji": "🐻", "image": "", "sentence": "곰이 숲속을\n어슬렁어슬렁 돌아다녀요." },
-{ "id": 165, "word": "폴짝폴짝", "emoji": "🦘", "image": "", "sentence": "개구리가 연잎 사이를\n폴짝폴짝 뛰어요." },
-{ "id": 166, "word": "살랑살랑", "emoji": "🌬️", "image": "", "sentence": "부드러운 바람이 나뭇잎을\n살랑살랑 흔들어요." },
-{ "id": 167, "word": "반짝반짝", "emoji": "✨", "image": "", "sentence": "밤하늘의 별들이\n반짝반짝 빛나요." },
-{ "id": 168, "word": "알록달록", "emoji": "🎨", "image": "", "sentence": "가을 산이 알록달록\n예쁘게 물들었어요." },
-{ "id": 169, "word": "두근두근", "emoji": "💓", "image": "", "sentence": "발표를 기다리니\n마음이 두근두근해요." },
-{ "id": 170, "word": "방긋방긋", "emoji": "😊", "image": "", "sentence": "아기가 엄마를 보며\n방긋방긋 웃어요." }
-]
-},
-{
-"set": 18,
-"title": "18세트 · 모양과 느낌을 흉내 내는 말 (의태어 2)",
-"items": [
-{ "id": 171, "word": "데굴데굴", "emoji": "⚽", "image": "", "sentence": "공이 언덕 아래로\n데굴데굴 굴러가요." },
-{ "id": 172, "word": "빙글빙글", "emoji": "🎡", "image": "", "sentence": "바람개비가 바람을 맞고\n빙글빙글 돌아요." },
-{ "id": 173, "word": "흔들흔들", "emoji": "🌿", "image": "", "sentence": "버드나무 가지가 바람에\n흔들흔들 춤춰요." },
-{ "id": 174, "word": "반질반질", "emoji": "🍎", "image": "", "sentence": "깨끗이 닦은 사과 껍질이\n반질반질해요." },
-{ "id": 175, "word": "오물조물", "emoji": "🍙", "image": "", "sentence": "작은 손으로 주먹밥을\n오물조물 만들어요." },
-{ "id": 176, "word": "보송보송", "emoji": "☁️", "image": "", "sentence": "햇볕에 잘 마른 수건이\n보송보송해요." },
-{ "id": 177, "word": "촉촉하다", "emoji": "💧", "image": "", "sentence": "비가 내려서\n땅이 촉촉해졌어요." },
-{ "id": 178, "word": "울퉁불퉁", "emoji": "🪨", "image": "", "sentence": "산길이 울퉁불퉁해서\n조심해서 걸어요." },
-{ "id": 179, "word": "말랑말랑", "emoji": "🍮", "image": "", "sentence": "갓 찐 떡을 눌러 보니\n말랑말랑해요." },
-{ "id": 180, "word": "꼬불꼬불", "emoji": "〰️", "image": "", "sentence": "산 정상으로 가는 길이\n꼬불꼬불해요." }
-]
-},
-{
-"set": 19,
-"title": "19세트 · 행동을 꾸며주는 말 1",
-"items": [
-{ "id": 181, "word": "천천히", "emoji": "🐌", "image": "", "sentence": "밥은 꼭꼭 씹어서\n천천히 먹어요." },
-{ "id": 182, "word": "빨리", "emoji": "🏃", "image": "", "sentence": "신발을 신고\n빨리 밖으로 나가요." },
-{ "id": 183, "word": "조심히", "emoji": "🤫", "image": "", "sentence": "깨지기 쉬운 컵을\n조심히 들어요." },
-{ "id": 184, "word": "살짝", "emoji": "🤏", "image": "", "sentence": "아기가 깨지 않게\n방문을 살짝 닫아요." },
-{ "id": 185, "word": "활짝", "emoji": "🌻", "image": "", "sentence": "아침이 되니\n꽃봉오리가 활짝 피었어요." },
-{ "id": 186, "word": "가지런히", "emoji": "👟", "image": "", "sentence": "현관에 신발을\n가지런히 정리해요." },
-{ "id": 187, "word": "튼튼히", "emoji": "💪", "image": "", "sentence": "다리가 흔들리지 않게\n튼튼히 만들어요." },
-{ "id": 188, "word": "씩씩하게", "emoji": "🙋", "image": "", "sentence": "선생님께\n씩씩하게 인사해요." },
-{ "id": 189, "word": "반드시", "emoji": "📌", "image": "", "sentence": "약속한 시간은\n반드시 지켜야 해요." },
-{ "id": 190, "word": "항상", "emoji": "⏰", "image": "", "sentence": "밥 먹기 전에는\n항상 손을 씻어요." }
-]
-},
-{
-"set": 20,
-"title": "20세트 · 행동을 꾸며주는 말 2",
-"items": [
-{ "id": 191, "word": "함께", "emoji": "🤝", "image": "", "sentence": "친구와 함께\n블록을 쌓으며 놀아요." },
-{ "id": 192, "word": "혼자서", "emoji": "🧒", "image": "", "sentence": "이제는 혼자서도\n옷을 잘 입어요." },
-{ "id": 193, "word": "스스로", "emoji": "🌟", "image": "", "sentence": "어려운 일도\n스스로 해 보려고 해요." },
-{ "id": 194, "word": "갑자기", "emoji": "😲", "image": "", "sentence": "맑던 하늘에서\n갑자기 비가 쏟아져요." },
-{ "id": 195, "word": "드디어", "emoji": "🎉", "image": "", "sentence": "기다리던 소풍날이\n드디어 왔어요." },
-{ "id": 196, "word": "아직", "emoji": "⏳", "image": "", "sentence": "숙제가 아직\n다 끝나지 않았어요." },
-{ "id": 197, "word": "벌써", "emoji": "🕰️", "image": "", "sentence": "신나게 놀다 보니\n벌써 저녁이에요." },
-{ "id": 198, "word": "자주", "emoji": "🔁", "image": "", "sentence": "주말마다 공원에\n자주 놀러 가요." },
-{ "id": 199, "word": "가끔", "emoji": "🌙", "image": "", "sentence": "가끔은 할머니 댁에서\n자고 와요." },
-{ "id": 200, "word": "영원히", "emoji": "♾️", "image": "", "sentence": "우리의 우정이\n영원히 변치 않기를 바라요." }
-]
-},
-{
-"set": 21,
-"title": "21세트 · 약속과 규칙",
-"items": [
-{ "id": 201, "word": "약속", "emoji": "🤙", "image": "", "sentence": "친구와 한 약속은\n꼭 지켜야 해요." },
-{ "id": 202, "word": "규칙", "emoji": "📋", "image": "", "sentence": "교실에서는 모두 함께\n규칙을 지켜요." },
-{ "id": 203, "word": "차례", "emoji": "🔢", "image": "", "sentence": "미끄럼틀은 한 줄로 서서\n차례를 기다려요." },
-{ "id": 204, "word": "질서", "emoji": "🚶‍♂️", "image": "", "sentence": "버스를 탈 때는\n질서를 지켜서 타요." },
-{ "id": 205, "word": "배려", "emoji": "💝", "image": "", "sentence": "다른 사람의 마음을 생각하는 것이\n배려예요." },
-{ "id": 206, "word": "양보", "emoji": "🤝", "image": "", "sentence": "할머니께 자리를\n기쁘게 양보해 드렸어요." },
-{ "id": 207, "word": "예절", "emoji": "🙇", "image": "", "sentence": "어른을 만나면\n바른 예절로 인사해요." },
-{ "id": 208, "word": "거짓말", "emoji": "🤥", "image": "", "sentence": "잘못을 했을 때는\n거짓말하지 않고 말해요." },
-{ "id": 209, "word": "정직", "emoji": "✨", "image": "", "sentence": "주운 물건을 주인에게 돌려주는 것이\n정직이에요." },
-{ "id": 210, "word": "책임", "emoji": "🛡️", "image": "", "sentence": "내가 맡은 일은\n끝까지 책임지고 해요." }
-]
-},
-{
-"set": 22,
-"title": "22세트 · 시간과 계절",
-"items": [
-{ "id": 211, "word": "계절", "emoji": "🍂", "image": "", "sentence": "우리나라는 봄, 여름, 가을, 겨울\n네 계절이 있어요." },
-{ "id": 212, "word": "어제", "emoji": "⬅️", "image": "", "sentence": "어제는 가족들과\n공원에 다녀왔어요." },
-{ "id": 213, "word": "오늘", "emoji": "📅", "image": "", "sentence": "오늘은 날씨가\n아주 맑고 따뜻해요." },
-{ "id": 214, "word": "내일", "emoji": "➡️", "image": "", "sentence": "내일은 유치원에서\n소풍을 가는 날이에요." },
-{ "id": 215, "word": "주말", "emoji": "🏡", "image": "", "sentence": "주말에는 아빠와 함께\n자전거를 타요." },
-{ "id": 216, "word": "새벽", "emoji": "🌄", "image": "", "sentence": "새벽에 일찍 일어나\n창문을 열어 보았어요." },
-{ "id": 217, "word": "정오", "emoji": "☀️", "image": "", "sentence": "해가 하늘 꼭대기에 뜨는\n낮 12시가 정오예요." },
-{ "id": 218, "word": "저녁", "emoji": "🌇", "image": "", "sentence": "저녁이 되니 하늘이\n붉은 노을로 물들어요." },
-{ "id": 219, "word": "순간", "emoji": "⚡", "image": "", "sentence": "별똥별이 떨어지는 순간에\n소원을 빌었어요." },
-{ "id": 220, "word": "오랜만", "emoji": "👋", "image": "", "sentence": "오랜만에 만난 사촌 동생이\n반가워요." }
-]
-},
-{
-"set": 23,
-"title": "23세트 · 학교와 배움",
-"items": [
-{ "id": 221, "word": "입학", "emoji": "🎒", "image": "", "sentence": "형아가 초등학교에 입학해서\n1학년이 되었어요." },
-{ "id": 222, "word": "수업", "emoji": "🧑‍🏫", "image": "", "sentence": "재미있는 음악 수업 시간이\n시작되었어요." },
-{ "id": 223, "word": "발표", "emoji": "🙋‍♂️", "image": "", "sentence": "친구들 앞에서 큰 소리로\n발표를 했어요." },
-{ "id": 224, "word": "칭찬", "emoji": "👏", "image": "", "sentence": "스스로 정리했다고\n선생님께 칭찬받았어요." },
-{ "id": 225, "word": "숙제", "emoji": "📝", "image": "", "sentence": "집에 돌아와 오늘 할 숙제를\n먼저 끝냈어요." },
-{ "id": 226, "word": "준비물", "emoji": "🖍️", "image": "", "sentence": "미술 시간에 쓸 준비물을\n가방에 챙겼어요." },
-{ "id": 227, "word": "공책", "emoji": "📓", "image": "", "sentence": "줄이 그어진 공책에\n글씨를 반듯하게 써요." },
-{ "id": 228, "word": "알림장", "emoji": "📒", "image": "", "sentence": "내일 챙겨 올 물건을\n알림장에 적어 두어요." },
-{ "id": 229, "word": "복습", "emoji": "🔄", "image": "", "sentence": "오늘 배운 글자를\n집에서 다시 복습해요." },
-{ "id": 230, "word": "실수", "emoji": "😅", "image": "", "sentence": "실수를 해도 괜찮으니\n다시 해 보아요." }
-]
-},
-{
-"set": 24,
-"title": "24세트 · 마음과 생각",
-"items": [
-{ "id": 231, "word": "용기", "emoji": "🦁", "image": "", "sentence": "어려운 일이 생겨도\n용기를 내어 도전해요." },
-{ "id": 232, "word": "희망", "emoji": "🌟", "image": "", "sentence": "밝은 내일을 꿈꾸며\n희망을 가져요." },
-{ "id": 233, "word": "비밀", "emoji": "🤫", "image": "", "sentence": "이건 우리 둘만의 비밀이니까\n꼭 지켜요." },
-{ "id": 234, "word": "상상", "emoji": "💭", "image": "", "sentence": "구름 위를 날아다니는\n즐거운 상상을 해요." },
-{ "id": 235, "word": "기억", "emoji": "🧠", "image": "", "sentence": "바닷가에서 놀았던\n좋은 기억이 떠올라요." },
-{ "id": 236, "word": "걱정", "emoji": "😟", "image": "", "sentence": "비가 올까 봐 걱정했는데\n해가 떴어요." },
-{ "id": 237, "word": "믿음", "emoji": "🤲", "image": "", "sentence": "서로를 아끼고 믿는 마음이\n중요해요." },
-{ "id": 238, "word": "소원", "emoji": "🌠", "image": "", "sentence": "생일 케이크의 촛불을 끄며\n소원을 빌어요." },
-{ "id": 239, "word": "자신감", "emoji": "💪", "image": "", "sentence": "연습을 많이 하니\n자신감이 생겼어요." },
-{ "id": 240, "word": "감사", "emoji": "🙏", "image": "", "sentence": "도와주신 모든 분께\n감사하는 마음을 가져요." }
-]
-},
-{
-"set": 25,
-"title": "25세트 · 가족과 이웃",
-"items": [
-{ "id": 241, "word": "이웃", "emoji": "🏘️", "image": "", "sentence": "엘리베이터에서 만난 이웃과\n반갑게 인사해요." },
-{ "id": 242, "word": "친척", "emoji": "👨‍👩‍👧‍👦", "image": "", "sentence": "명절에는 멀리 사는 친척들이\n모두 모여요." },
-{ "id": 243, "word": "형제", "emoji": "👦", "image": "", "sentence": "사이좋은 형제가\n서로 도와가며 놀아요." },
-{ "id": 244, "word": "어른", "emoji": "🧑", "image": "", "sentence": "어른 말씀을 잘 듣고\n바르게 행동해요." },
-{ "id": 245, "word": "어린이", "emoji": "🧒", "image": "", "sentence": "씩씩하고 건강하게 자라는\n어린이가 되어요." },
-{ "id": 246, "word": "축하", "emoji": "🎉", "image": "", "sentence": "친구의 생일을\n진심으로 축하해 주었어요." },
-{ "id": 247, "word": "초대", "emoji": "💌", "image": "", "sentence": "생일 파티에 친한 친구들을\n초대했어요." },
-{ "id": 248, "word": "응원", "emoji": "📣", "image": "", "sentence": "달리기를 하는 친구를\n힘껏 응원했어요." },
-{ "id": 249, "word": "협동", "emoji": "🧩", "image": "", "sentence": "모두 함께 힘을 모으는 것이\n협동이에요." },
-{ "id": 250, "word": "우정", "emoji": "💞", "image": "", "sentence": "서로 양보하고 아끼며\n예쁜 우정을 쌓아요." }
-]
-},
-{
-"set": 26,
-"title": "26세트 · 생각과 표현",
-"items": [
-{ "id": 251, "word": "생각", "emoji": "💭", "image": "", "sentence": "내 생각을 친구들에게\n또박또박 말해요." },
-{ "id": 252, "word": "이유", "emoji": "❓", "image": "", "sentence": "왜 그렇게 생각했는지\n이유를 설명해요." },
-{ "id": 253, "word": "방법", "emoji": "🗺️", "image": "", "sentence": "문제를 풀 수 있는\n좋은 방법을 찾았어요." },
-{ "id": 254, "word": "느낌", "emoji": "💓", "image": "", "sentence": "책을 읽고 든 느낌을\n그림으로 표현해요." },
-{ "id": 255, "word": "설명", "emoji": "🗣️", "image": "", "sentence": "놀이 규칙을 동생에게\n친절히 설명해요." },
-{ "id": 256, "word": "질문", "emoji": "🙋", "image": "", "sentence": "궁금한 점이 있으면\n손을 들고 질문해요." },
-{ "id": 257, "word": "대답", "emoji": "💬", "image": "", "sentence": "선생님 질문에\n큰 소리로 대답했어요." },
-{ "id": 258, "word": "비교", "emoji": "⚖️", "image": "", "sentence": "두 물건의 크기를\n나란히 놓고 비교해요." },
-{ "id": 259, "word": "관찰", "emoji": "🔎", "image": "", "sentence": "화분의 싹이 자라는 모습을\n매일 관찰해요." },
-{ "id": 260, "word": "발견", "emoji": "💡", "image": "", "sentence": "풀숲에서 예쁜 무당벌레를\n발견했어요." }
-]
-},
-{
-"set": 27,
-"title": "27세트 · 자연과 환경",
-"items": [
-{ "id": 261, "word": "환경", "emoji": "🌍", "image": "", "sentence": "쓰레기를 줄여서\n깨끗한 환경을 지켜요." },
-{ "id": 262, "word": "재활용", "emoji": "♻️", "image": "", "sentence": "다 쓴 플라스틱 병은\n분리해 재활용해요." },
-{ "id": 263, "word": "절약", "emoji": "💧", "image": "", "sentence": "양치할 때 물을 잠그며\n물을 절약해요." },
-{ "id": 264, "word": "자원", "emoji": "⚡", "image": "", "sentence": "안 쓰는 방의 불을 꺼서\n자원을 아껴요." },
-{ "id": 265, "word": "계곡", "emoji": "🏞️", "image": "", "sentence": "시원한 여름에\n맑은 계곡에 놀러 갔어요." },
-{ "id": 266, "word": "동굴", "emoji": "🦇", "image": "", "sentence": "산속의 깊고 어두운\n동굴을 탐험해요." },
-{ "id": 267, "word": "사막", "emoji": "🏜️", "image": "", "sentence": "비가 거의 내리지 않는\n모래 사막이에요." },
-{ "id": 268, "word": "섬", "emoji": "🏝️", "image": "", "sentence": "사방이 바다로 둘러싸인\n작은 섬이에요." },
-{ "id": 269, "word": "태풍", "emoji": "🌀", "image": "", "sentence": "태풍이 오면\n강한 바람과 큰 비가 내려요." },
-{ "id": 270, "word": "안개", "emoji": "🌫️", "image": "", "sentence": "아침에 하얀 안개가 껴서\n앞이 흐려요." }
-]
-},
-{
-"set": 28,
-"title": "28세트 · 몸과 건강",
-"items": [
-{ "id": 271, "word": "건강", "emoji": "💪", "image": "", "sentence": "골고루 밥을 먹고\n튼튼한 건강을 지켜요." },
-{ "id": 272, "word": "운동", "emoji": "🤸", "image": "", "sentence": "매일 아침 가볍게\n몸을 푸는 운동을 해요." },
-{ "id": 273, "word": "휴식", "emoji": "🛋️", "image": "", "sentence": "신나게 놀고 난 뒤에는\n편히 휴식해요." },
-{ "id": 274, "word": "영양", "emoji": "🥦", "image": "", "sentence": "채소와 과일에는 몸에 좋은\n영양이 많아요." },
-{ "id": 275, "word": "소화", "emoji": "🥣", "image": "", "sentence": "음식을 꼭꼭 씹어 먹어야\n소화가 잘돼요." },
-{ "id": 276, "word": "체온", "emoji": "🌡️", "image": "", "sentence": "열이 나는지 체온계로\n체온을 재 보았어요." },
-{ "id": 277, "word": "감기", "emoji": "🤧", "image": "", "sentence": "감기에 걸리지 않게\n외투를 따뜻히 입어요." },
-{ "id": 278, "word": "치료", "emoji": "🩹", "image": "", "sentence": "다친 상처를 병원에서\n깨끗이 치료했어요." },
-{ "id": 279, "word": "호흡", "emoji": "😮‍💨", "image": "", "sentence": "크게 숨을 들이마시며\n깊게 호흡을 해요." },
-{ "id": 280, "word": "자세", "emoji": "🪑", "image": "", "sentence": "책을 읽을 때는 허리를 펴고\n바른 자세로 앉아요." }
-]
-},
-{
-"set": 29,
-"title": "29세트 · 문화와 놀이",
-"items": [
-{ "id": 281, "word": "전통", "emoji": "🎎", "image": "", "sentence": "명절에는 한복을 입고\n전통 놀이를 해요." },
-{ "id": 282, "word": "명절", "emoji": "🌕", "image": "", "sentence": "추석 명절에 온 가족이 둘러앉아\n송편을 먹어요." },
-{ "id": 283, "word": "박물관", "emoji": "🏛️", "image": "", "sentence": "박물관에서 옛날 사람들이 쓰던\n물건을 봤어요." },
-{ "id": 284, "word": "미술관", "emoji": "🖼️", "image": "", "sentence": "미술관에 걸린 멋진 그림들을\n구경해요." },
-{ "id": 285, "word": "공연", "emoji": "🎭", "image": "", "sentence": "인형극 공연을 보고\n큰 박수를 보냈어요." },
-{ "id": 286, "word": "악기", "emoji": "🎹", "image": "", "sentence": "피아노와 실로폰 같은\n악기를 연주해요." },
-{ "id": 287, "word": "멜로디", "emoji": "🎶", "image": "", "sentence": "즐거운 노래 멜로디를\n흥얼거리며 걸어요." },
-{ "id": 288, "word": "동화", "emoji": "📚", "image": "", "sentence": "잠들기 전에 재미있는\n옛날 동화를 읽어요." },
-{ "id": 289, "word": "연극", "emoji": "🎬", "image": "", "sentence": "친구들과 역할을 나누어\n짧은 연극을 해요." },
-{ "id": 290, "word": "축제", "emoji": "🎪", "image": "", "sentence": "동네 공원에서 신나는\n가을 축제가 열렸어요." }
-]
-},
-{
-"set": 30,
-"title": "30세트 · 미래와 꿈",
-"items": [
-{ "id": 291, "word": "미래", "emoji": "🚀", "image": "", "sentence": "내가 커서 어떤 일을 할지\n미래를 상상해요." },
-{ "id": 292, "word": "목표", "emoji": "🎯", "image": "", "sentence": "오늘 할 일을 스스로 정해\n목표를 세워요." },
-{ "id": 293, "word": "노력", "emoji": "💦", "image": "", "sentence": "잘 안 되더라도 포기하지 않고\n노력해요." },
-{ "id": 294, "word": "도전", "emoji": "🧗", "image": "", "sentence": "새로운 일에 씩씩하게\n도전해 보아요." },
-{ "id": 295, "word": "성공", "emoji": "🏆", "image": "", "sentence": "열심히 연습해서\n드디어 성공했어요." },
-{ "id": 296, "word": "경험", "emoji": "🧭", "image": "", "sentence": "여행을 다니며 다양한\n경험을 쌓았어요." },
-{ "id": 297, "word": "계획", "emoji": "🗓️", "image": "", "sentence": "방학 동안 지킬 즐거운\n계획을 세웠어요." },
-{ "id": 298, "word": "준비", "emoji": "🎒", "image": "", "sentence": "내일 소풍 갈 준비를\n미리 해 두었어요." },
-{ "id": 299, "word": "자랑", "emoji": "🌟", "image": "", "sentence": "스스로 완성한 그림을\n가족들에게 자랑해요." },
-{ "id": 300, "word": "행복", "emoji": "😊", "image": "", "sentence": "사랑하는 가족과 함께 있어\n정말 행복해요." }
-]
-}
+  {
+    "set": 1,
+    "title": "1세트 · 맛있는 음식과 과일",
+    "items": [
+      {
+        "id": 1,
+        "word": "사과",
+        "emoji": "🍎",
+        "image": "./images/1.png",
+        "sentence": "엄마가 아침에 씻어 둔\n빨간 사과를 요한이가 먹어요."
+      },
+      {
+        "id": 2,
+        "word": "수박",
+        "emoji": "🍉",
+        "image": "./images/2.png",
+        "sentence": "소풍 바구니에 곰과 함께\n시원한 수박을 담았어요."
+      },
+      {
+        "id": 3,
+        "word": "딸기",
+        "emoji": "🍓",
+        "image": "./images/3.png",
+        "sentence": "토끼가 밭에서 딴 딸기를\n예쁜 그릇에 담았어요."
+      },
+      {
+        "id": 4,
+        "word": "바나나",
+        "emoji": "🍌",
+        "image": "./images/4.png",
+        "sentence": "강아지랑 나란히 앉아\n노란 바나나를 까먹어요."
+      },
+      {
+        "id": 5,
+        "word": "포도",
+        "emoji": "🍇",
+        "image": "./images/5.png",
+        "sentence": "다람쥐가 동그란 포도를\n친구들에게 나누어 주어요."
+      },
+      {
+        "id": 6,
+        "word": "김밥",
+        "emoji": "🍙",
+        "image": "./images/6.png",
+        "sentence": "아빠가 돌돌 말아 준\n맛있는 김밥을 먹어요."
+      },
+      {
+        "id": 7,
+        "word": "달걀",
+        "emoji": "🥚",
+        "image": "./images/7.png",
+        "sentence": "병아리는 노란 달걀을 보고\n반갑게 인사해요."
+      },
+      {
+        "id": 8,
+        "word": "식빵",
+        "emoji": "🍞",
+        "image": "./images/8.png",
+        "sentence": "고양이가 부드러운 식빵에\n달콤한 잼을 발라요."
+      },
+      {
+        "id": 9,
+        "word": "우유",
+        "emoji": "🥛",
+        "image": "./images/9.png",
+        "sentence": "사슴과 양이 컵에 담긴\n고소한 우유를 마셔요."
+      },
+      {
+        "id": 10,
+        "word": "만두",
+        "emoji": "🥟",
+        "image": "./images/10.png",
+        "sentence": "집에 돌아와 따뜻한 국물에\n만두를 넣어 함께 먹어요."
+      }
+    ]
+  },
+  {
+    "set": 2,
+    "title": "2세트 · 동물 친구들",
+    "items": [
+      {
+        "id": 11,
+        "word": "강아지",
+        "emoji": "🐶",
+        "image": "./images/11.png",
+        "sentence": "요한이네 강아지가 꼬리를 흔들며\n숲속 산책을 시작해요."
+      },
+      {
+        "id": 12,
+        "word": "고양이",
+        "emoji": "🐱",
+        "image": "./images/12.png",
+        "sentence": "따뜻한 바위 위에서 고양이가\n기지개를 쭉 켜요."
+      },
+      {
+        "id": 13,
+        "word": "호랑이",
+        "emoji": "🐯",
+        "image": "./images/13.png",
+        "sentence": "그림책 속 호랑이가 어흥 하고\n친구들을 반겨 주어요."
+      },
+      {
+        "id": 14,
+        "word": "거북이",
+        "emoji": "🐢",
+        "image": "./images/14.png",
+        "sentence": "연못가에서 거북이가\n느릿느릿 걸어 나와요."
+      },
+      {
+        "id": 15,
+        "word": "코끼리",
+        "emoji": "🐘",
+        "image": "./images/15.png",
+        "sentence": "다정한 코끼리가 긴 코로\n시원한 물줄기를 뿜어요."
+      },
+      {
+        "id": 16,
+        "word": "다람쥐",
+        "emoji": "🐿️",
+        "image": "./images/16.png",
+        "sentence": "나무 위 다람쥐가 도토리를\n양볼에 가득 모았어요."
+      },
+      {
+        "id": 17,
+        "word": "펭귄",
+        "emoji": "🐧",
+        "image": "./images/17.png",
+        "sentence": "시원한 얼음 나라에서 온 펭귄이\n뒤뚱뒤뚱 춤을 춰요."
+      },
+      {
+        "id": 18,
+        "word": "나비",
+        "emoji": "🦋",
+        "image": "./images/18.png",
+        "sentence": "알록달록 나비가 꽃밭 위를\n사뿐사뿐 날아다녀요."
+      },
+      {
+        "id": 19,
+        "word": "개구리",
+        "emoji": "🐸",
+        "image": "./images/19.png",
+        "sentence": "초록 개구리가 연잎 위로\n폴짝 뛰어올라 노래해요."
+      },
+      {
+        "id": 20,
+        "word": "고래",
+        "emoji": "🐳",
+        "image": "./images/20.png",
+        "sentence": "저녁 바닷속에서 큰 고래가\n친구들에게 잘 자라고 인사해요."
+      }
+    ]
+  },
+  {
+    "set": 3,
+    "title": "3세트 · 우리 집 물건",
+    "items": [
+      {
+        "id": 21,
+        "word": "칫솔",
+        "emoji": "🪥",
+        "image": "./images/21.png",
+        "sentence": "아침에 일어난 요한이가 칫솔로\n치카치카 이를 닦아요."
+      },
+      {
+        "id": 22,
+        "word": "수건",
+        "emoji": "🧣",
+        "image": "./images/22.png",
+        "sentence": "보송보송한 수건으로 얼굴의\n물기를 톡톡 닦아요."
+      },
+      {
+        "id": 23,
+        "word": "베개",
+        "emoji": "🛏️",
+        "image": "./images/23.png",
+        "sentence": "잠꾸러기 고양이가 푹신한 베개 위에서\n아직 자고 있어요."
+      },
+      {
+        "id": 24,
+        "word": "시계",
+        "emoji": "⏰",
+        "image": "./images/24.png",
+        "sentence": "벽에 걸린 시계가 째깍째깍\n나갈 시간을 알려 주어요."
+      },
+      {
+        "id": 25,
+        "word": "거울",
+        "emoji": "🪞",
+        "image": "./images/25.png",
+        "sentence": "거울을 보며 토끼랑 요한이가\n활짝 웃어 보아요."
+      },
+      {
+        "id": 26,
+        "word": "우산",
+        "emoji": "☂️",
+        "image": "./images/26.png",
+        "sentence": "밖에 비가 조금씩 내려서\n노란 우산을 챙겨요."
+      },
+      {
+        "id": 27,
+        "word": "가위",
+        "emoji": "✂️",
+        "image": "./images/27.png",
+        "sentence": "엄마가 가위로 색종이를 오려\n예쁜 이름표를 만들어요."
+      },
+      {
+        "id": 28,
+        "word": "컵",
+        "emoji": "🥤",
+        "image": "./images/28.png",
+        "sentence": "유리 컵에 담은 시원한 물을\n강아지와 나누어 마셔요."
+      },
+      {
+        "id": 29,
+        "word": "의자",
+        "emoji": "🪑",
+        "image": "./images/29.png",
+        "sentence": "책상 앞 의자에 앉아\n오늘 쓸 그림책을 챙겨요."
+      },
+      {
+        "id": 30,
+        "word": "신발",
+        "emoji": "👟",
+        "image": "./images/30.png",
+        "sentence": "현관에서 신발을 가지런히 신고\n신나게 밖으로 나가요."
+      }
+    ]
+  },
+  {
+    "set": 4,
+    "title": "4세트 · 탈것과 우리 동네",
+    "items": [
+      {
+        "id": 31,
+        "word": "자동차",
+        "emoji": "🚗",
+        "image": "./images/31.png",
+        "sentence": "아빠가 운전하는 자동차를 타고\n동네 나들이를 떠나요."
+      },
+      {
+        "id": 32,
+        "word": "비행기",
+        "emoji": "✈️",
+        "image": "./images/32.png",
+        "sentence": "하늘 높이 날아가는 비행기를 보고\n양이 손을 흔들어요."
+      },
+      {
+        "id": 33,
+        "word": "기차",
+        "emoji": "🚆",
+        "image": "./images/33.png",
+        "sentence": "긴 기차가 칙칙폭폭 소리를 내며\n마을 옆을 지나가요."
+      },
+      {
+        "id": 34,
+        "word": "소방차",
+        "emoji": "🚒",
+        "image": "./images/34.png",
+        "sentence": "멋진 빨간 소방차가 삐뽀삐뽀\n동네를 안전하게 지켜요."
+      },
+      {
+        "id": 35,
+        "word": "신호등",
+        "emoji": "🚦",
+        "image": "./images/35.png",
+        "sentence": "신호등이 초록불로 바뀌자\n강아지와 길을 건너요."
+      },
+      {
+        "id": 36,
+        "word": "도서관",
+        "emoji": "📚",
+        "image": "./images/36.png",
+        "sentence": "조용한 도서관에서 다람쥐와\n재미있는 동화책을 읽어요."
+      },
+      {
+        "id": 37,
+        "word": "놀이터",
+        "emoji": "🛝",
+        "image": "./images/37.png",
+        "sentence": "신나는 놀이터에서 친구들과\n그네를 높이 타요."
+      },
+      {
+        "id": 38,
+        "word": "병원",
+        "emoji": "🏥",
+        "image": "./images/38.png",
+        "sentence": "고양이가 배가 살짝 아파서\n친절한 병원에 들렀어요."
+      },
+      {
+        "id": 39,
+        "word": "학교",
+        "emoji": "🏫",
+        "image": "./images/39.png",
+        "sentence": "알록달록 학교 앞을 지나며\n파랑새가 예쁘게 노래해요."
+      },
+      {
+        "id": 40,
+        "word": "우체국",
+        "emoji": "📮",
+        "image": "./images/40.png",
+        "sentence": "우체국에서 할머니께 보낼\n사랑의 편지를 부쳐요."
+      }
+    ]
+  },
+  {
+    "set": 5,
+    "title": "5세트 · 자연과 날씨",
+    "items": [
+      {
+        "id": 41,
+        "word": "하늘",
+        "emoji": "🌤️",
+        "image": "./images/41.png",
+        "sentence": "아침에 올려다본 하늘이\n파랗고 정말 맑아요."
+      },
+      {
+        "id": 42,
+        "word": "구름",
+        "emoji": "☁️",
+        "image": "./images/42.png",
+        "sentence": "하얀 구름이 솜사탕처럼\n하늘을 둥둥 떠가요."
+      },
+      {
+        "id": 43,
+        "word": "무지개",
+        "emoji": "🌈",
+        "image": "./images/43.png",
+        "sentence": "소나기가 그친 뒤 하늘에\n일곱 빛깔 무지개가 떴어요."
+      },
+      {
+        "id": 44,
+        "word": "바람",
+        "emoji": "💨",
+        "image": "./images/44.png",
+        "sentence": "시원한 바람이 불어와\n고슴도치의 머리를 간질여요."
+      },
+      {
+        "id": 45,
+        "word": "눈사람",
+        "emoji": "⛄",
+        "image": "./images/45.png",
+        "sentence": "하얀 눈이 내린 겨울날\n곰과 눈사람을 만들어요."
+      },
+      {
+        "id": 46,
+        "word": "나무",
+        "emoji": "🌳",
+        "image": "./images/46.png",
+        "sentence": "커다란 나무 아래 그늘에서\n친구들이 시원하게 쉬어요."
+      },
+      {
+        "id": 47,
+        "word": "바다",
+        "emoji": "🌊",
+        "image": "./images/47.png",
+        "sentence": "파도가 철썩이는 넓은 바다에서\n모래성을 쌓아 보아요."
+      },
+      {
+        "id": 48,
+        "word": "별빛",
+        "emoji": "✨",
+        "image": "./images/48.png",
+        "sentence": "밤하늘의 반짝이는 별빛을 보며\n소원을 빌어요."
+      },
+      {
+        "id": 49,
+        "word": "낙엽",
+        "emoji": "🍂",
+        "image": "./images/49.png",
+        "sentence": "알록달록 낙엽이 떨어지는\n가을 숲길을 걸어요."
+      },
+      {
+        "id": 50,
+        "word": "새싹",
+        "emoji": "🌱",
+        "image": "./images/50.png",
+        "sentence": "따뜻한 봄이 찾아와 땅에서\n연두빛 새싹이 돋아났어요."
+      }
+    ]
+  },
+  {
+    "set": 6,
+    "title": "6세트 · 몸을 움직이는 말",
+    "items": [
+      {
+        "id": 51,
+        "word": "달리다",
+        "emoji": "🏃",
+        "image": "./images/51.png",
+        "sentence": "운동장에서 요한이와 강아지가\n힘차게 달리다 웃어요."
+      },
+      {
+        "id": 52,
+        "word": "뛰어오르다",
+        "emoji": "🦘",
+        "image": "./images/52.png",
+        "sentence": "토끼가 깡충 높이 뛰어오르다\n나비와 눈이 마주쳤어요."
+      },
+      {
+        "id": 53,
+        "word": "기다리다",
+        "emoji": "⏳",
+        "image": "./images/53.png",
+        "sentence": "곰이 출발선에서 자기 차례를\n얌전히 기다리다 손 흔들어요."
+      },
+      {
+        "id": 54,
+        "word": "건너다",
+        "emoji": "🚶",
+        "image": "./images/54.png",
+        "sentence": "다리 위를 조심조심 건너다\n물고기를 발견했어요."
+      },
+      {
+        "id": 55,
+        "word": "올라가다",
+        "emoji": "🧗",
+        "image": "./images/55.png",
+        "sentence": "미끄럼틀 계단을 한 칸씩 올라가다\n파랑새를 만났어요."
+      },
+      {
+        "id": 56,
+        "word": "내려놓다",
+        "emoji": "📦",
+        "image": "./images/56.png",
+        "sentence": "무거운 공 바구니를 바닥에\n살며시 내려놓다 쉬어요."
+      },
+      {
+        "id": 57,
+        "word": "흔들다",
+        "emoji": "👋",
+        "image": "./images/57.png",
+        "sentence": "응원하는 엄마를 향해 두 손을\n크게 흔들다 환호해요."
+      },
+      {
+        "id": 58,
+        "word": "안아 주다",
+        "emoji": "🤗",
+        "image": "./images/58.png",
+        "sentence": "넘어진 병아리를 고양이가\n따뜻하게 안아 주다 토닥여요."
+      },
+      {
+        "id": 59,
+        "word": "찾아보다",
+        "emoji": "🔍",
+        "image": "./images/59.png",
+        "sentence": "숨바꼭질을 하며 다람쥐가\n여기저기 찾아보다 웃어요."
+      },
+      {
+        "id": 60,
+        "word": "숨다",
+        "emoji": "🙈",
+        "image": "./images/60.png",
+        "sentence": "술래에게 안 들키게 나무 뒤에\n살짝 숨다 까꿍 인사해요."
+      }
+    ]
+  },
+  {
+    "set": 7,
+    "title": "7세트 · 손과 생활 행동",
+    "items": [
+      {
+        "id": 61,
+        "word": "정리하다",
+        "emoji": "🧹",
+        "image": "./images/61.png",
+        "sentence": "요한이가 장난감을 바구니에\n차곡차곡 정리하다 뿌듯해해요."
+      },
+      {
+        "id": 62,
+        "word": "서두르다",
+        "emoji": "💨",
+        "image": "./images/62.png",
+        "sentence": "간식 시간이 다가와 강아지가\n발걸음을 서두르다 멈춰요."
+      },
+      {
+        "id": 63,
+        "word": "나누어 주다",
+        "emoji": "🤲",
+        "image": "./images/63.png",
+        "sentence": "엄마가 만든 쿠키를 친구들에게\n하나씩 나누어 주다 웃어요."
+      },
+      {
+        "id": 64,
+        "word": "빌리다",
+        "emoji": "📖",
+        "image": "./images/64.png",
+        "sentence": "도서관에서 재미있는 그림책을\n함께 빌리다 신이 났어요."
+      },
+      {
+        "id": 65,
+        "word": "접다",
+        "emoji": "📄",
+        "image": "./images/65.png",
+        "sentence": "고양이가 색종이를 반으로\n예쁘게 접다 종이배를 만들어요."
+      },
+      {
+        "id": 66,
+        "word": "오리다",
+        "emoji": "✂️",
+        "image": "./images/66.png",
+        "sentence": "선을 따라 가위로 색종이를\n조심조심 오리다 별을 만들어요."
+      },
+      {
+        "id": 67,
+        "word": "씻다",
+        "emoji": "🧼",
+        "image": "./images/67.png",
+        "sentence": "만들기를 마치고 손을 깨끗이\n비누로 씻다 거품이 났어요."
+      },
+      {
+        "id": 68,
+        "word": "닦다",
+        "emoji": "🧽",
+        "image": "./images/68.png",
+        "sentence": "물이 묻은 식탁을 행주로\n쓱쓱 닦다 반짝반짝해졌어요."
+      },
+      {
+        "id": 69,
+        "word": "만들다",
+        "emoji": "🧱",
+        "image": "./images/69.png",
+        "sentence": "알록달록 블록을 높이 쌓아\n멋진 성을 만들다 박수 쳐요."
+      },
+      {
+        "id": 70,
+        "word": "돌려주다",
+        "emoji": "🔄",
+        "image": "./images/70.png",
+        "sentence": "친구에게 빌린 색연필을 다 쓴 뒤\n고맙다고 하며 돌려주다 웃어요."
+      }
+    ]
+  },
+  {
+    "set": 8,
+    "title": "8세트 · 마음과 기분",
+    "items": [
+      {
+        "id": 71,
+        "word": "기쁘다",
+        "emoji": "😄",
+        "image": "./images/71.png",
+        "sentence": "친구들이 모두 모여 주어서\n요한이는 정말 기쁘다 말해요."
+      },
+      {
+        "id": 72,
+        "word": "부끄럽다",
+        "emoji": "😊",
+        "image": "./images/72.png",
+        "sentence": "축하 노래를 들은 양이 얼굴이\n발그레해져 부끄럽다 웃어요."
+      },
+      {
+        "id": 73,
+        "word": "속상하다",
+        "emoji": "😢",
+        "image": "./images/73.png",
+        "sentence": "풍선이 하나 터져서 고슴도치가\n조금 속상하다 울상을 지어요."
+      },
+      {
+        "id": 74,
+        "word": "씩씩하다",
+        "emoji": "💪",
+        "image": "./images/74.png",
+        "sentence": "곰이 새 풍선을 불어 주며\n금세 씩씩하다 힘내자고 해요."
+      },
+      {
+        "id": 75,
+        "word": "궁금하다",
+        "emoji": "🤔",
+        "image": "./images/75.png",
+        "sentence": "커다란 선물 상자 안에 무엇이\n들었는지 모두 궁금하다 모여요."
+      },
+      {
+        "id": 76,
+        "word": "놀라다",
+        "emoji": "😲",
+        "image": "./images/76.png",
+        "sentence": "상자에서 예쁜 꽃가루가 팡 터져\n친구들이 깜짝 놀라다 웃어요."
+      },
+      {
+        "id": 77,
+        "word": "고맙다",
+        "emoji": "🙏",
+        "image": "./images/77.png",
+        "sentence": "정성껏 준비한 선물에 요한이가\n모두에게 고맙다 인사해요."
+      },
+      {
+        "id": 78,
+        "word": "미안하다",
+        "emoji": "🙇",
+        "image": "./images/78.png",
+        "sentence": "실수로 주스를 살짝 흘린 강아지가\n먼저 미안하다 말해요."
+      },
+      {
+        "id": 79,
+        "word": "신나다",
+        "emoji": "🥳",
+        "image": "./images/79.png",
+        "sentence": "다 함께 케이크를 나누어 먹으니\n파티가 무척 신나다 외쳐요."
+      },
+      {
+        "id": 80,
+        "word": "부럽다",
+        "emoji": "🤩",
+        "image": "./images/80.png",
+        "sentence": "높이 나는 파랑새를 보며\n고양이가 살짝 부럽다 바라봐요."
+      }
+    ]
+  },
+  {
+    "set": 9,
+    "title": "9세트 · 모습과 느낌",
+    "items": [
+      {
+        "id": 81,
+        "word": "조용하다",
+        "emoji": "🤫",
+        "image": "./images/81.png",
+        "sentence": "이른 아침 숲속은 아직 모두가\n잠들어 조용하다 느껴요."
+      },
+      {
+        "id": 82,
+        "word": "시끄럽다",
+        "emoji": "📢",
+        "image": "./images/82.png",
+        "sentence": "차들이 많이 지나는 큰 도로는\n조금 시끄럽다 귀를 막아요."
+      },
+      {
+        "id": 83,
+        "word": "깨끗하다",
+        "emoji": "✨",
+        "image": "./images/83.png",
+        "sentence": "청소를 마친 공원 벤치가\n반짝반짝 깨끗하다 앉아 봐요."
+      },
+      {
+        "id": 84,
+        "word": "복잡하다",
+        "emoji": "🧩",
+        "image": "./images/84.png",
+        "sentence": "미로 공원 길은 여러 갈래라\n조금 복잡하다 지도를 봐요."
+      },
+      {
+        "id": 85,
+        "word": "부드럽다",
+        "emoji": "☁️",
+        "image": "./images/85.png",
+        "sentence": "양의 몽실몽실한 털을 만지니\n구름처럼 부드럽다 웃어요."
+      },
+      {
+        "id": 86,
+        "word": "단단하다",
+        "emoji": "🪨",
+        "image": "./images/86.png",
+        "sentence": "길가에서 주운 둥근 조약돌은\n손으로 눌러도 단단하다 해요."
+      },
+      {
+        "id": 87,
+        "word": "가볍다",
+        "emoji": "🪶",
+        "image": "./images/87.png",
+        "sentence": "파랑새가 떨어뜨린 작은 깃털은\n바람에 날릴 듯 가볍다 해요."
+      },
+      {
+        "id": 88,
+        "word": "무겁다",
+        "emoji": "🏋️",
+        "image": "./images/88.png",
+        "sentence": "엄마가 든 장바구니는 과일이 가득해\n꽤 무겁다 함께 들어요."
+      },
+      {
+        "id": 89,
+        "word": "따뜻하다",
+        "emoji": "☀️",
+        "image": "./images/89.png",
+        "sentence": "창가로 들어오는 오후 햇살이\n포근하고 따뜻하다 느껴요."
+      },
+      {
+        "id": 90,
+        "word": "차갑다",
+        "emoji": "🧊",
+        "image": "./images/90.png",
+        "sentence": "냉장고에서 꺼낸 시원한 얼음물은\n만지면 차갑다 깜짝 놀라요."
+      }
+    ]
+  },
+  {
+    "set": 10,
+    "title": "10세트 · 크기와 정도",
+    "items": [
+      {
+        "id": 91,
+        "word": "넓다",
+        "emoji": "🏟️",
+        "image": "./images/91.png",
+        "sentence": "언덕 위에 올라서니 푸른 들판이\n끝없이 넓다 감탄해요."
+      },
+      {
+        "id": 92,
+        "word": "좁다",
+        "emoji": "🚪",
+        "image": "./images/92.png",
+        "sentence": "울타리 사이 작은 길은 한 명만\n지나갈 만큼 좁다 조심히 걸어요."
+      },
+      {
+        "id": 93,
+        "word": "깊다",
+        "emoji": "🌊",
+        "image": "./images/93.png",
+        "sentence": "연못 한가운데는 물이 꽤 깊다 해서\n가장자리에서 놀아요."
+      },
+      {
+        "id": 94,
+        "word": "낮다",
+        "emoji": "🛋️",
+        "image": "./images/94.png",
+        "sentence": "어린이 의자는 높이가 낮다 보니\n작은 다람쥐도 편히 앉아요."
+      },
+      {
+        "id": 95,
+        "word": "빠르다",
+        "emoji": "⚡",
+        "image": "./images/95.png",
+        "sentence": "달리기 선수 사슴은 바람처럼\n발걸음이 정말 빠르다 놀라요."
+      },
+      {
+        "id": 96,
+        "word": "느리다",
+        "emoji": "🐌",
+        "image": "./images/96.png",
+        "sentence": "잎사귀 위 작은 달팽이는 아주 천천히\n느리다 생각하며 걸어가요."
+      },
+      {
+        "id": 97,
+        "word": "달콤하다",
+        "emoji": "🍯",
+        "image": "./images/97.png",
+        "sentence": "벌꿀이 들어간 따뜻한 차를 마시니\n입안이 달콤하다 웃어요."
+      },
+      {
+        "id": 98,
+        "word": "시큼하다",
+        "emoji": "🍋",
+        "image": "./images/98.png",
+        "sentence": "노란 레몬을 살짝 맛본 강아지가\n눈을 찡긋하며 시큼하다 해요."
+      },
+      {
+        "id": 99,
+        "word": "반갑다",
+        "emoji": "🙌",
+        "image": "./images/99.png",
+        "sentence": "오랜만에 놀러 온 동물 친구들을 만나\n정말 반갑다 손잡아요."
+      },
+      {
+        "id": 100,
+        "word": "소중하다",
+        "emoji": "💖",
+        "image": "./images/100.png",
+        "sentence": "함께 웃고 나누는 우리 가족과 친구들이\n세상에서 가장 소중하다 느껴요."
+      }
+    ]
+  },
+  {
+    "set": 11,
+    "title": "11세트 · 겹받침이 있는 말 1",
+    "items": [
+      {
+        "id": 101,
+        "word": "닭",
+        "emoji": "🐓",
+        "image": "./images/101.png",
+        "sentence": "아침이 되자 마당의 닭이\n꼬끼오 울며 하루를 열어요."
+      },
+      {
+        "id": 102,
+        "word": "흙",
+        "emoji": "🌱",
+        "image": "./images/102.png",
+        "sentence": "요한이와 토끼가 화분에 검은 흙을\n가득 담아 예쁜 꽃을 심어요."
+      },
+      {
+        "id": 103,
+        "word": "값",
+        "emoji": "🏷️",
+        "image": "./images/103.png",
+        "sentence": "아빠와 시장에서 산 꽃모종 값만큼\n동전을 내고 영수증을 받아요."
+      },
+      {
+        "id": 104,
+        "word": "삶",
+        "emoji": "🌈",
+        "image": "./images/104.png",
+        "sentence": "가족과 친구들이 함께 웃는\n오늘의 삶이 정말 행복해요."
+      },
+      {
+        "id": 105,
+        "word": "몫",
+        "emoji": "🍰",
+        "image": "./images/105.png",
+        "sentence": "엄마가 구운 케이크를 똑같이\n나누어 각자 내 몫을 챙겨요."
+      },
+      {
+        "id": 106,
+        "word": "읽다",
+        "emoji": "📖",
+        "image": "./images/106.png",
+        "sentence": "그늘에 모여 앉아 곰과 함께\n재미있는 그림책을 읽다 웃어요."
+      },
+      {
+        "id": 107,
+        "word": "맑다",
+        "emoji": "☀️",
+        "image": "./images/107.png",
+        "sentence": "고개를 들어 보니 구름 없이\n하늘이 참 맑다 감탄해요."
+      },
+      {
+        "id": 108,
+        "word": "넓다",
+        "emoji": "🏞️",
+        "image": "./images/108.png",
+        "sentence": "초원 위로 시선을 돌리니\n들판이 아주 넓다 느껴요."
+      },
+      {
+        "id": 109,
+        "word": "앉다",
+        "emoji": "🪑",
+        "image": "./images/109.png",
+        "sentence": "다람쥐와 병아리도 의자에\n바르게 앉다 간식을 먹어요."
+      },
+      {
+        "id": 110,
+        "word": "없다",
+        "emoji": "🤷",
+        "image": "./images/110.png",
+        "sentence": "필통을 열어 보니 그림 그릴\n지우개가 없다며 모두 찾아요."
+      }
+    ]
+  },
+  {
+    "set": 12,
+    "title": "12세트 · 겹받침이 있는 말 2",
+    "items": [
+      {
+        "id": 111,
+        "word": "짧다",
+        "emoji": "📏",
+        "image": "./images/111.png",
+        "sentence": "그림을 너무 열심히 그려서\n연필이 손가락만큼 짧다 웃어요."
+      },
+      {
+        "id": 112,
+        "word": "밝다",
+        "emoji": "💡",
+        "image": "./images/112.png",
+        "sentence": "거실 불을 켜니 어두웠던 방이\n환하게 밝다 눈이 부셔요."
+      },
+      {
+        "id": 113,
+        "word": "붉다",
+        "emoji": "🌅",
+        "image": "./images/113.png",
+        "sentence": "창밖을 보니 저녁 하늘이\n노을로 붉다 감탄해요."
+      },
+      {
+        "id": 114,
+        "word": "젊다",
+        "emoji": "🧑",
+        "image": "./images/114.png",
+        "sentence": "놀러 오신 삼촌은 마음이 따뜻하고\n정말 젊다 이야기해요."
+      },
+      {
+        "id": 115,
+        "word": "굶다",
+        "emoji": "🍽️",
+        "image": "./images/115.png",
+        "sentence": "저녁을 굶다 배가 고프면 안 되니\n모두 식탁에 모여요."
+      },
+      {
+        "id": 116,
+        "word": "얹다",
+        "emoji": "🍕",
+        "image": "./images/116.png",
+        "sentence": "식빵 위에 고소한 치즈를\n한 장 얹다 맛을 봐요."
+      },
+      {
+        "id": 117,
+        "word": "끊다",
+        "emoji": "✂️",
+        "image": "./images/117.png",
+        "sentence": "요한이가 종이 테이프를 가위로\n알맞게 끊다 장식을 만들어요."
+      },
+      {
+        "id": 118,
+        "word": "끓이다",
+        "emoji": "🍲",
+        "image": "./images/118.png",
+        "sentence": "아빠가 냄비에 보글보글\n맛있는 찌개를 끓이다 웃어요."
+      },
+      {
+        "id": 119,
+        "word": "핥다",
+        "emoji": "👅",
+        "image": "./images/119.png",
+        "sentence": "신난 강아지가 고마운 마음에\n요한이 손을 살짝 핥다 꼬리를 흔들어요."
+      },
+      {
+        "id": 120,
+        "word": "많다",
+        "emoji": "📚",
+        "image": "./images/120.png",
+        "sentence": "식탁에 맛있는 음식이 정말\n많다 보니 모두가 행복해요."
+      }
+    ]
+  },
+  {
+    "set": 13,
+    "title": "13세트 · 소리가 이어지는 말 (연음)",
+    "items": [
+      {
+        "id": 121,
+        "word": "어린이",
+        "emoji": "🧒",
+        "image": "./images/121.png",
+        "sentence": "횡단보도 앞에서는 어린이와\n강아지가 손을 꼭 잡고 건너요."
+      },
+      {
+        "id": 122,
+        "word": "웃음",
+        "emoji": "😄",
+        "image": "./images/122.png",
+        "sentence": "길을 걸으며 재미있는 이야기를 하니\n까르르 웃음이 터져 나와요."
+      },
+      {
+        "id": 123,
+        "word": "꽃잎",
+        "emoji": "🌸",
+        "image": "./images/123.png",
+        "sentence": "산들바람이 불어와 요한이와\n나비 위로 분홍 꽃잎이 흩날려요."
+      },
+      {
+        "id": 124,
+        "word": "부엌",
+        "emoji": "🍳",
+        "image": "./images/124.png",
+        "sentence": "집에 돌아오니 부엌에서 맛있는\n저녁 밥 냄새가 솔솔 나요."
+      },
+      {
+        "id": 125,
+        "word": "바깥",
+        "emoji": "🚪",
+        "image": "./images/125.png",
+        "sentence": "해가 지자 바깥 공기가 쌀쌀해져\n고양이가 외투를 챙겨 입어요."
+      },
+      {
+        "id": 126,
+        "word": "달빛",
+        "emoji": "🌕",
+        "image": "./images/126.png",
+        "sentence": "밤이 되자 둥근 달빛이\n거실 창문을 환하게 비추어요."
+      },
+      {
+        "id": 127,
+        "word": "별빛",
+        "emoji": "🌟",
+        "image": "./images/127.png",
+        "sentence": "마당에 나가 보니 밤하늘의\n별빛이 쏟아질 듯 반짝여요."
+      },
+      {
+        "id": 128,
+        "word": "옷장",
+        "emoji": "👕",
+        "image": "./images/128.png",
+        "sentence": "내일 입을 예쁜 옷을 옷장에서\n미리 꺼내어 가지런히 두어요."
+      },
+      {
+        "id": 129,
+        "word": "책상",
+        "emoji": "🪑",
+        "image": "./images/129.png",
+        "sentence": "요한이와 다람쥐가 책상 위를\n깨끗하게 치우고 잠잘 준비를 해요."
+      },
+      {
+        "id": 130,
+        "word": "발자국",
+        "emoji": "👣",
+        "image": "./images/130.png",
+        "sentence": "마당 흙 위에 남은 작은 발자국을\n보며 내일을 기약해요."
+      }
+    ]
+  },
+  {
+    "set": 14,
+    "title": "14세트 · 쌍자음과 거센소리",
+    "items": [
+      {
+        "id": 131,
+        "word": "까치",
+        "emoji": "🐦",
+        "image": "./images/131.png",
+        "sentence": "아침 마당 나뭇가지 위에\n반가운 까치가 앉아 노래해요."
+      },
+      {
+        "id": 132,
+        "word": "토끼",
+        "emoji": "🐰",
+        "image": "./images/132.png",
+        "sentence": "귀가 쫑긋한 토끼가 요한이를 보고\n깡충깡충 반갑게 뛰어와요."
+      },
+      {
+        "id": 133,
+        "word": "뿌리",
+        "emoji": "🌿",
+        "image": "./images/133.png",
+        "sentence": "큰 나무의 튼튼한 뿌리가\n땅속 깊이 뻗어 그늘을 만들어요."
+      },
+      {
+        "id": 134,
+        "word": "찌개",
+        "emoji": "🥘",
+        "image": "./images/134.png",
+        "sentence": "소풍 가기 전 뜨끈한 찌개를\n호호 불며 맛있게 먹어요."
+      },
+      {
+        "id": 135,
+        "word": "꼬리",
+        "emoji": "🦊",
+        "image": "./images/135.png",
+        "sentence": "강아지와 고양이가 신이 나서\n복슬복슬한 꼬리를 흔들어요."
+      },
+      {
+        "id": 136,
+        "word": "코끼리",
+        "emoji": "🐘",
+        "image": "./images/136.png",
+        "sentence": "공원에서 만난 코끼리가 커다란\n귀를 팔랑거리며 인사해요."
+      },
+      {
+        "id": 137,
+        "word": "바퀴",
+        "emoji": "🛞",
+        "image": "./images/137.png",
+        "sentence": "요한이가 타는 자전거 바퀴가\n동그랗게 떼굴떼굴 잘 굴러가요."
+      },
+      {
+        "id": 138,
+        "word": "파도",
+        "emoji": "🌊",
+        "image": "./images/138.png",
+        "sentence": "바닷가에 도착하니 시원한 파도가\n모래사장까지 밀려와요."
+      },
+      {
+        "id": 139,
+        "word": "태극기",
+        "emoji": "🇰🇷",
+        "image": "./images/139.png",
+        "sentence": "국경일을 맞아 아빠와 함께\n집 앞에 태극기를 반듯하게 달아요."
+      },
+      {
+        "id": 140,
+        "word": "카메라",
+        "emoji": "📷",
+        "image": "./images/140.png",
+        "sentence": "모두 함께 활짝 웃는 모습을\n엄마가 카메라로 찰칵 찍었어요."
+      }
+    ]
+  },
+  {
+    "set": 15,
+    "title": "15세트 · 헷갈리기 쉬운 받침",
+    "items": [
+      {
+        "id": 141,
+        "word": "숟가락",
+        "emoji": "🥄",
+        "image": "./images/141.png",
+        "sentence": "아침 식사 시간에 요한이가\n숟가락으로 따뜻한 국을 떠먹어요."
+      },
+      {
+        "id": 142,
+        "word": "젓가락",
+        "emoji": "🥢",
+        "image": "./images/142.png",
+        "sentence": "곰은 젓가락을 조심조심 쥐고\n맛있는 반찬을 집어 먹어요."
+      },
+      {
+        "id": 143,
+        "word": "무릎",
+        "emoji": "🦵",
+        "image": "./images/143.png",
+        "sentence": "학교에 가다 살짝 넘어져\n무릎에 귀여운 밴드를 붙였어요."
+      },
+      {
+        "id": 144,
+        "word": "앞치마",
+        "emoji": "🧑‍🍳",
+        "image": "./images/144.png",
+        "sentence": "집에 와서 요리할 때는 옷이\n안 젖게 앞치마를 예쁘게 매요."
+      },
+      {
+        "id": 145,
+        "word": "옆집",
+        "emoji": "🏠",
+        "image": "./images/145.png",
+        "sentence": "현관 앞에서 반가운 옆집 친구\n사슴과 양을 마주쳤어요."
+      },
+      {
+        "id": 146,
+        "word": "빗방울",
+        "emoji": "💧",
+        "image": "./images/146.png",
+        "sentence": "오후가 되니 창문에 투명한\n빗방울이 똑똑 떨어지기 시작해요."
+      },
+      {
+        "id": 147,
+        "word": "햇살",
+        "emoji": "🌞",
+        "image": "./images/147.png",
+        "sentence": "비 온 뒤 따뜻한 햇살이\n방 안으로 포근하게 비추어요."
+      },
+      {
+        "id": 148,
+        "word": "옛날",
+        "emoji": "📜",
+        "image": "./images/148.png",
+        "sentence": "할머니께서 요한이와 다람쥐에게\n재미있는 옛날 이야기를 들려주셔요."
+      },
+      {
+        "id": 149,
+        "word": "첫날",
+        "emoji": "📅",
+        "image": "./images/149.png",
+        "sentence": "새 학년 첫날이라 설레고\n마음이 콩닥콩닥 두근거려요."
+      },
+      {
+        "id": 150,
+        "word": "끝나다",
+        "emoji": "🏁",
+        "image": "./images/150.png",
+        "sentence": "즐거운 하루 일과가 끝나다\n보니 어느새 집으로 갈 시간이에요."
+      }
+    ]
+  },
+  {
+    "set": 16,
+    "title": "16세트 · 소리를 흉내 내는 말 (의성어)",
+    "items": [
+      {
+        "id": 151,
+        "word": "야옹",
+        "emoji": "🐱",
+        "image": "./images/151.png",
+        "sentence": "아침에 깬 아기 고양이가\n요한이를 보며 야옹 인사해요."
+      },
+      {
+        "id": 152,
+        "word": "멍멍",
+        "emoji": "🐶",
+        "image": "./images/152.png",
+        "sentence": "강아지도 반갑다는 듯\n꼬리를 흔들며 멍멍 짖어요."
+      },
+      {
+        "id": 153,
+        "word": "짹짹",
+        "emoji": "🐦",
+        "image": "./images/153.png",
+        "sentence": "창밖 나뭇가지에서 파랑새가\n아름답게 짹짹 노래해요."
+      },
+      {
+        "id": 154,
+        "word": "개굴개굴",
+        "emoji": "🐸",
+        "image": "./images/154.png",
+        "sentence": "갑자기 비가 내리자 연못가에서\n개구리가 개굴개굴 울어요."
+      },
+      {
+        "id": 155,
+        "word": "보글보글",
+        "emoji": "🍲",
+        "image": "./images/155.png",
+        "sentence": "부엌 냄비에서는 엄마가 끓이는\n찌개가 보글보글 끓어요."
+      },
+      {
+        "id": 156,
+        "word": "똑똑",
+        "emoji": "🚪",
+        "image": "./images/156.png",
+        "sentence": "아빠가 요한이 방에 들어갈 때\n문을 똑똑 두드리며 노크해요."
+      },
+      {
+        "id": 157,
+        "word": "찰칵",
+        "emoji": "📸",
+        "image": "./images/157.png",
+        "sentence": "다 함께 모여 웃는 모습을\n카메라로 찰칵 찍어 보아요."
+      },
+      {
+        "id": 158,
+        "word": "철썩철썩",
+        "emoji": "🌊",
+        "image": "./images/158.png",
+        "sentence": "바닷가 그림 속에서는 파도가\n철썩철썩 시원하게 밀려와요."
+      },
+      {
+        "id": 159,
+        "word": "칙칙폭폭",
+        "emoji": "🚂",
+        "image": "./images/159.png",
+        "sentence": "거실 매트 위 장난감 기차가\n칙칙폭폭 힘차게 달려요."
+      },
+      {
+        "id": 160,
+        "word": "우르르쾅쾅",
+        "emoji": "⛈️",
+        "image": "./images/160.png",
+        "sentence": "어두운 구름 속에서 천둥이\n우르르쾅쾅 울려도 무섭지 않아요."
+      }
+    ]
+  },
+  {
+    "set": 17,
+    "title": "17세트 · 움직임을 흉내 내는 말 (의태어 1)",
+    "items": [
+      {
+        "id": 161,
+        "word": "엉금엉금",
+        "emoji": "🐢",
+        "image": "./images/161.png",
+        "sentence": "숲속 운동회에서 거북이가\n엉금엉금 힘차게 걸어가요."
+      },
+      {
+        "id": 162,
+        "word": "깡충깡충",
+        "emoji": "🐰",
+        "image": "./images/162.png",
+        "sentence": "토끼는 풀밭 트랙 위를\n깡충깡충 신나게 뛰어다녀요."
+      },
+      {
+        "id": 163,
+        "word": "뒤뚱뒤뚱",
+        "emoji": "🐧",
+        "image": "./images/163.png",
+        "sentence": "펭귄도 친구들과 함께\n뒤뚱뒤뚱 재미있게 걸어요."
+      },
+      {
+        "id": 164,
+        "word": "어슬렁어슬렁",
+        "emoji": "🐻",
+        "image": "./images/164.png",
+        "sentence": "커다란 곰은 숲속 나무 사이를\n어슬렁어슬렁 여유롭게 산책해요."
+      },
+      {
+        "id": 165,
+        "word": "폴짝폴짝",
+        "emoji": "🦘",
+        "image": "./images/165.png",
+        "sentence": "개구리는 연잎 사이를\n폴짝폴짝 멋지게 뛰어넘어요."
+      },
+      {
+        "id": 166,
+        "word": "살랑살랑",
+        "emoji": "🌬️",
+        "image": "./images/166.png",
+        "sentence": "시원한 바람이 나뭇잎을\n살랑살랑 부드럽게 흔들어요."
+      },
+      {
+        "id": 167,
+        "word": "반짝반짝",
+        "emoji": "✨",
+        "image": "./images/167.png",
+        "sentence": "밤이 되자 하늘의 별들이\n반짝반짝 예쁘게 빛나요."
+      },
+      {
+        "id": 168,
+        "word": "알록달록",
+        "emoji": "🎨",
+        "image": "./images/168.png",
+        "sentence": "가을 산이 단풍으로\n알록달록 곱게 물들었어요."
+      },
+      {
+        "id": 169,
+        "word": "두근두근",
+        "emoji": "💓",
+        "image": "./images/169.png",
+        "sentence": "무대 위 장기자랑 순서를 기다리니\n마음이 두근두근 떨려요."
+      },
+      {
+        "id": 170,
+        "word": "방긋방긋",
+        "emoji": "😊",
+        "image": "./images/170.png",
+        "sentence": "응원해 주는 엄마를 보며\n요한이가 방긋방긋 웃어요."
+      }
+    ]
+  },
+  {
+    "set": 18,
+    "title": "18세트 · 모양과 느낌을 흉내 내는 말 (의태어 2)",
+    "items": [
+      {
+        "id": 171,
+        "word": "데굴데굴",
+        "emoji": "⚽",
+        "image": "./images/171.png",
+        "sentence": "요한이가 찬 공이 언덕 아래로\n데굴데굴 재미있게 굴러가요."
+      },
+      {
+        "id": 172,
+        "word": "빙글빙글",
+        "emoji": "🎡",
+        "image": "./images/172.png",
+        "sentence": "토끼가 만든 바람개비가 바람에\n빙글빙글 신나게 돌아요."
+      },
+      {
+        "id": 173,
+        "word": "흔들흔들",
+        "emoji": "🌿",
+        "image": "./images/173.png",
+        "sentence": "개울가 버드나무 가지가 바람에\n흔들흔들 춤을 추어요."
+      },
+      {
+        "id": 174,
+        "word": "반질반질",
+        "emoji": "🍎",
+        "image": "./images/174.png",
+        "sentence": "엄마가 깨끗이 닦은 빨간 사과가\n반질반질 빛이 나요."
+      },
+      {
+        "id": 175,
+        "word": "오물조물",
+        "emoji": "🍙",
+        "image": "./images/175.png",
+        "sentence": "요한이와 곰이 작은 손으로\n주먹밥을 오물조물 빚어요."
+      },
+      {
+        "id": 176,
+        "word": "보송보송",
+        "emoji": "☁️",
+        "image": "./images/176.png",
+        "sentence": "햇볕에 잘 마른 수건이\n만지면 보송보송 기분 좋아요."
+      },
+      {
+        "id": 177,
+        "word": "촉촉하다",
+        "emoji": "💧",
+        "image": "./images/177.png",
+        "sentence": "간밤에 비가 살짝 내려서\n숲속 흙이 촉촉하다 느껴요."
+      },
+      {
+        "id": 178,
+        "word": "울퉁불퉁",
+        "emoji": "🪨",
+        "image": "./images/178.png",
+        "sentence": "산길이 조금 울퉁불퉁해서\n고슴도치와 조심조심 걸어요."
+      },
+      {
+        "id": 179,
+        "word": "말랑말랑",
+        "emoji": "🍮",
+        "image": "./images/179.png",
+        "sentence": "휴식 시간에 먹는 갓 찐 떡이\n만져 보니 말랑말랑해요."
+      },
+      {
+        "id": 180,
+        "word": "꼬불꼬불",
+        "emoji": "〰️",
+        "image": "./images/180.png",
+        "sentence": "산 정상으로 올라가는 오솔길이\n꼬불꼬불 재미있게 이어져요."
+      }
+    ]
+  },
+  {
+    "set": 19,
+    "title": "19세트 · 행동을 꾸며주는 말 1",
+    "items": [
+      {
+        "id": 181,
+        "word": "천천히",
+        "emoji": "🐌",
+        "image": "./images/181.png",
+        "sentence": "아침 밥은 입안에서 꼭꼭 씹어\n천천히 맛있게 먹어요."
+      },
+      {
+        "id": 182,
+        "word": "빨리",
+        "emoji": "🏃",
+        "image": "./images/182.png",
+        "sentence": "준비를 마친 요한이가 신발을 신고\n빨리 밖으로 나가요."
+      },
+      {
+        "id": 183,
+        "word": "조심히",
+        "emoji": "🤫",
+        "image": "./images/183.png",
+        "sentence": "아빠가 아끼시는 유리 컵은\n두 손으로 조심히 들어요."
+      },
+      {
+        "id": 184,
+        "word": "살짝",
+        "emoji": "🤏",
+        "image": "./images/184.png",
+        "sentence": "낮잠 자는 고양이가 깨지 않게\n방문을 살짝 닫아 주어요."
+      },
+      {
+        "id": 185,
+        "word": "활짝",
+        "emoji": "🌻",
+        "image": "./images/185.png",
+        "sentence": "아침 햇살을 받은 마당 꽃이\n꽃봉오리를 활짝 피웠어요."
+      },
+      {
+        "id": 186,
+        "word": "가지런히",
+        "emoji": "👟",
+        "image": "./images/186.png",
+        "sentence": "외출하고 돌아온 뒤에는 신발을\n현관에 가지런히 정리해요."
+      },
+      {
+        "id": 187,
+        "word": "튼튼히",
+        "emoji": "💪",
+        "image": "./images/187.png",
+        "sentence": "곰과 함께 쌓는 나무 블록 다리를\n흔들리지 않게 튼튼히 만들어요."
+      },
+      {
+        "id": 188,
+        "word": "씩씩하게",
+        "emoji": "🙋",
+        "image": "./images/188.png",
+        "sentence": "길에서 마주친 어른과 친구에게\n씩씩하게 큰 소리로 인사해요."
+      },
+      {
+        "id": 189,
+        "word": "반드시",
+        "emoji": "📌",
+        "image": "./images/189.png",
+        "sentence": "친구들과 함께 정한 놀이 약속은\n반드시 꼭 지켜야 해요."
+      },
+      {
+        "id": 190,
+        "word": "항상",
+        "emoji": "⏰",
+        "image": "./images/190.png",
+        "sentence": "간식을 먹기 전에는 비누로\n항상 손을 깨끗이 씻어요."
+      }
+    ]
+  },
+  {
+    "set": 20,
+    "title": "20세트 · 행동을 꾸며주는 말 2",
+    "items": [
+      {
+        "id": 191,
+        "word": "함께",
+        "emoji": "🤝",
+        "image": "./images/191.png",
+        "sentence": "다람쥐, 토끼와 함께\n멋진 블록 성을 쌓으며 놀아요."
+      },
+      {
+        "id": 192,
+        "word": "혼자서",
+        "emoji": "🧒",
+        "image": "./images/192.png",
+        "sentence": "이제는 씩씩하게 혼자서도\n외투와 옷을 잘 입어요."
+      },
+      {
+        "id": 193,
+        "word": "스스로",
+        "emoji": "🌟",
+        "image": "./images/193.png",
+        "sentence": "조금 어려운 퍼즐 맞추기도\n스스로 해 보려고 노력해요."
+      },
+      {
+        "id": 194,
+        "word": "갑자기",
+        "emoji": "😲",
+        "image": "./images/194.png",
+        "sentence": "놀고 있는데 맑던 하늘에서\n갑자기 소나기가 쏟아져요."
+      },
+      {
+        "id": 195,
+        "word": "드디어",
+        "emoji": "🎉",
+        "image": "./images/195.png",
+        "sentence": "손꼽아 기다리던 즐거운 소풍날이\n드디어 찾아왔어요."
+      },
+      {
+        "id": 196,
+        "word": "아직",
+        "emoji": "⏳",
+        "image": "./images/196.png",
+        "sentence": "재미있는 그림 숙제가 아직\n조금 남아 있어 마저 그려요."
+      },
+      {
+        "id": 197,
+        "word": "벌써",
+        "emoji": "🕰️",
+        "image": "./images/197.png",
+        "sentence": "친구들과 신나게 놀다 보니\n시간이 흘러 벌써 저녁이에요."
+      },
+      {
+        "id": 198,
+        "word": "자주",
+        "emoji": "🔁",
+        "image": "./images/198.png",
+        "sentence": "우리는 주말마다 푸른 공원에\n자주 놀러 가기로 해요."
+      },
+      {
+        "id": 199,
+        "word": "가끔",
+        "emoji": "🌙",
+        "image": "./images/199.png",
+        "sentence": "가끔은 시골 할머니 댁에서\n별을 보며 자고 와요."
+      },
+      {
+        "id": 200,
+        "word": "영원히",
+        "emoji": "♾️",
+        "image": "./images/200.png",
+        "sentence": "요한이와 동물 친구들의 우정이\n영원히 변치 않기를 바라요."
+      }
+    ]
+  },
+  {
+    "set": 21,
+    "title": "21세트 · 약속과 규칙",
+    "items": [
+      {
+        "id": 201,
+        "word": "약속",
+        "emoji": "🤙",
+        "image": "./images/201.png",
+        "sentence": "요한이와 강아지가 공원에 가기로\n굳게 약속을 했어요."
+      },
+      {
+        "id": 202,
+        "word": "규칙",
+        "emoji": "📋",
+        "image": "./images/202.png",
+        "sentence": "놀이터에 도착해 친구들과\n함께 지킬 규칙을 정해요."
+      },
+      {
+        "id": 203,
+        "word": "차례",
+        "emoji": "🔢",
+        "image": "./images/203.png",
+        "sentence": "미끄럼틀 앞에서 한 줄로 서서\n자기 차례를 기다려요."
+      },
+      {
+        "id": 204,
+        "word": "질서",
+        "emoji": "🚶‍♂️",
+        "image": "./images/204.png",
+        "sentence": "집으로 가는 버스를 탈 때도\n질서를 잘 지켜서 타요."
+      },
+      {
+        "id": 205,
+        "word": "배려",
+        "emoji": "💝",
+        "image": "./images/205.png",
+        "sentence": "작은 병아리를 먼저 태워 주는\n따뜻한 배려를 보여요."
+      },
+      {
+        "id": 206,
+        "word": "양보",
+        "emoji": "🤝",
+        "image": "./images/206.png",
+        "sentence": "곰이 다리가 아픈 사슴 할머니께\n자리를 기쁘게 양보해요."
+      },
+      {
+        "id": 207,
+        "word": "예절",
+        "emoji": "🙇",
+        "image": "./images/207.png",
+        "sentence": "버스에서 내리며 기사 아저씨께\n바른 예절로 인사해요."
+      },
+      {
+        "id": 208,
+        "word": "거짓말",
+        "emoji": "🤥",
+        "image": "./images/208.png",
+        "sentence": "고양이가 실수로 꽃병을 깼지만\n거짓말하지 않고 말해요."
+      },
+      {
+        "id": 209,
+        "word": "정직",
+        "emoji": "✨",
+        "image": "./images/209.png",
+        "sentence": "솔직하게 말한 고양이의\n정직한 마음을 칭찬해 주어요."
+      },
+      {
+        "id": 210,
+        "word": "책임",
+        "emoji": "🛡️",
+        "image": "./images/210.png",
+        "sentence": "요한이와 고양이는 흩어진 꽃잎을\n끝까지 책임지고 치워요."
+      }
+    ]
+  },
+  {
+    "set": 22,
+    "title": "22세트 · 시간과 계절",
+    "items": [
+      {
+        "id": 211,
+        "word": "계절",
+        "emoji": "🍂",
+        "image": "./images/211.png",
+        "sentence": "봄, 여름, 가을, 겨울 네 계절마다\n숲속 풍경이 바뀌어요."
+      },
+      {
+        "id": 212,
+        "word": "어제",
+        "emoji": "⬅️",
+        "image": "./images/212.png",
+        "sentence": "어제는 아빠, 엄마와 함께\n푸른 공원에 다녀왔어요."
+      },
+      {
+        "id": 213,
+        "word": "오늘",
+        "emoji": "📅",
+        "image": "./images/213.png",
+        "sentence": "오늘은 창밖 날씨가\n유난히 맑고 따뜻해요."
+      },
+      {
+        "id": 214,
+        "word": "내일",
+        "emoji": "➡️",
+        "image": "./images/214.png",
+        "sentence": "내일은 친구들과 숲속으로\n소풍을 떠나는 날이에요."
+      },
+      {
+        "id": 215,
+        "word": "주말",
+        "emoji": "🏡",
+        "image": "./images/215.png",
+        "sentence": "즐거운 주말에는 아빠와 함께\n시원하게 자전거를 타요."
+      },
+      {
+        "id": 216,
+        "word": "새벽",
+        "emoji": "🌄",
+        "image": "./images/216.png",
+        "sentence": "소풍날 새벽에 일찍 일어나\n설레는 마음으로 창을 열어요."
+      },
+      {
+        "id": 217,
+        "word": "정오",
+        "emoji": "☀️",
+        "image": "./images/217.png",
+        "sentence": "해가 하늘 꼭대기에 뜬 정오에\n돗자리를 펴고 쉬어요."
+      },
+      {
+        "id": 218,
+        "word": "저녁",
+        "emoji": "🌇",
+        "image": "./images/218.png",
+        "sentence": "저녁이 되니 하늘이\n붉은 노을로 예쁘게 물들어요."
+      },
+      {
+        "id": 219,
+        "word": "순간",
+        "emoji": "⚡",
+        "image": "./images/219.png",
+        "sentence": "밤하늘에 별똥별이 떨어지는\n순간에 소원을 빌었어요."
+      },
+      {
+        "id": 220,
+        "word": "오랜만",
+        "emoji": "👋",
+        "image": "./images/220.png",
+        "sentence": "다음 날 오랜만에 놀러 온\n사촌 동생을 반갑게 맞아요."
+      }
+    ]
+  },
+  {
+    "set": 23,
+    "title": "23세트 · 학교와 배움",
+    "items": [
+      {
+        "id": 221,
+        "word": "입학",
+        "emoji": "🎒",
+        "image": "./images/221.png",
+        "sentence": "요한이와 토끼가 설레는 마음으로\n멋진 학교에 입학했어요."
+      },
+      {
+        "id": 222,
+        "word": "수업",
+        "emoji": "🧑‍🏫",
+        "image": "./images/222.png",
+        "sentence": "교실에서 사슴 선생님과\n재미있는 음악 수업을 해요."
+      },
+      {
+        "id": 223,
+        "word": "발표",
+        "emoji": "🙋‍♂️",
+        "image": "./images/223.png",
+        "sentence": "요한이가 친구들 앞에서\n큰 소리로 씩씩하게 발표해요."
+      },
+      {
+        "id": 224,
+        "word": "칭찬",
+        "emoji": "👏",
+        "image": "./images/224.png",
+        "sentence": "잘했다고 사슴 선생님께\n따뜻한 칭찬을 받았어요."
+      },
+      {
+        "id": 225,
+        "word": "숙제",
+        "emoji": "📝",
+        "image": "./images/225.png",
+        "sentence": "집에 돌아와 오늘 배운\n그림 숙제를 먼저 끝냈어요."
+      },
+      {
+        "id": 226,
+        "word": "준비물",
+        "emoji": "🖍️",
+        "image": "./images/226.png",
+        "sentence": "내일 미술 시간에 쓸 준비물을\n가방에 차곡차곡 챙겨요."
+      },
+      {
+        "id": 227,
+        "word": "공책",
+        "emoji": "📓",
+        "image": "./images/227.png",
+        "sentence": "줄이 그어진 깨끗한 공책에\n예쁜 글씨를 반듯하게 써요."
+      },
+      {
+        "id": 228,
+        "word": "알림장",
+        "emoji": "📒",
+        "image": "./images/228.png",
+        "sentence": "내일 학교에 가져갈 물건을\n알림장에 빠짐없이 적어요."
+      },
+      {
+        "id": 229,
+        "word": "복습",
+        "emoji": "🔄",
+        "image": "./images/229.png",
+        "sentence": "오늘 배운 동물 이름을\n집에서 다시 복습해 보아요."
+      },
+      {
+        "id": 230,
+        "word": "실수",
+        "emoji": "😅",
+        "image": "./images/230.png",
+        "sentence": "글씨를 조금 틀려 실수해도\n괜찮으니 다시 써 보아요."
+      }
+    ]
+  },
+  {
+    "set": 24,
+    "title": "24세트 · 마음과 생각",
+    "items": [
+      {
+        "id": 231,
+        "word": "용기",
+        "emoji": "🦁",
+        "image": "./images/231.png",
+        "sentence": "깜깜한 숲길 앞에서도\n용기를 내어 한 걸음 내디뎌요."
+      },
+      {
+        "id": 232,
+        "word": "희망",
+        "emoji": "🌟",
+        "image": "./images/232.png",
+        "sentence": "반짝이는 별을 바라보며\n밝은 내일의 희망을 품어요."
+      },
+      {
+        "id": 233,
+        "word": "비밀",
+        "emoji": "🤫",
+        "image": "./images/233.png",
+        "sentence": "다람쥐가 요한이 귓가에\n작은 비밀 이야기를 속삭여요."
+      },
+      {
+        "id": 234,
+        "word": "상상",
+        "emoji": "💭",
+        "image": "./images/234.png",
+        "sentence": "하얀 구름 위를 날아다니는\n즐거운 상상을 펼쳐 보아요."
+      },
+      {
+        "id": 235,
+        "word": "기억",
+        "emoji": "🧠",
+        "image": "./images/235.png",
+        "sentence": "지난여름 바닷가에서 놀았던\n행복한 기억이 떠올라요."
+      },
+      {
+        "id": 236,
+        "word": "걱정",
+        "emoji": "😟",
+        "image": "./images/236.png",
+        "sentence": "소풍날 비가 올까 봐 걱정했는데\n아침에 밝은 해가 떴어요."
+      },
+      {
+        "id": 237,
+        "word": "믿음",
+        "emoji": "🤲",
+        "image": "./images/237.png",
+        "sentence": "서로를 아끼고 믿어 주는\n따뜻한 믿음이 힘이 되어요."
+      },
+      {
+        "id": 238,
+        "word": "소원",
+        "emoji": "🌠",
+        "image": "./images/238.png",
+        "sentence": "생일 케이크 촛불을 끄며\n모두의 건강을 비는 소원을 빌어요."
+      },
+      {
+        "id": 239,
+        "word": "자신감",
+        "emoji": "💪",
+        "image": "./images/239.png",
+        "sentence": "매일 열심히 연습하니까\n마음속에 자신감이 가득 생겨요."
+      },
+      {
+        "id": 240,
+        "word": "감사",
+        "emoji": "🙏",
+        "image": "./images/240.png",
+        "sentence": "언제나 곁에서 도와준 가족과\n친구들에게 감사해요."
+      }
+    ]
+  },
+  {
+    "set": 25,
+    "title": "25세트 · 가족과 이웃",
+    "items": [
+      {
+        "id": 241,
+        "word": "이웃",
+        "emoji": "🏘️",
+        "image": "./images/241.png",
+        "sentence": "아침마다 엘리베이터에서 만난\n이웃과 반갑게 인사해요."
+      },
+      {
+        "id": 242,
+        "word": "친척",
+        "emoji": "👨‍👩‍👧‍👦",
+        "image": "./images/242.png",
+        "sentence": "명절이 되자 멀리 살던 친척들이\n우리 집에 모두 모였어요."
+      },
+      {
+        "id": 243,
+        "word": "형제",
+        "emoji": "👦",
+        "image": "./images/243.png",
+        "sentence": "곰과 다람쥐가 친한 형제처럼\n서로 도와가며 신나게 놀아요."
+      },
+      {
+        "id": 244,
+        "word": "어른",
+        "emoji": "🧑",
+        "image": "./images/244.png",
+        "sentence": "마을 어른 말씀을 잘 듣고\n어디서나 바르게 행동해요."
+      },
+      {
+        "id": 245,
+        "word": "어린이",
+        "emoji": "🧒",
+        "image": "./images/245.png",
+        "sentence": "씩씩하고 건강하게 자라는\n멋진 어린이가 될 거예요."
+      },
+      {
+        "id": 246,
+        "word": "축하",
+        "emoji": "🎉",
+        "image": "./images/246.png",
+        "sentence": "오늘은 토끼의 생일이라\n모두 모여 진심으로 축하해요."
+      },
+      {
+        "id": 247,
+        "word": "초대",
+        "emoji": "💌",
+        "image": "./images/247.png",
+        "sentence": "토끼가 예쁜 편지를 써서\n친한 친구들을 집에 초대했어요."
+      },
+      {
+        "id": 248,
+        "word": "응원",
+        "emoji": "📣",
+        "image": "./images/248.png",
+        "sentence": "달리기 경주를 하는 친구를\n목청껏 힘차게 응원했어요."
+      },
+      {
+        "id": 249,
+        "word": "협동",
+        "emoji": "🧩",
+        "image": "./images/249.png",
+        "sentence": "무거운 통나무를 친구들과\n협동해서 함께 옮겼어요."
+      },
+      {
+        "id": 250,
+        "word": "우정",
+        "emoji": "💞",
+        "image": "./images/250.png",
+        "sentence": "서로 양보하고 아껴 주며\n따뜻한 우정을 오래오래 쌓아요."
+      }
+    ]
+  },
+  {
+    "set": 26,
+    "title": "26세트 · 생각과 표현",
+    "items": [
+      {
+        "id": 251,
+        "word": "생각",
+        "emoji": "💭",
+        "image": "./images/251.png",
+        "sentence": "요한이가 친구들 앞에서\n자신의 생각을 또박또박 말해요."
+      },
+      {
+        "id": 252,
+        "word": "이유",
+        "emoji": "❓",
+        "image": "./images/252.png",
+        "sentence": "왜 그런 마음이 들었는지\n차근차근 이유를 설명해요."
+      },
+      {
+        "id": 253,
+        "word": "방법",
+        "emoji": "🗺️",
+        "image": "./images/253.png",
+        "sentence": "어려운 수수께끼를 풀 수 있는\n좋은 방법을 함께 찾았어요."
+      },
+      {
+        "id": 254,
+        "word": "느낌",
+        "emoji": "💓",
+        "image": "./images/254.png",
+        "sentence": "그림책을 읽고 든 따뜻한 느낌을\n도화지에 그림으로 그려요."
+      },
+      {
+        "id": 255,
+        "word": "설명",
+        "emoji": "🗣️",
+        "image": "./images/255.png",
+        "sentence": "새로운 보드게임 규칙을\n병아리에게 친절히 설명해요."
+      },
+      {
+        "id": 256,
+        "word": "질문",
+        "emoji": "🙋",
+        "image": "./images/256.png",
+        "sentence": "궁금한 점이 생기면\n손을 번쩍 들고 질문해요."
+      },
+      {
+        "id": 257,
+        "word": "대답",
+        "emoji": "💬",
+        "image": "./images/257.png",
+        "sentence": "사슴 선생님의 물음에\n요한이가 큰 소리로 대답해요."
+      },
+      {
+        "id": 258,
+        "word": "비교",
+        "emoji": "⚖️",
+        "image": "./images/258.png",
+        "sentence": "두 개의 솔방울 크기를\n나란히 놓고 비교해 보아요."
+      },
+      {
+        "id": 259,
+        "word": "관찰",
+        "emoji": "🔎",
+        "image": "./images/259.png",
+        "sentence": "작은 화분의 새싹이 자라는 모습을\n돋보기로 매일 관찰해요."
+      },
+      {
+        "id": 260,
+        "word": "발견",
+        "emoji": "💡",
+        "image": "./images/260.png",
+        "sentence": "초록 풀숲에서 동그란 무당벌레를\n드디어 발견했어요."
+      }
+    ]
+  },
+  {
+    "set": 27,
+    "title": "27세트 · 자연과 환경",
+    "items": [
+      {
+        "id": 261,
+        "word": "환경",
+        "emoji": "🌍",
+        "image": "./images/261.png",
+        "sentence": "쓰레기를 줍고 줄여서\n깨끗한 환경을 함께 지켜요."
+      },
+      {
+        "id": 262,
+        "word": "재활용",
+        "emoji": "♻️",
+        "image": "./images/262.png",
+        "sentence": "다 쓴 플라스틱 병은\n깨끗이 씻어 재활용해요."
+      },
+      {
+        "id": 263,
+        "word": "절약",
+        "emoji": "💧",
+        "image": "./images/263.png",
+        "sentence": "양치할 때는 수도꼭지를 잠가\n소중한 물을 절약해요."
+      },
+      {
+        "id": 264,
+        "word": "자원",
+        "emoji": "⚡",
+        "image": "./images/264.png",
+        "sentence": "아무도 없는 방의 불을 꺼서\n전기 자원을 아껴 써요."
+      },
+      {
+        "id": 265,
+        "word": "계곡",
+        "emoji": "🏞️",
+        "image": "./images/265.png",
+        "sentence": "더운 여름날 시원하고 맑은\n산속 계곡에 놀러 갔어요."
+      },
+      {
+        "id": 266,
+        "word": "동굴",
+        "emoji": "🦇",
+        "image": "./images/266.png",
+        "sentence": "산속에 숨어 있는 신비로운\n동굴 안을 조심히 탐험해요."
+      },
+      {
+        "id": 267,
+        "word": "사막",
+        "emoji": "🏜️",
+        "image": "./images/267.png",
+        "sentence": "모래 언덕이 넓게 펼쳐진\n따뜻한 사막 그림을 보아요."
+      },
+      {
+        "id": 268,
+        "word": "섬",
+        "emoji": "🏝️",
+        "image": "./images/268.png",
+        "sentence": "파란 바다로 둘러싸인\n예쁜 작은 섬을 구경해요."
+      },
+      {
+        "id": 269,
+        "word": "태풍",
+        "emoji": "🌀",
+        "image": "./images/269.png",
+        "sentence": "거센 비바람을 몰고 오는\n태풍이 지나갈 때까지 기다려요."
+      },
+      {
+        "id": 270,
+        "word": "안개",
+        "emoji": "🌫️",
+        "image": "./images/270.png",
+        "sentence": "이른 아침 숲속에 하얀 안개가\n몽실몽실 피어올라요."
+      }
+    ]
+  },
+  {
+    "set": 28,
+    "title": "28세트 · 몸과 건강",
+    "items": [
+      {
+        "id": 271,
+        "word": "건강",
+        "emoji": "💪",
+        "image": "./images/271.png",
+        "sentence": "골고루 밥을 맛있게 먹고\n튼튼한 건강을 지켜요."
+      },
+      {
+        "id": 272,
+        "word": "운동",
+        "emoji": "🤸",
+        "image": "./images/272.png",
+        "sentence": "매일 아침 마당에서 가볍게\n체조하며 운동을 해요."
+      },
+      {
+        "id": 273,
+        "word": "휴식",
+        "emoji": "🛋️",
+        "image": "./images/273.png",
+        "sentence": "신나게 뛰어놀고 난 뒤에는\n소파에서 편히 휴식해요."
+      },
+      {
+        "id": 274,
+        "word": "영양",
+        "emoji": "🥦",
+        "image": "./images/274.png",
+        "sentence": "신선한 채소와 과일에는\n몸에 좋은 영양이 가득해요."
+      },
+      {
+        "id": 275,
+        "word": "소화",
+        "emoji": "🥣",
+        "image": "./images/275.png",
+        "sentence": "음식을 천천히 꼭꼭 씹어야\n뱃속에서 소화가 잘돼요."
+      },
+      {
+        "id": 276,
+        "word": "체온",
+        "emoji": "🌡️",
+        "image": "./images/276.png",
+        "sentence": "몸이 조금 따뜻한 것 같아\n체온계로 체온을 재 보아요."
+      },
+      {
+        "id": 277,
+        "word": "감기",
+        "emoji": "🤧",
+        "image": "./images/277.png",
+        "sentence": "추운 날 감기에 걸리지 않게\n따뜻한 외투를 꼭 입어요."
+      },
+      {
+        "id": 278,
+        "word": "치료",
+        "emoji": "🩹",
+        "image": "./images/278.png",
+        "sentence": "넘어져 다친 무릎 상처를\n병원에서 깨끗이 치료해요."
+      },
+      {
+        "id": 279,
+        "word": "호흡",
+        "emoji": "😮‍💨",
+        "image": "./images/279.png",
+        "sentence": "맑은 숲속 공기를 마시며\n코로 깊게 호흡을 해요."
+      },
+      {
+        "id": 280,
+        "word": "자세",
+        "emoji": "🪑",
+        "image": "./images/280.png",
+        "sentence": "책을 읽을 때는 허리를 곧게 펴고\n바른 자세로 앉아요."
+      }
+    ]
+  },
+  {
+    "set": 29,
+    "title": "29세트 · 문화와 놀이",
+    "items": [
+      {
+        "id": 281,
+        "word": "전통",
+        "emoji": "🎎",
+        "image": "./images/281.png",
+        "sentence": "곱게 한복을 차려입고\n재미있는 전통 놀이를 해요."
+      },
+      {
+        "id": 282,
+        "word": "명절",
+        "emoji": "🌕",
+        "image": "./images/282.png",
+        "sentence": "즐거운 추석 명절을 맞아\n온 가족이 모여 송편을 빚어요."
+      },
+      {
+        "id": 283,
+        "word": "박물관",
+        "emoji": "🏛️",
+        "image": "./images/283.png",
+        "sentence": "주말에 박물관에 가서\n옛날 사람들이 쓰던 물건을 봐요."
+      },
+      {
+        "id": 284,
+        "word": "미술관",
+        "emoji": "🖼️",
+        "image": "./images/284.png",
+        "sentence": "조용한 미술관에 걸린\n알록달록 멋진 그림을 구경해요."
+      },
+      {
+        "id": 285,
+        "word": "공연",
+        "emoji": "🎭",
+        "image": "./images/285.png",
+        "sentence": "무대 위 인형극 공연을 보고\n다 함께 큰 박수를 보내요."
+      },
+      {
+        "id": 286,
+        "word": "악기",
+        "emoji": "🎹",
+        "image": "./images/286.png",
+        "sentence": "실로폰과 작은북 등\n신나는 악기를 함께 연주해요."
+      },
+      {
+        "id": 287,
+        "word": "멜로디",
+        "emoji": "🎶",
+        "image": "./images/287.png",
+        "sentence": "아름다운 피아노 멜로디에 맞춰\n흥얼흥얼 노래를 불러요."
+      },
+      {
+        "id": 288,
+        "word": "동화",
+        "emoji": "📚",
+        "image": "./images/288.png",
+        "sentence": "잠들기 전에 이불 속에서\n따뜻한 옛날 동화를 읽어요."
+      },
+      {
+        "id": 289,
+        "word": "연극",
+        "emoji": "🎬",
+        "image": "./images/289.png",
+        "sentence": "친구들과 역할을 나누어\n무대에서 짧은 연극을 해요."
+      },
+      {
+        "id": 290,
+        "word": "축제",
+        "emoji": "🎪",
+        "image": "./images/290.png",
+        "sentence": "동네 공원에서 열린 신나는\n가을 축제에 모두 모였어요."
+      }
+    ]
+  },
+  {
+    "set": 30,
+    "title": "30세트 · 미래와 꿈",
+    "items": [
+      {
+        "id": 291,
+        "word": "미래",
+        "emoji": "🚀",
+        "image": "./images/291.png",
+        "sentence": "커서 어떤 멋진 일을 할지\n반짝이는 미래를 상상해요."
+      },
+      {
+        "id": 292,
+        "word": "목표",
+        "emoji": "🎯",
+        "image": "./images/292.png",
+        "sentence": "오늘 스스로 해낼 작은 일을 정해\n멋진 목표를 세워요."
+      },
+      {
+        "id": 293,
+        "word": "노력",
+        "emoji": "💦",
+        "image": "./images/293.png",
+        "sentence": "처음엔 조금 서툴러도\n포기하지 않고 꾸준히 노력해요."
+      },
+      {
+        "id": 294,
+        "word": "도전",
+        "emoji": "🧗",
+        "image": "./images/294.png",
+        "sentence": "새로운 그림 그리기에\n씩씩한 마음으로 도전해요."
+      },
+      {
+        "id": 295,
+        "word": "성공",
+        "emoji": "🏆",
+        "image": "./images/295.png",
+        "sentence": "열심히 연습한 끝에\n드디어 멋지게 성공했어요."
+      },
+      {
+        "id": 296,
+        "word": "경험",
+        "emoji": "🧭",
+        "image": "./images/296.png",
+        "sentence": "친구들과 숲과 바다를 여행하며\n소중한 경험을 쌓았어요."
+      },
+      {
+        "id": 297,
+        "word": "계획",
+        "emoji": "🗓️",
+        "image": "./images/297.png",
+        "sentence": "방학 동안 가족과 함께 지킬\n즐거운 계획을 세웠어요."
+      },
+      {
+        "id": 298,
+        "word": "준비",
+        "emoji": "🎒",
+        "image": "./images/298.png",
+        "sentence": "내일 떠날 가족 여행을 위해\n가방에 물건을 미리 준비해요."
+      },
+      {
+        "id": 299,
+        "word": "자랑",
+        "emoji": "🌟",
+        "image": "./images/299.png",
+        "sentence": "스스로 끝까지 완성한 그림책을\n가족과 친구들에게 자랑해요."
+      },
+      {
+        "id": 300,
+        "word": "행복",
+        "emoji": "😊",
+        "image": "./images/300.png",
+        "sentence": "사랑하는 가족, 동물 친구들과\n함께 있어 정말 행복해요."
+      }
+    ]
+  }
 ]
