@@ -286,7 +286,7 @@
 
         <label class="flex items-center justify-between cursor-pointer">
           <span class="text-base text-[#334155]">카드 넘길 때 자동 듣기</span>
-          <input id="autoSpeakToggle" type="checkbox" class="w-5 h-5 accent-[#4c7ea3]" />
+          <input id="autoSpeakToggle" type="checkbox" class="w-5 h-5 accent-[#4c7ea3]" checked />
         </label>
 
         <label class="flex items-center justify-between cursor-pointer">
@@ -337,11 +337,12 @@
     let unlockedSets = new Set();
 
     // 설정 (localStorage 저장)
-    let settings = {
-      theme: 'animal',
-      autoSpeak: false,
-      highlight: true
-    };
+let settings = {
+  theme: 'animal',
+  autoSpeak: true,
+  highlight: true
+};
+
 
     // BGM 상태
     let bgmIdx = 0;
@@ -766,12 +767,12 @@
     document.getElementById('resetAllDataBtn').addEventListener('click', () => {
       if (!confirm('모은 스티커와 설정을 모두 처음 상태로 초기화할까요?')) return;
       unlockedSets.clear();
-      settings = { theme: 'animal', autoSpeak: false, highlight: true };
+      settings = { theme: 'animal', autoSpeak: true, highlight: true };
       try {
         localStorage.removeItem('yohanV2Unlocked');
         localStorage.removeItem('yohanV2Settings');
       } catch (e) {}
-      document.getElementById('autoSpeakToggle').checked = false;
+      document.getElementById('autoSpeakToggle').checked = true;
       document.getElementById('highlightToggle').checked = true;
       applyTheme('animal');
       currentSetIdx = 0;
