@@ -408,15 +408,11 @@
 
     function applyTheme(theme) {
       settings.theme = theme;
-      const titleMap = {
-        animal: '요한이의 동물 친구들',
-        pokemon: '요한이의 포켓몬 친구들',
-        teenieping: '요한이의 티니핑 친구들'
-      };
-      const newTitle = titleMap[theme] || titleMap.animal;
+      const fixedTitle = '요한이의 동물 친구들';
       const appTitleEl = document.getElementById('appTitle');
-      const introTitleEl = document.getElementById('introTitle');
-      if (appTitleEl) appTitleEl.textContent = newTitle;
+      if (appTitleEl) appTitleEl.textContent = fixedTitle;
+      document.title = fixedTitle;
+
       if (introTitleEl) introTitleEl.textContent = newTitle;
       document.title = newTitle;
 
