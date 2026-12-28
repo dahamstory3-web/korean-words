@@ -141,7 +141,7 @@
 
   <!-- 인트로 화면 (터치하면 들어가며 배경음악 시작) -->
   <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#e8f5ff] transition-opacity duration-500 cursor-pointer overflow-hidden">
-    <img src="./intro.webp" alt="요한이의 동물 친구들" class="w-full h-full object-cover object-center" />
+    <img src="./intro.png" alt="요한이의 동물 친구들" class="w-full h-full object-cover object-center" />
   </div>
 
 
@@ -412,9 +412,6 @@
       const appTitleEl = document.getElementById('appTitle');
       if (appTitleEl) appTitleEl.textContent = fixedTitle;
       document.title = fixedTitle;
-
-      if (introTitleEl) introTitleEl.textContent = newTitle;
-      document.title = newTitle;
 
       if (theme === 'pokemon') {
         document.body.className = 'bg-pokemon theme-pokemon flex flex-col items-center justify-between relative';
