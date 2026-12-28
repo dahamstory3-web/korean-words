@@ -208,9 +208,9 @@
         <span id="bgmFallbackIcon" class="hidden material-symbols-rounded text-[1.35rem]">music_note</span>
       </div>
       <!-- 가운데 곡 제목 / 작곡가 -->
-      <div class="flex-1 min-w-0 leading-tight">
-        <div id="bgmTitle" class="text-[0.95rem] text-[#1e293b] truncate">Animal Friends</div>
-        <div class="text-[0.72rem] text-[#64748b] truncate">YOHAN DADDY</div>
+      <!-- 가운데 곡 제목 -->
+      <div class="flex-1 min-w-0 leading-tight flex items-center">
+        <div id="bgmTitle" class="text-[0.95rem] text-[#1e293b] truncate">숲속 동물 친구들</div>
       </div>
       <!-- 오른쪽 M3 미니멀 버튼 -->
       <div class="flex items-center gap-0.5 shrink-0">
@@ -329,11 +329,11 @@
   <audio id="bgmAudio" preload="none"></audio>
 
   <script>
-    // BGM 3곡 플레이리스트 (파일명 및 표시 제목 영어, 썸네일 bgm1.png~bgm3.png 연결)
+    // BGM 3곡 플레이리스트 (한글 제목, 썸네일 bgm1.png~bgm3.png 연결)
     const BGM_TRACKS = [
-      { title: 'Animal Friends', src: './audio/bgm1.mp3', thumb: './audio/bgm1.png' },
-      { title: 'Sparkling Bounce', src: './audio/bgm2.mp3', thumb: './audio/bgm2.png' },
-      { title: 'Groovy Adventure', src: './audio/bgm3.mp3', thumb: './audio/bgm3.png' }
+      { title: '숲속 동물 친구들', src: './audio/bgm1.mp3', thumb: './audio/bgm1.png' },
+      { title: '반짝반짝 통통', src: './audio/bgm2.mp3', thumb: './audio/bgm2.png' },
+      { title: '신나는 숲속 모험', src: './audio/bgm3.mp3', thumb: './audio/bgm3.png' }
     ];
     // 썸네일 3장 미리 불러오기 (곡 전환 시 깜빡임·지연 방지)
     BGM_TRACKS.forEach(t => { const img = new Image(); img.src = t.thumb; });
