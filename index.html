@@ -125,22 +125,21 @@
     <img src="./intro.png" alt="요한이의 동물 친구들" class="w-full h-full object-cover object-center" />
   </div>
 
-
-  <!-- 상단 타이틀 영역 (배경에 로고가 있으므로 기존 h1 텍스트는 제거하고 세트 배지만 유지) -->
-  <header class="w-full max-w-md pt-44 pb-1 px-6 text-center z-10">
-    <div class="mt-2 flex items-center justify-center">
-      <span id="setBadge" class="inline-block px-3.5 py-0.5 rounded-full bg-white/85 text-[#64748b] text-sm border border-[var(--md-outline)] shadow-sm">
+  <!-- 상단 타이틀 영역 (배경 로고 아래로 세트 배지 배치) -->
+  <header class="w-full max-w-md pt-60 pb-1 px-6 text-center z-10">
+    <div class="flex items-center justify-center">
+      <span id="setBadge" class="inline-block px-3.5 py-0.5 rounded-full bg-white/90 text-[#64748b] text-sm border border-[var(--md-outline)] shadow-sm">
         불러오는 중...
       </span>
     </div>
   </header>
-  
-  <!-- 메인 카드 영역 (톡 치면 앞/뒷면 전환, 좌우 스와이프로 페이지 이동) -->
-  <main id="cardArea" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 pt-12 pb-32 z-10 cursor-pointer">
+
+  <!-- 메인 카드 영역 (위 로고와 아래 가족 일러스트 사이 빈 공간에 중앙 배치) -->
+  <main id="cardArea" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 pt-2 pb-52 z-10 cursor-pointer">
     <div id="cardContent" class="w-full flex flex-col items-center text-center">
       <!-- 앞면: 단어 집중 보기 -->
-      <div id="cardFront" class="w-full flex flex-col items-center justify-center min-h-[16rem]">
-        <span id="wordTitle" class="text-[4.2rem] sm:text-[5rem] tracking-tight text-[#1e293b] leading-tight mb-5">단어장</span>
+      <div id="cardFront" class="w-full flex flex-col items-center justify-center min-h-[12rem]">
+        <span id="wordTitle" class="text-[4.2rem] sm:text-[5rem] tracking-tight text-[#1e293b] leading-tight mb-4">단어장</span>
         <div class="flex items-center justify-center gap-3">
           <button id="splitBtn" type="button" class="w-12 h-12 rounded-full bg-white/90 border border-[var(--md-outline)] text-[#4c6278] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="글자 나눠보기" title="글자 나눠보기">
             <span class="material-symbols-rounded text-[1.5rem]">extension</span>
@@ -151,26 +150,26 @@
         </div>
       </div>
 
-      <!-- 뒷면: 그림과 문장 보기 -->
-      <div id="cardBack" class="hidden w-full flex flex-col items-center justify-center min-h-[16rem]">
+      <!-- 뒷면: 그림과 문장 보기 (가족 얼굴을 가리지 않도록 높이 축소 + 듣기 버튼 가로 통합) -->
+      <div id="cardBack" class="hidden w-full flex flex-col items-center justify-center min-h-[12rem]">
         <!-- 일러스트 / 이모지 -->
-        <div class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-3 relative">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center mb-2 relative">
           <img id="wordImage" src="" alt="단어 그림" class="hidden max-w-full max-h-full object-contain drop-shadow-md" />
-          <span id="wordEmoji" class="text-[6.8rem] sm:text-[7.5rem] leading-none">📘</span>
+          <span id="wordEmoji" class="text-[5.5rem] sm:text-[6.5rem] leading-none">📘</span>
         </div>
 
-        <!-- 예문 텍스트 -->
-        <p id="sentenceText" class="sentence-text text-[1.15rem] sm:text-[1.35rem] leading-snug text-[#334155] max-w-[260px] mx-auto break-keep bg-white/80 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-sm text-center"></p>
-
-        <!-- 문장 듣기 (단어 TTS 버튼과 크기·모양·색깔 통일) -->
-        <button id="speakBtn" type="button" class="mt-2 w-12 h-12 rounded-full flex items-center justify-center shadow-md active:scale-95 transition" style="background: var(--md-primary); color: #ffffff;" aria-label="문장 듣기" title="문장 듣기">
-          <span class="material-symbols-rounded text-[1.55rem]">volume_up</span>
-        </button>
+        <!-- 예문 + 문장 듣기 버튼 한 줄 박스 -->
+        <div class="flex items-center justify-center gap-2.5 bg-white/85 backdrop-blur-sm rounded-2xl px-3.5 py-2 shadow-sm max-w-[320px] w-full border border-white/80">
+          <p id="sentenceText" class="sentence-text flex-1 text-[1.08rem] sm:text-[1.22rem] leading-snug text-[#334155] break-keep text-center"></p>
+          <button id="speakBtn" type="button" class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center shadow-sm active:scale-95 transition" style="background: var(--md-primary); color: #ffffff;" aria-label="문장 듣기" title="문장 듣기">
+            <span class="material-symbols-rounded text-[1.35rem]">volume_up</span>
+          </button>
+        </div>
       </div>
     </div>
   </main>
 
-    <!-- 상단 고정 영역: [도감] [미니 음악 바] [설정] 한 줄 배치 -->
+  <!-- 상단 고정 영역: [도감] [미니 음악 바] [설정] 한 줄 배치 -->
   <div class="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-md z-20 flex items-center justify-between gap-2">
     <!-- 왼쪽: 스티커 도감 버튼 -->
     <button id="openTocBtn" type="button" class="w-10 h-10 shrink-0 rounded-full m3-pill flex items-center justify-center text-[#475569] active:scale-95 transition" aria-label="스티커 도감(목차)">
@@ -212,7 +211,7 @@
       <span class="material-symbols-rounded text-[1.35rem]">settings</span>
     </button>
   </div>
-  
+
   <!-- 테두리형 스티커 도감 = 목차 모달 -->
   <div id="tocModal" class="hidden fixed inset-0 bg-black/35 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#fbfaf2] w-full max-w-md max-h-[82dvh] rounded-t-3xl sm:rounded-3xl p-5 flex flex-col shadow-2xl border border-[#e5e0cc]">
@@ -420,11 +419,11 @@
       // 글자 수에 따라 크기 자동 조절 (짧은 단어는 크게, 긴 단어는 알맞게)
       const len = (item.word || '').replace(/\s+/g, '').length;
       if (len >= 6) {
-        wordTitleEl.className = 'text-[2.6rem] sm:text-[3.2rem] tracking-tight text-[#1e293b] leading-tight mb-5 break-keep';
+        wordTitleEl.className = 'text-[2.6rem] sm:text-[3.2rem] tracking-tight text-[#1e293b] leading-tight mb-4 break-keep';
       } else if (len >= 4) {
-        wordTitleEl.className = 'text-[3.3rem] sm:text-[4rem] tracking-tight text-[#1e293b] leading-tight mb-5 break-keep';
+        wordTitleEl.className = 'text-[3.3rem] sm:text-[4rem] tracking-tight text-[#1e293b] leading-tight mb-4 break-keep';
       } else {
-        wordTitleEl.className = 'text-[4.2rem] sm:text-[5rem] tracking-tight text-[#1e293b] leading-tight mb-5';
+        wordTitleEl.className = 'text-[4.2rem] sm:text-[5rem] tracking-tight text-[#1e293b] leading-tight mb-4';
       }
 
       // 이미지 로드 (실패 시 이모지로 자동 대체)
