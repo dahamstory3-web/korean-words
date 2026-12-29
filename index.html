@@ -45,9 +45,17 @@
       touch-action: none;
     }
 
-    /* 배경 이미지 연결 (bg.png) - iOS 사파리 호환성을 위해 fixed 제거 */
+    /* 배경 이미지 연결 (bg.png) - 안드로이드·iOS 모두 흔들림 없이 화면에 고정 */
     .bg-animal {
+      background-color: #fbf6e3;
+    }
+    .bg-animal::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       background: #fbf6e3 url('./bg.png') center center / cover no-repeat;
+      pointer-events: none;
     }
 
     /* Material Symbols 기본 스타일 */
