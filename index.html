@@ -464,9 +464,9 @@
 
       // 글자 수에 따라 2줄 이내로 들어오게 크기 자동 조절
       const sLen = (item.sentence || '').replace(/\n+/g, '').length;
-      if (sLen >= 22) {
+      if (sLen >= 30) {
         sentenceEl.className = 'sentence-text text-[1.18rem] sm:text-[1.35rem] leading-[1.42] text-[#1e293b] break-keep text-center';
-      } else if (sLen >= 16) {
+      } else if (sLen >= 2) {
         sentenceEl.className = 'sentence-text text-[1.32rem] sm:text-[1.5rem] leading-[1.45] text-[#1e293b] break-keep text-center';
       } else {
         sentenceEl.className = 'sentence-text text-[1.45rem] sm:text-[1.65rem] leading-[1.45] text-[#1e293b] break-keep text-center';
