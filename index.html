@@ -496,23 +496,22 @@
       const emojiEl = document.getElementById('rewardEmoji');
 
       const firstItem = (setObj.items && setObj.items[0]) || {};
-      const imgSrc = (firstItem.image || '').trim();
+      const stickerSrc = `./images/stickers/${setObj.set}.png`;
+      const fallbackImg = (firstItem.image || '').trim();
       titleEl.textContent = `🎉 ${setObj.set}세트 완료! 스티커를 받았어요!`;
 
-      if (imgSrc) {
-        imgEl.src = imgSrc;
-        imgEl.classList.remove('hidden');
-        emojiEl.classList.add('hidden');
-        imgEl.onerror = () => {
+      imgEl.classList.remove('hidden');
+      emojiEl.classList.add('hidden');
+      imgEl.onerror = () => {
+        if (fallbackImg && imgEl.getAttribute('src') !== fallbackImg) {
+          imgEl.src = fallbackImg;
+        } else {
           imgEl.classList.add('hidden');
           emojiEl.textContent = firstItem.emoji || '🎉';
           emojiEl.classList.remove('hidden');
-        };
-      } else {
-        imgEl.classList.add('hidden');
-        emojiEl.textContent = firstItem.emoji || '🎉';
-        emojiEl.classList.remove('hidden');
-      }
+        }
+      };
+      imgEl.src = stickerSrc;
 
       modal.classList.remove('hidden');
     }
@@ -552,7 +551,9 @@
         const unlocked = unlockedSets.has(setObj.set);
         const firstItem = (setObj.items && setObj.items[0]) || {};
         const icon = firstItem.emoji || '📘';
-        const stickerSrc = (firstItem.image || '').trim();
+        const stickerSrc = `./images/stickers/${setObj.set}.png`;
+        const fallbackImg = (firstItem.image || '').trim();
+
         const shortTitle = (setObj.title || `${setObj.set}세트`).replace(/^\d+세트\s*·\s*/, '');
 
         const btn = document.createElement('button');
@@ -562,13 +563,11 @@
         }`;
         btn.innerHTML = `
           <span class="absolute top-1 left-2 text-[0.7rem] text-slate-400">${setObj.set}</span>
-          ${stickerSrc
-            ? `<img src="${stickerSrc}" alt="${escapeHtml(shortTitle)}" class="w-12 h-12 sm:w-14 sm:h-14 object-contain mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-               <span style="display:none;" class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
-            : `<span class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>`
-          }
+          <img src="${stickerSrc}" alt="${escapeHtml(shortTitle)}" class="w-12 h-12 sm:w-14 sm:h-14 object-contain mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}" onerror="if(this.dataset.fallback && this.getAttribute('src') !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none'; this.nextElementSibling.style.display='inline';}" data-fallback="${escapeHtml(fallbackImg)}" />
+          <span style="display:none;" class="text-4xl mt-2 mb-1 ${unlocked ? 'sticker-unlocked' : 'sticker-outline'}">${icon}</span>
           <span class="text-[0.68rem] leading-tight text-center break-keep w-full px-0.5 ${unlocked ? 'text-slate-700' : 'text-slate-500'}">${escapeHtml(shortTitle)}</span>
         `;
+
         btn.addEventListener('click', () => {
           currentSetIdx = idx;
           currentItemIdx = 0;
