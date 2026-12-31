@@ -461,6 +461,16 @@
       // 문장 텍스트 (\n 줄바꿈 + 단어 하이라이트)
       const sentenceEl = document.getElementById('sentenceText');
       const rawSentence = escapeHtml(item.sentence || '');
+
+      // 글자 수에 따라 2줄 이내로 들어오게 크기 자동 조절
+      const sLen = (item.sentence || '').replace(/\n+/g, '').length;
+      if (sLen >= 22) {
+        sentenceEl.className = 'sentence-text text-[1.18rem] sm:text-[1.35rem] leading-[1.42] text-[#1e293b] break-keep text-center';
+      } else if (sLen >= 16) {
+        sentenceEl.className = 'sentence-text text-[1.32rem] sm:text-[1.5rem] leading-[1.45] text-[#1e293b] break-keep text-center';
+      } else {
+        sentenceEl.className = 'sentence-text text-[1.45rem] sm:text-[1.65rem] leading-[1.45] text-[#1e293b] break-keep text-center';
+      }
       if (settings.highlight && item.word) {
         const target = escapeHtml(item.word.trim());
         sentenceEl.innerHTML = rawSentence.replace(target, `<span class="word-highlight">${target}</span>`);
